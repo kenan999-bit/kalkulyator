@@ -3,44 +3,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kalkulyator</title>
+<title>Kenan Kalkulyator</title>
 <style>
-body{font-family:Arial;background:#111;color:white;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
-.calc{background:#222;padding:20px;border-radius:20px;width:300px}
-#ekran{width:100%;height:60px;font-size:30px;text-align:right;border:none;border-radius:10px;padding:10px;background:#333;color:white;margin-bottom:15px}
-.duymeler{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-button{height:55px;font-size:22px;border:none;border-radius:10px;background:#444;color:white}
-button:active{background:#666}
-.b{background:orange}
+body{font-family:Arial;background:#111;color:white;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:20px}
+.box{background:#222;padding:25px;border-radius:20px;width:320px;text-align:center}
+input{width:90%;padding:12px;border-radius:10px;border:none;font-size:18px;text-align:center;margin:10px 0}
+button{padding:12px 20px;border:none;border-radius:10px;background:#00c853;color:white;font-size:18px;width:100%;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.grid button{background:#333}
+#calc{display:none}
+#ekran{width:100%;padding:15px;font-size:24px;text-align:right;background:#000;color:#fff;border:none;border-radius:10px;box-sizing:border-box}
+#yaddas{background:#111;border-radius:10px;padding:10px;margin-top:15px;text-align:left;max-height:150px;overflow:auto;font-size:14px}
+#yaddas div{padding:5px 0;border-bottom:1px solid #333}
 </style>
 </head>
 <body>
-<div class="calc">
+<div class="box" id="login">
+<h2>Kenan Kalkulyator</h2>
+<input type="password" id="kod" placeholder="1111" maxlength="4">
+<button onclick="giris()">Giriş</button>
+<p id="sehv" style="color:red"></p>
+</div>
+<div class="box" id="calc">
+<h2>Kenan Kalkulyator</h2>
 <input id="ekran" readonly>
-<div class="duymeler">
+<div class="grid">
 <button onclick="yaz('7')">7</button>
 <button onclick="yaz('8')">8</button>
 <button onclick="yaz('9')">9</button>
-<button onclick="yaz('/')" class="b">/</button>
+<button onclick="yaz('/')">/</button>
 <button onclick="yaz('4')">4</button>
 <button onclick="yaz('5')">5</button>
 <button onclick="yaz('6')">6</button>
-<button onclick="yaz('*')" class="b">x</button>
+<button onclick="yaz('*')">x</button>
 <button onclick="yaz('1')">1</button>
 <button onclick="yaz('2')">2</button>
 <button onclick="yaz('3')">3</button>
-<button onclick="yaz('-')" class="b">-</button>
+<button onclick="yaz('-')">-</button>
 <button onclick="yaz('0')">0</button>
 <button onclick="yaz('.')">.</button>
-<button onclick="temizle()">C</button>
-<button onclick="yaz('+')" class="b">+</button>
+<button onclick="hesabla()">=</button>
+<button onclick="yaz('+')">+</button>
 </div>
-<button onclick="hesabla()" style="width:100%;margin-top:10px;background:orange">=</button>
+<button onclick="temizle()" style="background:#d50000;margin-top:10px">Təmizlə</button>
+<h3 style="margin-top:20px">Yaddaş</h3>
+<div id="yaddas"></div>
+<button onclick="yaddasiTemizle()" style="background:#555;margin-top:10px">Yaddaşı Sil</button>
 </div>
 <script>
-function yaz(x){document.getElementById('ekran').value+=x}
-function temizle(){document.getElementById('ekran').value=''}
-function hesabla(){try{document.getElementById('ekran').value=eval(document.getElementById('ekran').value)}catch(e){document.getElementById('ekran').value='Sehv'}}
+function giris(){
+let k=document.getElementById("kod").value;
+if(k=="1111"){
+document.getElementById("login").style.display="none";
+document.getElementById("calc").style.display="block";
+yaddasiGoster();
+}else{
+document.getElementById("sehv").innerText="Kod səhvdir!";
+}
+}
+function yaz(v){document.getElementById("ekran").value+=v;}
+function temizle(){document.getElementById("ekran").value="";}
+function hesabla(){
+let e=document.getElementById("ekran");
+try{
+let hesab=e.value;
+let cavab=eval(hesab);
+e.value=cavab;
+yaddasaYaz(hesab+" = "+cavab);
+}catch{ e.value="Xəta"; }
+}
+function yaddasaYaz(metn){
+let list=JSON.parse(localStorage.getItem("kenan_yaddas")||"[]");
+list.unshift(metn);
+localStorage.setItem("kenan_yaddas",JSON.stringify(list));
+yaddasiGoster();
+}
+function yaddasiGoster(){
+let list=JSON.parse(localStorage.getItem("kenan_yaddas")||"[]");
+let d=document.getElementById("yaddas");
+if(list.length==0){ d.innerHTML="Hələ boşdur"; return; }
+d.innerHTML=list.map(x=>"<div>"+x+"</div>").join("");
+}
+function yaddasiTemizle(){
+localStorage.removeItem("kenan_yaddas");
+yaddasiGoster();
+}
 </script>
 </body>
 </html>
