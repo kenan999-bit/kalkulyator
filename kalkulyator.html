@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulyator</title>
+<style>
+body{font-family:Arial;background:#111;color:white;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+.calc{background:#222;padding:20px;border-radius:20px;width:300px}
+#ekran{width:100%;height:60px;font-size:30px;text-align:right;border:none;border-radius:10px;padding:10px;background:#333;color:white;margin-bottom:15px}
+.duymeler{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+button{height:55px;font-size:22px;border:none;border-radius:10px;background:#444;color:white}
+button:active{background:#666}
+.b{background:orange}
+</style>
+</head>
+<body>
+<div class="calc">
+<input id="ekran" readonly>
+<div class="duymeler">
+<button onclick="yaz('7')">7</button>
+<button onclick="yaz('8')">8</button>
+<button onclick="yaz('9')">9</button>
+<button onclick="yaz('/')" class="b">/</button>
+<button onclick="yaz('4')">4</button>
+<button onclick="yaz('5')">5</button>
+<button onclick="yaz('6')">6</button>
+<button onclick="yaz('*')" class="b">x</button>
+<button onclick="yaz('1')">1</button>
+<button onclick="yaz('2')">2</button>
+<button onclick="yaz('3')">3</button>
+<button onclick="yaz('-')" class="b">-</button>
+<button onclick="yaz('0')">0</button>
+<button onclick="yaz('.')">.</button>
+<button onclick="temizle()">C</button>
+<button onclick="yaz('+')" class="b">+</button>
+</div>
+<button onclick="hesabla()" style="width:100%;margin-top:10px;background:orange">=</button>
+</div>
+<script>
+function yaz(x){document.getElementById('ekran').value+=x}
+function temizle(){document.getElementById('ekran').value=''}
+function hesabla(){try{document.getElementById('ekran').value=eval(document.getElementById('ekran').value)}catch(e){document.getElementById('ekran').value='Sehv'}}
+</script>
+</body>
+</html>
