@@ -1,0 +1,8 @@
+print("Salam Kenan")
+print("Kalkulyator hazirdi")
+a = float(input("1-ci eded: "))
+b = float(input("2-ci eded: "))
+print("Toplama:", a + b)
+print("Cixma:", a - b)
+print("Vurma:", a * b)
+print("Bolme:", a / b)
