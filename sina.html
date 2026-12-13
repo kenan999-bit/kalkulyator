@@ -1,86 +1,14 @@
-<!DOCTYPE html>
-<html lang="az">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SINA - Qutunu Seç</title>
-<style>
-body{margin:0;min-height:100vh;color:white;font-family:sans-serif;text-align:center;padding:20px;background:linear-gradient(180deg,#0b1026 0%,#1a0b2e 50%,#2d1b4e 100%);overflow-x:hidden}
-.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
-h1{font-size:28px;margin-top:10px;position:relative;z-index:1}
-.moon{font-size:70px;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 20px #facc15)}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-p{opacity:.85;position:relative;z-index:1}
-.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:380px;margin:20px auto;position:relative;z-index:1}
-.box{height:115px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:20px;cursor:pointer;font-weight:bold;font-size:38px;border:2px solid rgba(255,255,255,.2);box-shadow:0 8px 20px rgba(0,0,0,.4);transition:.2s}
-.box:active{transform:scale(.93)}
-.box span{font-size:12px;margin-top:6px;opacity:.9}
-.b1{background:linear-gradient(135deg,#f472b6,#a855f7)}
-.b2{background:linear-gradient(135deg,#60a5fa,#22d3ee)}
-.b3{background:linear-gradient(135deg,#facc15,#f97316)}
-.b4{background:linear-gradient(135deg,#34d399,#14b8a6)}
-.b5{background:linear-gradient(135deg,#a78bfa,#ec4899)}
-.b6{background:linear-gradient(135deg,#fb7185,#f43f5e)}
-.b7{background:linear-gradient(135deg,#38bdf8,#6366f1)}
-.b8{background:linear-gradient(135deg,#fde047,#84cc16)}
-.b9{background:linear-gradient(135deg,#c084fc,#7c3aed)}
-.card{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);padding:20px;border-radius:22px;max-width:380px;margin:20px auto;display:none;border:1px solid rgba(255,255,255,.2);position:relative;z-index:1}
-.card b{color:#facc15}
-button{padding:13px 18px;border:0;border-radius:14px;background:#facc15;font-weight:bold;margin-top:10px;cursor:pointer;width:100%;font-size:16px}
-.aye{background:#fff7d6;color:#222;padding:13px;border-radius:14px;margin-top:12px;font-style:italic}
-</style>
-</head>
-<body>
-<div class="stars">✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐</div>
-<div class="moon">🌙</div>
-<h1>SINA ✨</h1>
-<p>Bir qutunu seç, ay sənə mesaj göndərsin</p>
-<div class="boxes">
-<div class="box b1" onclick="sec(0)">🌙<span>Ay Qutusu</span></div>
-<div class="box b2" onclick="sec(1)">⭐<span>Ulduz</span></div>
-<div class="box b3" onclick="sec(2)">✨<span>Sehr</span></div>
-<div class="box b4" onclick="sec(3)">💜<span>Ürək</span></div>
-<div class="box b5" onclick="sec(4)">🔮<span>Fal</span></div>
-<div class="box b6" onclick="sec(5)">🌌<span>Kainat</span></div>
-<div class="box b7" onclick="sec(6)">☁️<span>Bulud</span></div>
-<div class="box b8" onclick="sec(7)">🌟<span>Parıltı</span></div>
-<div class="box b9" onclick="sec(8)">🎁<span>Sürpriz</span></div>
-</div>
-<div class="card" id="card">
-<h2 id="basliq">Sənin Qutun</h2>
-<p id="motiv" style="font-size:18px;line-height:1.5"></p>
-<div class="aye"><span id="aye"></span></div>
-<p>🍀 Şanslı rəqəmin: <b id="reqem"></b></p>
-<button onclick="yenile()">Başqa Qutu Seç 🔄</button>
-</div>
-<script>
 const mesajlar=[
-{basliq:"🌙 Ay Deyir: Sən Güclüsən 💪",motiv:"Sabah çətin görünən iş asan olacaq. Sən düşündüyündən daha güclüsən. Vaz keçmə!",aye:"\"Həqiqətən, hər çətinlikdən sonra asanlıq gəlir.\" - İnşirah 94:6"},
-{basliq:"⭐ Ulduz Deyir: Şans Sənlədir 🍀",motiv:"Sabah sənə gözləmədiyin yerdən yaxşı xəbər gələcək. Ürəyini açıq saxla.",aye:"\"Allah səbr edənlərlədir.\" - Bəqərə 2:153"},
-{basliq:"💰 Pul Gəlir",motiv:"Sabah pul üçün yaxşı gündür. Kiçik fürsət böyük qazanca dönə bilər.",aye:"\"Allah istədiyinə bol ruzi verər.\" - Bəqərə 2:212"},
-{basliq:"❤️ Sevgi Günü",motiv:"Sabah sevdiyin insandan sənə xoş söz gələcək. Sən də sevgini gizlətmə.",aye:"\"Rəbbinə təvəkkül et.\" - Ali-İmran 3:159"},
-{basliq:"✨ Yeni Başlanğıc",motiv:"Sabah yeni səhifə açırsan. Köhnə dərdi burax, irəli bax. Sənin vaxtındır!",aye:"\"Ümidini üzmə, Allahın rəhməti böyükdür.\" - Zümər 39:53"},
-{basliq:"🤲 Dincəl, Rahat Ol",motiv:"Sabah bir az dincəlməlisən. Hər şey yoluna düşəcək.",aye:"\"Allah heç kəsə gücündən artıq yük verməz.\" - Bəqərə 2:286"},
-{basliq:"🏆 Uğur Yoldadır",motiv:"Sabah zəhmətinin bəhrəsini görəcəksən. Sənə inanmayanlar peşman olacaq.",aye:"\"Dua edin, Mən də qəbul edim.\" - Ğafir 40:60"},
-{basliq:"📩 Dost Xəbəri",motiv:"Sabah köhnə dostundan xəbər gələcək. Bu söhbət sənə motivasiya verəcək.",aye:"\"Allah sizin üçün asanlıq istəyir.\" - Bəqərə 2:185"},
-{basliq:"📈 Böyük Qazanc",motiv:"Sabah səbrinin qarşılığını alacaqsan. Tələsmə, böyük şey yoldadır.",aye:"\"Allah səbr edənləri mükafatlandırar.\" - Zümər 39:10"}
+{basliq:"🌙 Sən Güclüsən",motiv:"Bugün çətin görünən iş asan olacaq. Sən düşündüyündən daha güclüsən.",aye:"\"Həqiqətən, hər çətinlikdən sonra asanlıq gəlir.\" - İnşirah 94:6"},
+{basliq:"⭐ Şans Sənlədir",motiv:"Bugün sənə gözləmədiyin yerdən yaxşı xəbər gələcək.",aye:"\"Allah səbr edənlərlədir.\" - Bəqərə 2:153"},
+{basliq:"💰 Pul Gəlir",motiv:"Bugün pul üçün yaxşı gündür. Kiçik fürsət böyük qazanca dönə bilər.",aye:"\"Allah istədiyinə bol ruzi verər.\" - Bəqərə 2:212"},
+{basliq:"❤️ Sevgi Günü",motiv:"Bugün sevdiyin insandan sənə xoş söz gələcək.",aye:"\"Rəbbinə təvəkkül et.\" - Ali-İmran 3:159"},
+{basliq:"✨ Yeni Başlanğıc",motiv:"Bugün yeni səhifə açırsan. Köhnə dərdi burax, irəli bax.",aye:"\"Ümidini üzmə, Allahın rəhməti böyükdür.\" - Zümər 39:53"},
+{basliq:"🤲 Dincəl, Rahat Ol",motiv:"Bugün bir az dincəlməlisən. Hər şey yoluna düşəcək.",aye:"\"Allah heç kəsə gücündən artıq yük verməz.\" - Bəqərə 2:286"},
+{basliq:"🏆 Uğur Yoldadır",motiv:"Bugün zəhmətinin bəhrəsini görəcəksən.",aye:"\"Dua edin, Mən də qəbul edim.\" - Ğafir 40:60"},
+{basliq:"📩 Dost Xəbəri",motiv:"Bugün köhnə dostundan xəbər gələcək.",aye:"\"Allah sizin üçün asanlıq istəyir.\" - Bəqərə 2:185"},
+{basliq:"📈 Böyük Qazanc",motiv:"Bugün səbrinin qarşılığını alacaqsan. Tələsmə.",aye:"\"Allah səbr edənləri mükafatlandırar.\" - Zümər 39:10"},
+{basliq:"🌙 Möcüzə Günü",motiv:"Bugün möcüzə kimi bir şey olacaq. Gözün açıq olsun.",aye:"\"Allah hər şeyə qadirdir.\" - Bəqərə 2:20"},
+{basliq:"💜 Qəlbin Rahatlaşacaq",motiv:"Bugün ürəyini sıxan şey yüngülləşəcək.",aye:"\"Qəlblər ancaq Allahı anmaqla rahatlaşar.\" - Rəd 13:28"},
+{basliq:"🔥 Cəsarətli Ol",motiv:"Bugün qorxduğun addımı at. Sən bacaracaqsan.",aye:"\"Allahdan başqa heç kimdən qorxma.\" - Tövbə 9:51"}
 ];
-function sec(i){
-  let m=mesajlar[Math.floor(Math.random()*mesajlar.length)];
-  document.getElementById('card').style.display='block';
-  document.getElementById('basliq').innerText=m.basliq;
-  document.getElementById('motiv').innerText=m.motiv;
-  document.getElementById('aye').innerText=m.aye;
-  document.getElementById('reqem').innerText=Math.floor(Math.random()*99)+1;
-  document.getElementById('card').scrollIntoView({behavior:'smooth'});
-  let boxes=document.querySelectorAll('.box');
-  boxes.forEach((b,idx)=>{ b.style.opacity = idx===i ? '1' : '0.3'; });
-}
-function yenile(){
-  document.getElementById('card').style.display='none';
-  document.querySelectorAll('.box').forEach(b=>b.style.opacity='1');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-</script>
-</body>
-</html>
