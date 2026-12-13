@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenan Online X-O</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+body{font-family:Arial;background:#111;color:white;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:20px}
+.box{background:#222;padding:25px;border-radius:20px;width:330px;text-align:center}
+input{width:90%;padding:12px;border-radius:10px;border:none;font-size:16px;text-align:center;margin:8px 0}
+button{padding:12px;border:none;border-radius:10px;background:#00c853;color:white;font-size:16px;width:100%;cursor:pointer;margin-top:8px}
+button.gri{background:#555}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.grid button{background:#333;color:white;font-size:36px;font-weight:bold;height:85px;border:none;border-radius:15px;cursor:pointer;padding:0}
+.grid button.x{color:#00e676}
+.grid button.o{color:#ff5252}
+#status{font-size:17px;margin:10px 0;min-height:24px}
+#kodBox{background:#111;padding:10px;border-radius:10px;margin:10px 0;font-size:18px;word-break:break-all}
+#oyun{display:none}
+</style>
+</head>
+<body>
+<div class="box" id="giris">
+<h2>Kenan Online X-O</h2>
+<p>Sən X olacaqsan, dostun O</p>
+<button onclick="otaqYarat()">Otaq Yarat - Mən X</button>
+<hr style="border:1px solid #444;margin:15px 0">
+<input id="qosulKod" placeholder="Dostunun kodunu yaz">
+<button onclick="qosul()" style="background:#2196f3">Qoşul - Mən O</button>
+<p id="mesaj"></p>
+</div>
+<div class="box" id="oyun">
+<h2>Kenan Online X-O</h2>
+<div id="kodBox"></div>
+<div id="status">Gözlənilir...</div>
+<div class="grid" id="board">
+<button onclick="oyna(this,0)"></button>
+<button onclick="oyna(this,1)"></button>
+<button onclick="oyna(this,2)"></button>
+<button onclick="oyna(this,3)"></button>
+<button onclick="oyna(this,4)"></button>
+<button onclick="oyna(this,5)"></button>
+<button onclick="oyna(this,6)"></button>
+<button onclick="oyna(this,7)"></button>
+<button onclick="oyna(this,8)"></button>
+</div>
+<button onclick="yeniOyun()" class="gri">Yenidən Oyna</button>
+</div>
+<script>
+let peer, conn;
+let men=""; let novbe="X"; let bitdi=false;
+let board=["","","","","","","","",""];
+let qazanma=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function otaqYarat(){
+document.getElementById("mesaj").innerText="Kod yaradılır...";
+peer=new Peer();
+peer.on("open", id=>{
+document.getElementById("giris").style.display="none";
+document.getElementById("oyun").style.display="block";
+document.getElementById("kodBox").innerHTML="Sənin Kodun:<br><b>"+id+"</b><br><small>Bu kodu dostuna at</small>";
+document.getElementById("status").innerText="Dostun qoşulmağını gözləyirsən... Sən X-sən";
+men="X";
+});
+peer.on("connection", c=>{
+conn=c;
+conn.on("open", ()=>{
+document.getElementById("status").innerText="Qoşuldu! Növbə: X - Sən başla";
+});
+conn.on("data", data=>{ gelen(data); });
+});
+}
+function qosul(){
+let kod=document.getElementById("qosulKod").value.trim();
+if(!kod){alert("Kodu yaz"); return;}
+document.getElementById("mesaj").innerText="Qoşulunur...";
+peer=new Peer();
+peer.on("open", ()=>{
+conn=peer.connect(kod);
+conn.on("open", ()=>{
+document.getElementById("giris").style.display="none";
+document.getElementById("oyun").style.display="block";
+document.getElementById("kodBox").innerHTML="Qoşuldun! Sən O-sən";
+document.getElementById("status").innerText="Qoşuldun! Növbə: X - Dostun başlayır";
+men="O";
+});
+conn.on("data", data=>{ gelen(data); });
+});
+}
+function oyna(btn,i){
+if(board[i]!="" || bitdi) return;
+if(men!=novbe){alert("Sənin növbən deyil!"); return;}
+board[i]=novbe; btn.innerText=novbe; btn.classList.add(novbe.toLowerCase());
+if(conn) conn.send({tip:"oyna", i:i, novbe:novbe});
+sonra();
+}
+function gelen(data){
+if(data.tip=="oyna"){
+board[data.i]=data.novbe;
+let btns=document.querySelectorAll("#board button");
+btns[data.i].innerText=data.novbe;
+btns[data.i].classList.add(data.novbe.toLowerCase());
+sonra();
+}
+if(data.tip=="yeni"){ yeniOyunYerli(); }
+}
+function sonra(){
+let q=qalib();
+if(q){
+document.getElementById("status").innerText=q+" Qazandı! 🎉";
+bitdi=true; return;
+}
+if(board.every(x=>x!="")){
+document.getElementById("status").innerText="Bərabərə! 🤝";
+bitdi=true; return;
+}
+novbe = novbe=="X" ? "O" : "X";
+document.getElementById("status").innerText="Növbə: "+novbe + (novbe==men ? " - Sən oyna" : " - Dostun oynayır");
+}
+function qalib(){
+for(let k of qazanma){let [a,b,c]=k; if(board[a]!="" && board[a]==board[b] && board[b]==board[c]) return board[a];}
+return null;
+}
+function yeniOyun(){
+yeniOyunYerli();
+if(conn) conn.send({tip:"yeni"});
+}
+function yeniOyunYerli(){
+board=["","","","","","","","",""];
+novbe="X"; bitdi=false;
+document.getElementById("status").innerText="Növbə: X";
+let btns=document.querySelectorAll("#board button");
+btns.forEach(b=>{b.innerText=""; b.classList.remove("x","o");});
+}
+</script>
+</body>
+</html>
