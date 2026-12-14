@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SINA - Günün Qutusu</title>
+<style>
+body{margin:0;min-height:100vh;color:white;font-family:sans-serif;text-align:center;padding:20px;background:linear-gradient(180deg,#0b1026 0%,#1a0b2e 50%,#2d1b4e 100%)}
+.moon{font-size:70px}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:380px;margin:20px auto}
+.box{height:115px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:20px;cursor:pointer;font-size:38px;border:2px solid rgba(255,255,255,.2)}
+.box span{font-size:12px;margin-top:6px}
+.box.acilib{opacity:.35}
+.b1{background:linear-gradient(135deg,#f472b6,#a855f7)}
+.b2{background:linear-gradient(135deg,#60a5fa,#22d3ee)}
+.b3{background:linear-gradient(135deg,#facc15,#f97316)}
+.b4{background:linear-gradient(135deg,#34d399,#14b8a6)}
+.b5{background:linear-gradient(135deg,#a78bfa,#ec4899)}
+.b6{background:linear-gradient(135deg,#fb7185,#f43f5e)}
+.b7{background:linear-gradient(135deg,#38bdf8,#6366f1)}
+.b8{background:linear-gradient(135deg,#fde047,#84cc16)}
+.b9{background:linear-gradient(135deg,#c084fc,#7c3aed)}
+.b10{background:linear-gradient(135deg,#fda4af,#e11d48)}
+.b11{background:linear-gradient(135deg,#86efac,#059669)}
+.b12{background:linear-gradient(135deg,#fcd34d,#ea580c)}
+.card{background:rgba(255,255,255,.12);padding:20px;border-radius:22px;max-width:380px;margin:20px auto;display:none;border:1px solid rgba(255,255,255,.2)}
+button{padding:13px;border:0;border-radius:14px;background:#facc15;font-weight:bold;width:100%;margin-top:10px;font-size:16px}
+.filosof{background:#fff7d6;color:#222;padding:15px;border-radius:14px;margin-top:12px;font-style:italic;line-height:1.6;font-size:15px}
+#xebardarliq{background:#ff3b30;padding:12px;border-radius:12px;max-width:380px;margin:10px auto;display:none}
+</style>
+</head>
+<body>
+<div class="moon">🌙</div>
+<h1>SINA ✨</h1>
+<p id="tarix"></p>
+<p>Bugün 1 qutu seçə bilərsən</p>
+<div id="xebardarliq">Bugün artıq qutunu açmısan. Sabah yenidən gələ bilərsən. 🌙</div>
+<div class="boxes">
+<div class="box b1" onclick="sec(0)">🌙<span>1-ci Qutu</span></div>
+<div class="box b2" onclick="sec(1)">⭐<span>2-ci Qutu</span></div>
+<div class="box b3" onclick="sec(2)">✨<span>3-cü Qutu</span></div>
+<div class="box b4" onclick="sec(3)">💜<span>4-cü Qutu</span></div>
+<div class="box b5" onclick="sec(4)">🔮<span>5-ci Qutu</span></div>
+<div class="box b6" onclick="sec(5)">🌌<span>6-cı Qutu</span></div>
+<div class="box b7" onclick="sec(6)">☁️<span>7-ci Qutu</span></div>
+<div class="box b8" onclick="sec(7)">🌟<span>8-ci Qutu</span></div>
+<div class="box b9" onclick="sec(8)">🎁<span>9-cu Qutu</span></div>
+<div class="box b10" onclick="sec(9)">💎<span>10-cu Qutu</span></div>
+<div class="box b11" onclick="sec(10)">🍀<span>11-ci Qutu</span></div>
+<div class="box b12" onclick="sec(11)">🔥<span>12-ci Qutu</span></div>
+</div>
+<div class="card" id="card">
+<h2 id="basliq"></h2>
+<p id="motiv" style="font-size:17px;line-height:1.6"></p>
+<div class="filosof"><span id="filosof"></span></div>
+<p style="font-size:13px;opacity:.8">Bu qutu sabah yenilənəcək.</p>
+</div>
+<script>
+const hamisi=[
+{basliq:"🌙 Səbr",motiv:"Bugün tələsmə. Hər şey öz vaxtında olur.",filosof:"Səbr acıdır, amma meyvəsi şirindir. İnsan çox vaxt istədiyini yox, dözə bildiyini qazanır. Sən bugün səbr etsən, sabah həyat sənə daha böyük bir qapı açacaq. - Aristotel"},
+{basliq:"⭐ Dəyər",motiv:"Özünü başqalarının gözü ilə qiymətləndirmə.",filosof:"İnsan öz dəyərini başqalarının tərifində axtaranda, özünü itirir. Sənin dəyərin sənin içindədir, kiminsə sənə verdiyi qiymətdə yox. Özünü tanı, özünə hörmət elə. - Sokrat"},
+{basliq:"✨ Başlanğıc",motiv:"Bugün keçmişi buraxmaq üçün ən yaxşı gündür.",filosof:"Keçmiş bir kitabdır, onu hər gün yenidən oxusan, gələcəyə heç vaxt çata bilməzsən. Yeni səhifəni açmaqdan qorxma, çünki həyat həmişə irəli baxanları mükafatlandırır. - Seneka"},
+{basliq:"💜 Sevgi",motiv:"Əsl sevgi səni azad edir, bağlamır.",filosof:"Sevgi insanın ürəyini böyüdür. Əgər bir sevgi səni kiçildirsə, səni qorxudursa, o sevgi deyil, vərdişdir. Əsl sevgi səni daha güclü, daha sakit, daha özün edir. - Platon"},
+{basliq:"🔮 Qorxu",motiv:"Qorxduğun şey çox vaxt düşündüyün qədər böyük deyil.",filosof:"İnsan ən çox qorxduğu şeylərdən qaçarkən həyatını itirir. Qorxu sənin düşmənin deyil, sənin sərhədindir. O sərhədi bir dəfə keçsən, arxasında nə qədər böyük bir dünya olduğunu görəcəksən. - Epiktet"},
+{basliq:"🌌 Güc",motiv:"Sən düşündüyündən daha güclüsən.",filosof:"Güc əzələdə deyil, ruhdadır. İnsan yıxılanda yox, yıxılıb qalxmaqdan vaz keçəndə məğlub olur. Sən bu günə qədər neçə çətinliyi keçmisən, bunu da keçəcəksən. - Mark Avreli"},
+{basliq:"☁️ Sakitlik",motiv:"Bugün bir az sakit ol, hər şeyi həll etmək məcburiyyətində deyilsən.",filosof:"Sakit insan zəif insan deyil. Sakitlik ən böyük gücdür. Fırtına hər kəsi qorxudur, amma dənizin dərinliyi həmişə sakit qalır. Sən də dərin ol, sakit ol. - Lao Tzu"},
+{basliq:"🌟 Uğur",motiv:"Uğur bir gündə gəlmir, amma hər gün gəlir.",filosof:"Uğur böyük addımlarla yox, hər gün atılan kiçik addımlarla gəlir. Bugün etdiyin kiçik bir yaxşılıq, sabah böyük bir dəyişikliyin başlanğıcı ola bilər. Vaz keçmə. - Konfutsi"},
+{basliq:"🎁 Şans",motiv:"Şans hazır olanlara gəlir.",filosof:"Şans təsadüf deyil, hazırlığın fürsətlə görüşməsidir. Sən bugün özünü inkişaf etdirsən, sabah şans sənin qapını özü döyəcək. Gözlə, amma boş gözləmə, hazırlaş. - Seneka"},
+{basliq:"💎 Özün Ol",motiv:"Başqası olmağa çalışma, özün olmaq ən böyük cəsarətdir.",filosof:"Dünya səni başqasına oxşatmağa çalışacaq. Ən böyük mübarizə özün olaraq qalmaqdır. Sən fərqlisən və bu sənin ən böyük gücündür. Fərqini gizlətmə, göstər. - Nitşe"},
+{basliq:"🍀 Ümid",motiv:"Hər qaranlıq gecənin bir səhəri var.",filosof:"Ümid insanın içində yanan kiçik bir işıqdır. Nə qədər qaranlıq olsa da, o işıq sönmür. Sən bugün ümidini itirməsən, sabah həyat sənə niyə ümidli olmağın lazım olduğunu göstərəcək. - Albert Kamü"},
+{basliq:"🔥 Dəyişim",motiv:"Dəyişməkdən qorxma, həyat dəyişimdir.",filosof:"Eyni yerdə qalıb fərqli nəticə gözləmək ən böyük yanılmadır. Dəyişim əvvəlcə qorxudur, ortada çətindir, sonda isə ən gözəl şeyə çevrilir. Sən dəyişməyə hazırsan. - Heraklit"},
+{basliq:"🌙 Zaman",motiv:"Zaman ən dəyərli şeydir, onu boş insanlara vermə.",filosof:"İnsan pulunu qoruyur, amma zamanını hər kəsə paylayır. Halbuki zaman geri qayıtmır. Bugün zamanını kimə verdiyinə diqqət elə, çünki zamanını verdiyin şey, əslində həyatını verdiyin şeydir. - Seneka"},
+{basliq:"⭐ Dostluq",motiv:"Əsl dost çətin gündə tanınır.",filosof:"Minlərlə tanışın ola bilər, amma bir əsl dostun olsa, sən zənginsən. Dostluq danışmaq deyil, çətin anda susmadan yanında olmaqdır. Bugün dostlarını qiymətləndir. - Aristotel"},
+{basliq:"✨ Sakit Güc",motiv:"Sükut bəzən ən güclü cavabdır.",filosof:"Hər sözə cavab vermək məcburiyyətində deyilsən. Bəzən susmaq, min sözdən daha çox şey deyir. Sakit qalan insan, mübahisəni yox, özünü qazanır. - Konfutsi"},
+{basliq:"💜 Ürək",motiv:"Ürəyini dinlə, o çox vaxt ağıldan daha düz deyir.",filosof:"Ağıl hesab edir, ürək hiss edir. İnsan bəzən ən düzgün qərarı məntiqlə yox, ürəyi ilə verir. Bugün ürəyinin səsinə qulaq as, o səni aldatmayacaq. - Platon"},
+{basliq:"🔮 Gələcək",motiv:"Gələcəkdən qorxma, onu bugün qurursan.",filosof:"Gələcək uzaqda deyil, bugün etdiyin seçimlərdədir. Sabah necə yaşamaq istəyirsənsə, bugün elə yaşa. Gələcəyini başqası yox, sən yazırsan. - Nitşe"},
+{basliq:"🌌 Azadlıq",motiv:"Azad olmaq başqalarının fikrindən azad olmaqdır.",filosof:"Əsl azadlıq istədiyini etmək deyil, istəmədiyinə yox deyə bilməkdir. Kiminsə sənin haqqında nə düşündüyü, sənin həyatını idarə etməməlidir. Sən azadsan. - Epiktet"},
+{basliq:"☁️ Bağışlamaq",motiv:"Bağışlamaq başqası üçün yox, özün üçündür.",filosof:"Kin daşıyan insan ağır yük daşıyır. Bağışlamaq unutmaq deyil, özünü o yükdən azad etməkdir. Bugün birini bağışla, görəcəksən ürəyin necə yüngülləşəcək. - Mark Avreli"},
+{basliq:"🌟 Cəsarət",motiv:"Cəsarət qorxmamaq deyil, qorxaraq da irəli getməkdir.",filosof:"Cəsur insan qorxusu olmayan insan deyil. Cəsur insan qorxusuna baxmayaraq addım atan insandır. Sənin içindəki cəsarət səni gözləyir, sadəcə bir addım at. - Aristotel"},
+{basliq:"🎁 Həyat",motiv:"Həyat sənə nə verdiyi ilə yox, sən onunla nə etdiyinlə ölçülür.",filosof:"Həyat qısa deyil, biz onu qısaldırıq. Hər günü elə yaşa ki, axşam yatanda bu gün boş keçmədi deyə biləsən. Həyat sənin əlindədir. - Seneka"},
+{basliq:"💎 Zəhmət",motiv:"Zəhmətsiz heç nə olmur, amma zəhmətin mütləq bəhrəsi var.",filosof:"Heç bir ağac bir gecədə böyümür. Sənin də əməyin bir gün böyüyəcək. Bugün yorulursansa, deməli doğru yoldasan. Dayanma. - Konfutsi"},
+{basliq:"🍀 Xoşbəxtlik",motiv:"Xoşbəxtlik uzaqda deyil, kiçik şeylərdədir.",filosof:"Xoşbəxtlik böyük şeylərdə yox, kiçik anlardadır. Bir gülüş, bir çay, bir sakit axşam. Xoşbəxt olmaq üçün çox şey lazım deyil, görməyi bacarmaq lazımdır. - Epikür"},
+{basliq:"🔥 Ehtiras",motiv:"Sevdiyin işi elə, sevmədiyin iş səni yorar.",filosof:"İnsan sevdiyi işdə yorulmur, sevgi ilə işləyir. Əgər işin səni yorursa, bəlkə də işin yox, yolun yanlışdır. Ürəyinin getdiyi yerə get. - Nitşe"},
+{basliq:"🌙 Yalnızlıq",motiv:"Yalnız qalmaq pis deyil, bəzən özünü tapmaq üçündür.",filosof:"Yalnızlıq cəza deyil, fürsətdir. İnsan tək qalanda özünü eşidir. Bugün bir az tək qal, özünlə danış, özünü anla. Sən özünə ən yaxşı dost ola bilərsən. - Şopenhauer"},
+{basliq:"⭐ Səhv",motiv:"Səhv etməkdən qorxma, səhv öyrədir.",filosof:"Səhv etməyən insan heç nə öyrənməyən insandır. Hər səhv sənə bir dərs verir. Əsas odur ki, eyni səhvi ikinci dəfə etməyəsən. Səhvin səni böyüdür. - Sokrat"},
+{basliq:"✨ Yaxşılıq",motiv:"Yaxşılıq et, qarşılıq gözləmə.",filosof:"Əsl yaxşılıq qarşılıq gözləmədən ediləndir. Sən bugün birinə yaxşılıq etsən, o yaxşılıq bir gün sənə başqa yerdən qayıdacaq. Dünya belə işləyir. - Platon"},
+{basliq:"💜 Səbr 2",motiv:"Bəzən susub gözləmək ən yaxşı cavabdır.",filosof:"Hər şeyi indi həll etmək olmaz. Bəzi yaralar zamanla sağalır, bəzi suallar zamanla cavab tapır. Səbr elə, zaman sənin tərəfindədir. - Mark Avreli"},
+{basliq:"🔮 Həqiqət",motiv:"Həqiqət bəzən acıdır, amma həmişə azad edir.",filosof:"Yalanla yaşamaq rahatdır, amma həqiqətlə yaşamaq azadlıqdır. Bugün özünə qarşı dürüst ol, öz həqiqətinlə üzləş. Bu sənin ən böyük addımın olacaq. - Sokrat"},
+{basliq:"🌌 Xəyal",motiv:"Xəyal qurmaqdan vaz keçmə.",filosof:"Xəyalı olmayan insanın gələcəyi də olmaz. Xəyallar səni irəli aparır. Böyük xəyal qur, kiçik addımlarla get, amma heç vaxt dayanma. - Platon"},
+{basliq:"☁️ Rahatlıq",motiv:"Hər şeyi idarə edə bilməzsən, bəzən buraxmalısan.",filosof:"İdarə edə bilmədiyin şeylər üçün narahat olmaq, özünü boşuna yormaqdır. Bəzi şeyləri burax, həyat öz yolunu tapacaq. Sən sadəcə özünü rahat burax. - Epiktet"},
+{basliq:"🌟 İnam",motiv:"Özünə inan, başqası sənə sən qədər inanmayacaq.",filosof:"Əgər sən özünə inanmasan, heç kim sənə inanmaz. Özünə inam ən böyük silahdır. Bugün güzgüyə bax və de: Mən bacararam. - Nitşe"},
+{basliq:"🎁 Dəyərli An",motiv:"Bu an bir daha olmayacaq, dəyərləndir.",filosof:"Keçmiş keçdi, gələcək gəlmədi, əlində olan yalnız bu andır. Bu anı yaşa, bu anı sev, bu anı dəyərləndir. Həyat anlardan ibarətdir. - Lao Tzu"},
+{basliq:"💎 Qərar",motiv:"Qərar verməkdən qorxma, qərar verməmək ən pis qərardır.",filosof:"Yanlış qərar da qərarsızlıqdan yaxşıdır. Çünki yanlış qərar səni öyrədir, qərarsızlıq isə səni yerində saxlayır. Bugün bir qərar ver, irəli get. - Aristotel"},
+{basliq:"🍀 Minnətdarlıq",motiv:"Sahib olduqların üçün şükür elə.",filosof:"Minnətdar insan həmişə zəngindir, çünki o sahib olduqlarının dəyərini bilir. Bugün 3 şeyə görə şükür elə, görəcəksən həyatın necə dəyişəcək. - Epikür"},
+{basliq:"🔥 Yenidən Başla",motiv:"Hər gün yenidən başlamaq üçün bir şansdır.",filosof:"Dünən nə olubsa olub. Bugün yeni bir gündür, yeni bir səhifədir. Sən yenidən başlaya bilərsən, heç nə gec deyil. Həyat sənə hər səhər yeni şans verir. - Albert Kamü"}
+];
+function bugun(){
+let d=new Date();
+return http://d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+}
+function seed(str){
+let h=0;
+for(let i=0;i<str.length;i++){h=(h_31+str.charCodeAt(i))%1000000}
+return h;
+}
+function bugunkuMesajlar(){
+let s=seed(bugun());
+let arr=[...hamisi];
+for(let i=arr.length-1;i>0;i--){s=(s_9301+49297)%233280; let j=s%(i+1); let t=arr[i]; arr[i]=arr[j]; arr[j]=t;}
+return http://arr.slice(0,12);
+}
+let bugunMesaj=bugunkuMesajlar();
+http://document.getElementById('tarix').innerText="📅 "+new Date().toLocaleDateString('az-AZ',{day:'numeric',month:'long',year:'numeric'});
+let acilib=localStorage.getItem('sina_gun');
+let acilanQutu=localStorage.getItem('sina_qutu');
+if(acilib===bugun()){
+http://document.getElementById('xebardarliq').style.display='block';
+let boxes=document.querySelectorAll('.box');
+http://boxes.forEach((b,idx)=>{if(String(idx)!==acilanQutu){b.classList.add('acilib')}});
+let m=bugunMesaj[Number(acilanQutu)];
+if(m){
+http://document.getElementById('card').style.display='block';
+http://document.getElementById('basliq').innerText=m.basliq;
+http://document.getElementById('motiv').innerText=m.motiv;
+http://document.getElementById('filosof').innerText=m.filosof;
+}
+}
+function sec(i){
+if(localStorage.getItem('sina_gun')===bugun()){
+http://document.getElementById('xebardarliq').style.display='block';
+http://document.getElementById('card').scrollIntoView({behavior:'smooth'});
+return;
+}
+let m=bugunMesaj[i];
+http://localStorage.setItem('sina_gun',bugun());
+http://localStorage.setItem('sina_qutu',String(i));
+http://document.getElementById('card').style.display='block';
+http://document.getElementById('basliq').innerText=m.basliq;
+http://document.getElementById('motiv').innerText=m.motiv;
+http://document.getElementById('filosof').innerText=m.filosof;
+http://document.getElementById('card').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
