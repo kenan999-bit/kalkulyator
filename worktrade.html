@@ -6,31 +6,20 @@
 body{margin:0;font-family:Arial;background:#0d1421;color:#fff}
 header{padding:18px;border-bottom:1px solid #222b3a}
 h1{margin:0;font-size:26px}h1 span{color:#3861fb}
-.sub{color:#808a9d;font-size:14px;margin-top:5px}.live{color:#16c784;font-weight:bold}
+.sub{color:#808a9d;font-size:14px;margin-top:5px}
+.live{color:#16c784;font-weight:bold}
 input{width:92%;margin:15px;padding:14px;border:1px solid #222b3a;border-radius:12px;background:#171f2e;color:#fff;font-size:16px}
-.filters{padding:0 15px 5px;display:flex;gap:8px;flex-wrap:wrap}
-.filters button{background:#171f2e;color:#fff;border:1px solid #222b3a;padding:10px 16px;border-radius:20px;font-size:15px}
-.filters button.active{background:#3861fb}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
-.card{background:#171f2e;border-radius:16px;padding:15px}
-.card h3{margin:0 0 10px;font-size:16px}
-.mini{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #222b3a;font-size:14px}
 .wrap{overflow-x:auto}
 table{width:100%;min-width:760px;border-collapse:collapse}
 th{color:#808a9d;font-size:13px;text-align:right;padding:13px;border-bottom:1px solid #222b3a}
 th:first-child,th:nth-child(2){text-align:left}
-td{padding:15px 13px;border-bottom:1px solid #1b2436;text-align:right;white-space:nowrap}
+td{padding:15px 13px;border-bottom:1px solid #1b2436;text-align:right;white-space:nowrap;transition:background .4s}
 td:first-child,td:nth-child(2){text-align:left}
-tr{cursor:pointer}
 .name{font-weight:bold}.desc{color:#808a9d;font-size:13px;margin-top:4px}
 .sym{color:#808a9d}.up{color:#16c784}.down{color:#ea3943}
 .coin{display:inline-flex;width:34px;height:34px;border-radius:50%;background:#3861fb;align-items:center;justify-content:center;font-weight:bold;margin-right:9px}
-.flashUp{background:rgba(22,199,132,.25)!important}.flashDown{background:rgba(234,57,67,.25)!important}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);padding:20px;z-index:9}
-.box{background:#171f2e;border-radius:20px;padding:22px;max-width:520px;margin:40px auto;max-height:82vh;overflow:auto}
-.line{background:#0d1421;border-radius:12px;padding:12px;margin:9px 0;line-height:1.5}
-.line span{color:#ffd400;font-weight:bold}
-.close{width:100%;padding:15px;border:0;border-radius:14px;background:#3861fb;color:#fff;font-size:17px;font-weight:bold}
+.flashUp{background:rgba(22,199,132,.25)!important}
+.flashDown{background:rgba(234,57,67,.25)!important}
 </style></head><body>
 
 <header>
@@ -38,51 +27,77 @@ tr{cursor:pointer}
 <div class="sub"><span class="live">● CANLI</span> Türkiye Otelleri • Bahşiş • Lojman • Market Cap</div>
 </header>
 
-<div class="cards">
- <div class="card"><h3>🚀 Top Gainers</h3><div id="gainers"></div></div>
- <div class="card"><h3>📉 Top Losers</h3><div id="losers"></div></div>
-</div>
-
 <input id="ara" placeholder="🔍 Otel ara..." oninput="ciz()">
-<div class="filters" id="filters"></div>
 
 <div class="wrap"><table>
 <thead><tr><th>#</th><th>Otel</th><th>Bahşiş Fiyatı</th><th>24s %</th><th>7g %</th><th>Market Cap</th><th>Hacim (24s)</th><th>Lojman</th></tr></thead>
 <tbody id="liste"></tbody>
 </table></div>
 
-<div class="modal" id="modal" onclick="if(event.target==this)kapat()">
- <div class="box" id="detay"></div>
-</div>
-
 <script>
-let bolge="Hamısı";
 let oteller=[
 ["Maxx Royal Belek","MAXX","Belek"],["Maxx Royal Kemer","MAXXK","Kemer"],["Regnum Carya","REG","Belek"],
 ["Cullinan Belek","CUL","Belek"],["Titanic Mardan Palace","TITAN","Lara"],["Rixos Premium Belek","RIX","Belek"],
-["Rixos Sungate","RIXS","Kemer"],["Kaya Palazzo Golf","KAYA","Belek"],["Cornelia Diamond","CORN","Belek"],
+["Rixos Sungate","RIXS","Beldibi"],["Kaya Palazzo Golf","KAYA","Belek"],["Cornelia Diamond","CORN","Belek"],
 ["Gloria Serenity","GLOR","Belek"],["Calista Luxury","CAL","Belek"],["Susesi Luxury","SUS","Belek"],
 ["Ela Excellence","ELA","Belek"],["Voyage Belek","VOY","Belek"],["Selectum Luxury","SEL","Belek"],
 ["Dobedan Exclusive Belek","DOBE","Belek"],["Sirene Belek","SIR","Belek"],["Papillon Zeugma","PAP","Belek"],
-["NG Phaselis Bay","NG","Kemer"],["Akka Antedon","AKKA","Kemer"],["Delphin Imperial","DEL","Lara"],
+["NG Phaselis Bay","NG","Kemer"],["Akka Antedon","AKKA","Beldibi"],["Delphin Imperial","DEL","Lara"],
 ["Delphin Be Grand","DELB","Lara"],["Barut Lara","BAR","Lara"],["Concorde De Luxe","CON","Lara"],
 ["Limak Lara","LIM","Lara"],["Royal Wings","ROY","Lara"],["Royal Seginus","ROYS","Lara"],
 ["Royal Holiday Palace","ROYH","Lara"],["Adalya Elite Lara","ADA","Lara"],["Nirvana Cosmopolitan","NIR","Lara"],
 ["Swandor Topkapi Palace","SWAN","Lara"],["Kremlin Palace","KREM","Lara"],["Miracle Resort","MIR","Lara"],
 ["Baia Lara","BAIA","Lara"],["Fame Residence Lara","FAME","Lara"],["Grand Park Lara","GRAND","Lara"],
-["Akra Hotel","AKRA","Antalya"],["Kempinski The Dome","KEMP","Belek"],["Dobedan World Palace","DOBW","Kemer"],
-["Akka Alinda","AKKAL","Kemer"],["Swandor Kemer","SWANK","Kemer"],["Sailors Beach Club","SAIL","Kemer"],
+["Akra Hotel","AKRA","Antalya"],["Kempinski The Dome","KEMP","Belek"],["Dobedan World Palace","DOBW","Kiriş"],
+["Akka Alinda","AKKAL","Kiriş"],["Swandor Kemer","SWANK","Kemer"],["Sailors Beach Club","SAIL","Kiriş"],
 ["Dobedan Beach Resort","DOBB","Side"],["Barut Hemera","BARH","Side"],["Royal Dragon","ROYD","Side"],
 ["Royal Taj Mahal","ROYT","Side"],["Side Star Elegance","SIDE","Side"],["Crystal Sunset","CRYS","Side"],
 ["Dream World Aqua","DREAM","Side"],["Wind of Lara","WIND","Lara"]
-].map((o,i)=>({ad:o[0],sym:o[1],yer:o[2],sira:i,fiyat:1450-i*24,cap:(50-i)*0.25+0.8,hacim:1200-i*20,d:((i*37)%17-6)/2,w:((i*53)%25-8)/2,flash:""}));
+].map((o,i)=>({
+ ad:o[0],sym:o[1],yer:o[2],sira:i,
+ fiyat:1450-i*24, cap:(50-i)*0.25+0.8, hacim:1200-i*20,
+ d:((i*37)%17-6)/2, w:((i*53)%25-8)/2, flash:""
+}));
 
-function seviye(i){
- if(i<8) return ["Çok yüksek, euro/dolar bahşişi bol","Çok iyi, az kişilik, klimalı, temiz","Çok iyi, personel yemeği güçlü","Yüksek","Düzenli, haftada 1 gün","Var"];
- if(i<20) return ["Yüksek, sezonda iyi bahşiş olur","İyi, düzenli ve rahat","İyi, çeşit bol","Orta-yüksek","Haftada 1 gün","Var"];
- if(i<35) return ["Orta-yüksek, departmana göre değişir","Orta-iyi, kalabalık olabilir","Orta-iyi","Orta","Haftada 1 gün, sezonda zorlaşabilir","Var"];
- return ["Orta, misafire ve sezona bağlı","Orta, eskiyen lojman olabilir","Orta","Orta","Sezonda izin zor olabilir","Bölgeye göre"];
+function desc(i){
+ if(i<8) return "Bahşiş çok yüksek • Lojman çok iyi";
+ if(i<20) return "Bahşiş yüksek • Lojman iyi";
+ if(i<35) return "Bahşiş orta-yüksek • Lojman orta-iyi";
+ return "Bahşiş orta • Lojman orta";
 }
-function lojman(i){return i<8?"Çok iyi":i<20?"İyi":i<35?"Orta-iyi":"Orta"}
+function lojman(i){
+ if(i<8) return "Çok iyi"; if(i<20) return "İyi";
+ if(i<35) return "Orta-iyi"; return "Orta";
+}
 
-function filtre
+function ciz(){
+ let q=document.getElementById("ara").value.toLowerCase();
+ let sirali=[...oteller].sort((a,b)=>b.cap-a.cap);
+ document.getElementById("liste").innerHTML=sirali
+ .filter(o=>o.ad.toLowerCase().includes(q))
+ .map((o,i)=>`<tr>
+  <td>${i+1}</td>
+  <td><span class="coin">${o.sym[0]}</span><span class="name">${o.ad}</span>
+      <span class="sym">${o.sym}</span><div class="desc">${o.yer} • ${desc(o.sira)}</div></td>
+  <td class="${o.flash}"><b>₺${o.fiyat.toFixed(0)}</b></td>
+  <td class="${o.d>=0?"up":"down"}">${o.d>=0?"▲":"▼"} ${Math.abs(o.d).toFixed(2)}%</td>
+  <td class="${o.w>=0?"up":"down"}">${o.w>=0?"▲":"▼"} ${Math.abs(o.w).toFixed(2)}%</td>
+  <td>₺${o.cap.toFixed(2)} Mr</td>
+  <td>₺${o.hacim.toFixed(0)} Mn</td>
+  <td>${lojman(o.sira)}</td>
+ </tr>`).join("");
+}
+
+function oynat(){
+ oteller.forEach(o=>{
+   let deyisim=(Math.random()-0.48)*0.04;
+   o.fiyat*=1+deyisim; o.cap*=1+deyisim;
+   o.hacim*=1+(Math.random()-0.5)*0.08;
+   o.d+=deyisim*100; o.w+=deyisim*60;
+   o.flash=deyisim>=0?"flashUp":"flashDown";
+ });
+ ciz();
+ setTimeout(()=>{oteller.forEach(o=>o.flash="");ciz();},600);
+}
+ciz(); setInterval(oynat,2000);
+</script></body></html>
