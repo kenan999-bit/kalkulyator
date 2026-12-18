@@ -19,9 +19,9 @@ button{width:96%;padding:20px;border:0;border-radius:18px;background:#ffd400;fon
 
 <h1>🌙 SINA - Quran<br>Ayələri</h1>
 
-
 <input id="reqem" type="number" value="18" min="1" max="313" placeholder="1 - 313 arası rəqəm yaz">
 <button onclick="bax()">Ayəmə Bax ✨</button>
+<button onclick="tesadufi()" style="background:#44246b;color:#fff;margin-top:12px">Təsadüfi Ayə Seç</button>
 
 <div class="card">
   <h2 id="bashliq">18 üçün Ayə:</h2>
@@ -42,7 +42,6 @@ async function bax(){
   if(n > 313) n = 313;
   document.getElementById("reqem").value = n;
 
-  // Bütün Qurandan qarışıq 313 ayə
   let ayeNo = ((n * 1973) % 6236) + 1;
 
   document.getElementById("bashliq").innerText = n + " üçün Ayə:";
@@ -63,6 +62,12 @@ async function bax(){
   }catch(e){
     document.getElementById("mena").innerText = "İnternet yoxdur, ayə yüklənmədi.";
   }
+}
+
+function tesadufi(){
+  let n = Math.floor(Math.random() * 313) + 1;
+  document.getElementById("reqem").value = n;
+  bax();
 }
 bax();
 </script>
