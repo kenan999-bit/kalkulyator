@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SINA - Quran Ayələri</title>
+<style>
+body{margin:0;font-family:Arial;background:#2b0a4a;color:#fff;text-align:center;padding:25px 15px}
+h1{font-size:42px;margin:10px}
+input{width:92%;padding:20px;border:0;border-radius:18px;font-size:24px;text-align:center;margin:20px 0}
+button{width:96%;padding:20px;border:0;border-radius:18px;background:#ffd400;font-size:24px;font-weight:bold}
+.card{background:#44246b;border-radius:22px;padding:28px;text-align:left;margin:25px 0}
+.arab{font-size:32px;line-height:1.9;text-align:right}
+.row{display:flex;gap:12px}
+.small{flex:1;background:#44246b;border-radius:18px;padding:18px}
+</style>
+</head>
+<body>
+
+<h1>🌙 SINA - Quran<br>Ayələri</h1>
+<p>Fal deyil, Qurandır</p>
+
+<input id="reqem" type="number" value="18" min="1" max="313" placeholder="1 - 313 arası rəqəm yaz">
+<button onclick="bax()">Ayəmə Bax ✨</button>
+
+<div class="card">
+  <h2 id="bashliq">18 üçün Ayə:</h2>
+  <p class="arab" id="arab"></p>
+  <p id="mena" style="font-size:21px;line-height:1.6"></p>
+  <p id="sure"></p>
+</div>
+
+<div class="row">
+  <div class="small">Günün Surəsi<br><b>İnşirah</b></div>
+  <div class="small">Günün Ayəsi<br><b>İnşirah, 6</b></div>
+</div>
+
+<script>
+async function bax(){
+  let n = parseInt(document.getElementById("reqem").value) || 1;
+  if(n < 1) n = 1;
+  if(n > 313) n = 313;
+  document.getElementById("reqem").value = n;
+
+  // Bütün Qurandan qarışıq 313 ayə
+  let ayeNo = ((n * 1973) % 6236) + 1;
+
+  document.getElementById("bashliq").innerText = n + " üçün Ayə:";
+  document.getElementById("mena").innerText = "Yüklənir...";
+  document.getElementById("arab").innerText = "";
+  document.getElementById("sure").innerText = "";
+
+  try{
+    let [ar, az] = await Promise.all([
+      fetch("https://api.alquran.cloud/v1/ayah/" + ayeNo + "/quran-uthmani").then(r=>r.json()),
+      fetch("https://api.alquran.cloud/v1/ayah/" + ayeNo + "/az.musayev").then(r=>r.json())
+    ]);
+
+    document.getElementById("arab").innerText = ar.data.text;
+    document.getElementById("mena").innerText = '"' + az.data.text + '"';
+    document.getElementById("sure").innerText =
+      "— " + az.data.surah.englishName + ", " + az.data.numberInSurah;
+  }catch(e){
+    document.getElementById("mena").innerText = "İnternet yoxdur, ayə yüklənmədi.";
+  }
+}
+bax();
+</script>
+</body>
+</html>
