@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2 İnsan Müqayisəsi</title>
+<style>body{background:#0f172a;color:#fff;font-family:Arial;padding:14px}h1{text-align:center;color:#facc15;font-size:20px}input{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:0;font-size:16px}button{width:100%;padding:15px;background:#22c55e;border:0;border-radius:10px;font-weight:900;font-size:17px;margin-top:8px}.box{background:#1e293b;padding:14px;border-radius:12px;margin-top:12px}.left{background:#14532d;padding:10px;border-radius:10px;margin:6px 0}.right{background:#713f12;padding:10px;border-radius:10px;margin:6px 0;text-align:right}.big{font-size:22px;text-align:center;font-weight:900;color:#facc15}</style></head>
+<body><h1>💚💛 2 İNSAN MÜQAYİSƏSİ</h1>
+<p style="text-align:center">Ad + Doğum tarixini yaz, danışsınlar</p>
+<input id="n1" placeholder="1-ci adamın adı - Məs: Elvin">
+<input id="d1" type="date">
+<input id="n2" placeholder="2-ci adamın adı - Məs: Aysel">
+<input id="d2" type="date">
+<button onclick="go()">🔮 MÜQAYİSƏ ET - DANIŞDIR</button>
+<div id="out"></div>
+<script>
+function getChakra(dateStr){
+if(!dateStr) return 4;
+var day=parseInt(dateStr.split('-')[2],10);
+var s=day;
+while(s>9){var t=0;var st=''+s;for(var i=0;i<st.length;i++){t+=parseInt(st[i],10);}s=t;}
+return s;
+}
+function info(n){
+if(n==1) return {name:'KÖK ÇAKRA',emoji:'🔴',desc:'Təhlükəsizlik, pul, ailə. Güvən axtarır.',lines:['Mənə güvən ver, mən səni heç buraxmaram.','Mən pulu da, evi də fikirləşirəm, sabah nə olacaq?','Mən səni qorumaq istəyirəm, sadəcə bunu deyə bilmirəm.']};
+if(n==2) return {name:'SAKRAL ÇAKRA',emoji:'🟠',desc:'Hisslər, zövq, yaradıcılıq. Əyləncə istəyir.',lines:['Mən hisslə yaşayıram, mənə soyuq olma.','Gəl gülək, əylənək, həyat onsuz da qısadır.','Mən incinəndə susuram, amma içimdə çox şey olur.']};
+if(n==3) return {name:'MƏDƏ ÇAKRASI',emoji:'🟡',desc:'Güc, özünə güvən, qərar. Hörmət istəyir.',lines:['Mənə hörmət elə, mən də sənə dağ kimi arxa olum.','Mən zəif görünmək istəmirəm, ona görə susuram.','Mən sevirəm, amma yalvarmaram. Mənim qaydam budur.']};
+if(n==4) return {name:'ÜRƏK ÇAKRASI',emoji:'💚',desc:'Sevgi, bağışlama, mərhəmət. Sevgi istəyir.',lines:['Mən səni həqiqətən sevirdim, sən bunu hiss eləmədin?','Mən bağışlaya bilərəm, amma unutmaq çətindir.','Mən hamını sevirəm, amma özümü unuturam.']};
+if(n==5) return {name:'BOĞAZ ÇAKRASI',emoji:'🔵',desc:'Danışmaq, həqiqət. Eşidilmək istəyir.',lines:['Mən danışmaq istəyirəm, məni dinlə.','Mənim sözüm eşidilməyəndə içimdə partlayıram.','Mən həqiqəti deyirəm, kimsə incisə də.']};
+if(n==6) return {name:'3-CÜ GÖZ',emoji:'🟣',desc:'İntuisiya, hiss etmək. Anlaşılmaq istəyir.',lines:['Mən sənin demədiyini də hiss edirəm.','Mən yuxuda belə səni görürəm, bu adi deyil.','Mənə yalan danışma, mən onsuz da bilirəm.']};
+if(n==7) return {name:'İLAHİ ÇAKRA',emoji:'⚪',desc:'İnam, sakitlik, tale. Məna axtarır.',lines:['Hər şeyin bir səbəbi var, bu da belə olmalı idi.','Mən Allaha buraxdım, ürəyim rahatdır.','Mən tək deyiləm, bunu hiss edirəm.']};
+if(n==8) return {name:'GÜC - MƏDƏ',emoji:'🟡',desc:'Pul, güc, nəzarət. Uğur istəyir.',lines:['Mən həyatda nəsə olmalıyam, boş yaşaya bilmərəm.','Mən hamıya kömək edirəm, amma qarşılığını da istəyirəm.','Mən güclüyəm, amma içimdə də yoruluram.']};
+return {name:'İLAHİ SEVGİ',emoji:'💜',desc:'Hamıya sevgi, insanlıq. Xeyir istəyir.',lines:['Mən hamının yaxşı olmasını istəyirəm.','Mən kin saxlaya bilmirəm, ürəyim qoymur.','Mən sevgiyə inanıram, hələ də.']};
+}
+function go(){
+var n1=document.getElementById('n1').value;if(!n1) n1='1-ci İnsan';
+var n2=document.getElementById('n2').value;if(!n2) n2='2-ci İnsan';
+var c1=getChakra(document.getElementById('d1').value);
+var c2=getChakra(document.getElementById('d2').value);
+var a=info(c1);var b=info(c2);
+var uy=0;
+if(c1==c2) uy=95;
+else if((c1==4&&c2==3)||(c1==3&&c2==4)) uy=88;
+else if((c1==1&&c2==4)||(c1==4&&c2==1)) uy=92;
+else if((c1==2&&c2==4)||(c1==4&&c2==2)) uy=90;
+else uy=70+Math.abs(c1-c2);
+if(uy>97) uy=97;
+var h='<div class="box"><div class="big">Uyğunluq: %'+uy+'</div><p style="text-align:center">'+n1+' - '+a.emoji+' '+a.name+'<br>'+n2+' - '+b.emoji+' '+b.name+'</p>';
+h+='<p><b>'+n1+':</b> '+a.desc+'</p><p><b>'+n2+':</b> '+b.desc+'</p></div>';
+h+='<div class="box"><b>💬 DANIŞIQ:</b><br>';
+h+='<div class="left"><b>'+n1+' ('+a.name+'):</b><br>'+a.lines[0]+'</div>';
+h+='<div class="right"><b>'+n2+' ('+b.name+'):</b><br>'+b.lines[0]+'</div>';
+h+='<div class="left"><b>'+n1+':</b><br>'+a.lines[1]+'</div>';
+h+='<div class="right"><b>'+n2+':</b><br>'+b.lines[1]+'</div>';
+h+='<div class="left"><b>'+n1+':</b><br>'+a.lines[2]+'</div>';
+h+='<div class="right"><b>'+n2+':</b><br>'+b.lines[2]+'</div>';
+h+='</div>';
+h+='<div class="box"><b>🔮 NƏTİCƏ:</b><br>';
+if(c1==4&&c2==3) h+='Ürək sevir, Mədə qorunur. Biri çox sevir, biri gücünü göstərir. Biri bağışlayır, biri sildirib atır. Bir-birinizi tamamlayırsınız, amma biri əyilməyi öyrənməlidir.';
+else if(c1==3&&c2==4) h+='Mədə qorunur, Ürək sevir. Biri çox sevir, biri gücünü göstərir. Bir-birinizi tamamlayırsınız.';
+else if(c1==c2) h+='Eyni çakrasınız! Bir-birinizi çox yaxşı başa düşürsünüz, amma eyni zəifliyiniz də var. Biri güclü olmalıdır.';
+else h+='Fərqli çakralar, fərqli dillər. Biri hisslə, biri güclə danışır. Bir-birinizi dinləməyi öyrənsəniz, ən güclü cütlük olarsınız.';
+h+='</div>';
+document.getElementById('out').innerHTML=h;
+}
+</script></body></html>
