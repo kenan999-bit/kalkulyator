@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2 İnsan Müqayisəsi</title>
-<style>body{background:#0f172a;color:#fff;font-family:Arial;padding:14px}h1{text-align:center;color:#facc15;font-size:20px}input{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:0;font-size:16px}button{width:100%;padding:15px;background:#22c55e;border:0;border-radius:10px;font-weight:900;font-size:17px;margin-top:8px}.box{background:#1e293b;padding:14px;border-radius:12px;margin-top:12px}.left{background:#14532d;padding:10px;border-radius:10px;margin:6px 0}.right{background:#713f12;padding:10px;border-radius:10px;margin:6px 0;text-align:right}.big{font-size:22px;text-align:center;font-weight:900;color:#facc15}</style></head>
-<body><h1>💚💛 2 İNSAN MÜQAYİSƏSİ</h1>
-<p style="text-align:center">Ad + Doğum tarixini yaz, danışsınlar</p>
-<input id="n1" placeholder="1-ci adamın adı - Məs: Elvin">
+<title>2 İnsan - İç Üzü</title>
+<style>body{background:#0f172a;color:#fff;font-family:Arial;padding:14px}h1{text-align:center;color:#facc15;font-size:20px}input{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:0;font-size:16px}button{width:100%;padding:15px;background:#22c55e;border:0;border-radius:10px;font-weight:900;font-size:17px;margin-top:8px}.box{background:#1e293b;padding:14px;border-radius:12px;margin-top:12px}.left{background:#14532d;padding:11px;border-radius:10px;margin:7px 0}.right{background:#713f12;padding:11px;border-radius:10px;margin:7px 0;text-align:right}.big{font-size:22px;text-align:center;font-weight:900;color:#facc15}.inner{font-style:italic;color:#fde68a;font-size:13px}.title{color:#facc15;font-weight:900}</style></head>
+<body><h1>💚💛 2 İNSAN - İÇ ÜZÜ</h1>
+<p style="text-align:center">Ad + Doğum tarixi yaz, uzun danışsınlar</p>
+<input id="n1" placeholder="1-ci adamın adı">
 <input id="d1" type="date">
-<input id="n2" placeholder="2-ci adamın adı - Məs: Aysel">
+<input id="n2" placeholder="2-ci adamın adı">
 <input id="d2" type="date">
-<button onclick="go()">🔮 MÜQAYİSƏ ET - DANIŞDIR</button>
+<button onclick="go()">🔮 MÜQAYİSƏ ET - UZUN DANIŞDIR</button>
 <div id="out"></div>
 <script>
 function getChakra(dateStr){
@@ -20,15 +20,15 @@ while(s>9){var t=0;var st=''+s;for(var i=0;i<st.length;i++){t+=parseInt(st[i],10
 return s;
 }
 function info(n){
-if(n==1) return {name:'KÖK ÇAKRA',emoji:'🔴',desc:'Təhlükəsizlik, pul, ailə. Güvən axtarır.',lines:['Mənə güvən ver, mən səni heç buraxmaram.','Mən pulu da, evi də fikirləşirəm, sabah nə olacaq?','Mən səni qorumaq istəyirəm, sadəcə bunu deyə bilmirəm.']};
-if(n==2) return {name:'SAKRAL ÇAKRA',emoji:'🟠',desc:'Hisslər, zövq, yaradıcılıq. Əyləncə istəyir.',lines:['Mən hisslə yaşayıram, mənə soyuq olma.','Gəl gülək, əylənək, həyat onsuz da qısadır.','Mən incinəndə susuram, amma içimdə çox şey olur.']};
-if(n==3) return {name:'MƏDƏ ÇAKRASI',emoji:'🟡',desc:'Güc, özünə güvən, qərar. Hörmət istəyir.',lines:['Mənə hörmət elə, mən də sənə dağ kimi arxa olum.','Mən zəif görünmək istəmirəm, ona görə susuram.','Mən sevirəm, amma yalvarmaram. Mənim qaydam budur.']};
-if(n==4) return {name:'ÜRƏK ÇAKRASI',emoji:'💚',desc:'Sevgi, bağışlama, mərhəmət. Sevgi istəyir.',lines:['Mən səni həqiqətən sevirdim, sən bunu hiss eləmədin?','Mən bağışlaya bilərəm, amma unutmaq çətindir.','Mən hamını sevirəm, amma özümü unuturam.']};
-if(n==5) return {name:'BOĞAZ ÇAKRASI',emoji:'🔵',desc:'Danışmaq, həqiqət. Eşidilmək istəyir.',lines:['Mən danışmaq istəyirəm, məni dinlə.','Mənim sözüm eşidilməyəndə içimdə partlayıram.','Mən həqiqəti deyirəm, kimsə incisə də.']};
-if(n==6) return {name:'3-CÜ GÖZ',emoji:'🟣',desc:'İntuisiya, hiss etmək. Anlaşılmaq istəyir.',lines:['Mən sənin demədiyini də hiss edirəm.','Mən yuxuda belə səni görürəm, bu adi deyil.','Mənə yalan danışma, mən onsuz da bilirəm.']};
-if(n==7) return {name:'İLAHİ ÇAKRA',emoji:'⚪',desc:'İnam, sakitlik, tale. Məna axtarır.',lines:['Hər şeyin bir səbəbi var, bu da belə olmalı idi.','Mən Allaha buraxdım, ürəyim rahatdır.','Mən tək deyiləm, bunu hiss edirəm.']};
-if(n==8) return {name:'GÜC - MƏDƏ',emoji:'🟡',desc:'Pul, güc, nəzarət. Uğur istəyir.',lines:['Mən həyatda nəsə olmalıyam, boş yaşaya bilmərəm.','Mən hamıya kömək edirəm, amma qarşılığını da istəyirəm.','Mən güclüyəm, amma içimdə də yoruluram.']};
-return {name:'İLAHİ SEVGİ',emoji:'💜',desc:'Hamıya sevgi, insanlıq. Xeyir istəyir.',lines:['Mən hamının yaxşı olmasını istəyirəm.','Mən kin saxlaya bilmirəm, ürəyim qoymur.','Mən sevgiyə inanıram, hələ də.']};
+if(n==1) return {name:'KÖK ÇAKRA',emoji:'🔴',desc:'Təhlükəsizlik, pul, ailə axtarır.',show:'Çöldə: Sakit, güclü, heç nədən qorxmuruq kimi görünür.',inner:'İçində: Həmişə qorxur. Birdən pulum bitər, birdən məni atarlar, birdən tək qalaram deyə içində fırtına var. Amma bunu heç kimə demir.',zayif:'Zəif yeri: Tərk edilmək qorxusu. Güvən verilsə, ömürlük sədaqətli olur.',lines:['Mən səni buraxmaram, amma sən də məni buraxma, olar?','Mən sabahı fikirləşirəm, sən bugünü. Ona görə dalaşırıq.','Mən çox danışmıram, amma içimdə hər şeyi hiss edirəm.','Sən getsən mən neyləyərəm, bunu heç fikirləşmisən?','Mənə pul yox, güvən lazımdır. Güvən versən, hər şeyi verərəm.','Mən sənə möhkəm bağlanmışam, ona görə səni itirməkdən qorxuram.']};
+if(n==2) return {name:'SAKRAL ÇAKRA',emoji:'🟠',desc:'Hisslər, zövq, yaradıcılıq axtarır.',show:'Çöldə: Gülür, əylənir, heç vecinə deyil kimi görünür.',inner:'İçində: Hamıdan çox hiss edir, amma hisslərini göstərməkdən utanır. Gecələr tək qalanda ağlayır, səhər gülür.',zayif:'Zəif yeri: Görünməyən sevgi. Soyuq davranılsa, özünü dəyərsiz hiss edir.',lines:['Mən gülürəm, amma içimdə gülmürəm, bunu heç kim bilmir.','Mənə bir az istilik ver, mən sənə bütün dünyanı verim.','Sən soyuq olanda mən özümü istənilməyən kimi hiss edirəm.','Mən hisslərimi deyə bilmirəm, ona görə susuram, susmağım getmək deyil.','Mən səninlə olanda özümü canlı hiss edirəm, başqa vaxt boşam.','Mən sevgini sözlə yox, toxunuşla, baxışla başa düşürəm.']};
+if(n==3) return {name:'MƏDƏ ÇAKRASI',emoji:'🟡',desc:'Güc, hörmət, özünə güvən axtarır.',show:'Çöldə: Güclü, qətiyyətli, heç kimə ehtiyacı yoxdur kimi görünür.',inner:'İçində: Əslində çox yorulub. Həmişə güclü görünməkdən yorulub. Biri gəlib desin ki, sən də yorula bilərsən, mən varam. Bunu çox istəyir, amma demir.',zayif:'Zəif yeri: Hörmətsizlik. Alçaldılsa, bir dəfəyə silir, amma içində çox ağrıyır.',lines:['Mən zəif görünmək istəmirəm, ona görə güclü danışıram.','Mənə hörmət elə, mən sənə canımı da verərəm.','Mən yalvarmaram, amma içimdə yalvarıram ki, getmə.','Mən hamının qarşısında güclüyəm, amma tək qalanda mən də dağılıram.','Sən mənim zəif yerimi görsən, məni daha çox sevərsən, yoxsa atarsan?','Mən sevirəm, amma sevgimi göstərməyi bacarmıram, ona görə sərt görünürəm.']};
+if(n==4) return {name:'ÜRƏK ÇAKRASI',emoji:'💚',desc:'Sevgi, bağışlama, mərhəmət axtarır.',show:'Çöldə: Hamını bağışlayır, hamını sevir, heç kimə kin saxlamır kimi görünür.',inner:'İçində: Hamıdan çox qırılıb. Bağışlayıram deyir, amma gecələr o sözləri tək-tək xatırlayır. Sevgisini verməkdən yorulub, amma yenə də verir.',zayif:'Zəif yeri: İstifadə olunmaq. Onun sevgisindən istifadə edəni hiss edir, amma yenə də sevir.',lines:['Mən səni həqiqətən sevdim, sən bunu oyun sandın.','Mən bağışlayıram, amma unutduğumu sanma, ürəyimdə qalır.','Mən hamıya sevgi verirəm, bəs mənə kim sevgi verəcək?','Mən küsəndə susuram, çünki danışsam ağlayacağam.','Sən məni incitdin, mən yenə də sənin yaxşı olmağını istəyirəm, bu necə olur?','Mən bir də sevməyəcəm deyirəm, amma ürəyim yenə də sevir, mənə qulaq asmır.']};
+if(n==5) return {name:'BOĞAZ ÇAKRASI',emoji:'🔵',desc:'Danışmaq, eşidilmək axtarır.',show:'Çöldə: Çox danışır, açıq sözlüdür, heç nədən çəkinmir kimi görünür.',inner:'İçində: Əslində eşidilmədiyi üçün çox danışır. Biri onu həqiqətən dinləsə, susacaq. Çünki illərdir içində yığılıb.',zayif:'Zəif yeri: Eşidilməmək. Sözü kəsiləndə özünü yox sayılmış kimi hiss edir.',lines:['Mən çox danışıram, çünki məni heç kim dinləmir.','Mənim sözümü kəsmə, mən illərdir susuram.','Mən həqiqəti deyirəm, ona görə hamı məndən qaçır.','Sən məni dinləsən, mən sənə hər şeyi deyərəm, heç nə gizlətmərəm.','Mən susanda bil ki, artıq ümidim qalmayıb.','Mən sevgimi də sözlə deyirəm, amma sən hərəkət istəyirsən, mən söz istəyirəm.']};
+if(n==6) return {name:'3-CÜ GÖZ',emoji:'🟣',desc:'Hiss etmək, anlamaq axtarır.',show:'Çöldə: Sakit, sirli, hər şeyi bilir kimi görünür.',inner:'İçində: Hamının yalanını, gizlətdiyini hiss edir, amma demir. Bu onu çox yorur. İnsanlardan qaçmaq istəyir, çünki çox şey görür.',zayif:'Zəif yeri: Yalan. Yalanı hiss edir, amma sübut edə bilmir, ona görə içində əzilir.',lines:['Mən sənin demədiyini də bilirəm, sadəcə demirəm.','Mən yuxumda belə səni görürəm, bu adi deyil, hiss edirəm.','Mənə yalan danışma, mən onsuz da hiss edirəm, sadəcə susuram.','Mən insanları tez tanıyıram, ona görə az adamla danışıram.','Sən mənə düzünü desən, mən səni daha çox sevərəm.','Mənim intuisiyam məni heç vaxt aldatmadı, səni də əvvəlcədən hiss etmişdim.']};
+if(n==7) return {name:'İLAHİ ÇAKRA',emoji:'⚪',desc:'Məna, sakitlik, inam axtarır.',show:'Çöldə: Sakit, hər şeyi Allaha buraxmış, heç nə vecinə deyil kimi görünür.',inner:'İçində: Bəzən çox təkdir. Hamı onu güclü sanır, ona görə heç kim ondan halını soruşmur. O da içində Allahla danışır.',zayif:'Zəif yeri: Təklik. Hamı onu uzaq sanır, amma o yaxınlıq istəyir.',lines:['Hər şeyin səbəbi var, mən buna inanıram, amma bəzən çətin olur.','Mən Allaha buraxdım deyirəm, amma gecələr yenə də fikirləşirəm.','Mən tək qalmağı sevirəm, amma tək qalmaq istəmirəm, fərqi var.','Sən mənə gəlsən, mən sənə sakitlik verərəm, amma sən məni başa düşməlisən.','Mən insanlardan çox, mənadan danışıram, ona görə məni başa düşmürlər.','Mən səni dualarımda da istəmişəm, bunu biləsən.']};
+if(n==8) return {name:'GÜC - MƏDƏ',emoji:'🟡',desc:'Uğur, pul, nəzarət axtarır.',show:'Çöldə: Uğurlu, pulu var, hər şeyi idarə edir kimi görünür.',inner:'İçində: Uğur qazandıqca daha çox boşluq hiss edir. Pulu var, amma sevgisi yoxdur. Bunu heç kimə demir.',zayif:'Zəif yeri: Sevgisizlik. Uğuruna görə sevildiyini fikirləşir, həqiqi sevgidən qorxur.',lines:['Mən çox işləyirəm, çünki boş qalanda fikirləşirəm.','Mənə pul yox, həqiqi sevgi lazımdır, amma bunu demək ayıbdır.','Mən hamıya kömək edirəm, amma mənə heç kim kömək eləmir.','Sən məni puluma görə yox, özümə görə sevirsən? Bunu bilmək istəyirəm.','Mən güclü görünürəm, amma içimdə biri mənə sarılsın istəyirəm.','Mən yoruldum, amma dayanmaqdan qorxuram, dayansam yıxılacağam.']};
+return {name:'İLAHİ SEVGİ',emoji:'💜',desc:'Hamıya sevgi, insanlıq axtarır.',show:'Çöldə: Hamını sevir, hamıya kömək edir, mələksən kimi görünür.',inner:'İçində: Hamıya verdiyi sevgini özünə verə bilmir. Özünü ən axıra qoyur. Gecələr özü üçün ağlayır.',zayif:'Zəif yeri: Özünü unutmaq. Hamını xilas edir, özünü xilas edə bilmir.',lines:['Mən hamını fikirləşirəm, özümü heç vaxt.','Mən səni də bağışladım, amma özümü bağışlaya bilmirəm.','Mən sevgiyə inanıram, amma indi çox yorğunam.','Sən mənimlə olanda mən özümü daha yaxşı insan kimi hiss edirəm.','Mən kiməsə yük olmaq istəmirəm, ona görə heç nə demirəm.','Mənim də sevilməyə ehtiyacım var, bunu deməkdən utanıram.']};
 }
 function go(){
 var n1=document.getElementById('n1').value;if(!n1) n1='1-ci İnsan';
@@ -43,21 +43,19 @@ else if((c1==1&&c2==4)||(c1==4&&c2==1)) uy=92;
 else if((c1==2&&c2==4)||(c1==4&&c2==2)) uy=90;
 else uy=70+Math.abs(c1-c2);
 if(uy>97) uy=97;
-var h='<div class="box"><div class="big">Uyğunluq: %'+uy+'</div><p style="text-align:center">'+n1+' - '+a.emoji+' '+a.name+'<br>'+n2+' - '+b.emoji+' '+b.name+'</p>';
-h+='<p><b>'+n1+':</b> '+a.desc+'</p><p><b>'+n2+':</b> '+b.desc+'</p></div>';
-h+='<div class="box"><b>💬 DANIŞIQ:</b><br>';
-h+='<div class="left"><b>'+n1+' ('+a.name+'):</b><br>'+a.lines[0]+'</div>';
-h+='<div class="right"><b>'+n2+' ('+b.name+'):</b><br>'+b.lines[0]+'</div>';
-h+='<div class="left"><b>'+n1+':</b><br>'+a.lines[1]+'</div>';
-h+='<div class="right"><b>'+n2+':</b><br>'+b.lines[1]+'</div>';
-h+='<div class="left"><b>'+n1+':</b><br>'+a.lines[2]+'</div>';
-h+='<div class="right"><b>'+n2+':</b><br>'+b.lines[2]+'</div>';
+var h='<div class="box"><div class="big">Uyğunluq: %'+uy+'</div><p style="text-align:center">'+n1+' - '+a.emoji+' '+a.name+'<br>'+n2+' - '+b.emoji+' '+b.name+'</p></div>';
+h+='<div class="box"><span class="title">🔍 '+n1+' - İÇ ÜZÜ TAM:</span><br><br><b>Çöldə:</b> '+a.show+'<br><br><b>İçində:</b> '+a.inner+'<br><br><b>Zəif yeri:</b> '+a.zayif+'</div>';
+h+='<div class="box"><span class="title">🔍 '+n2+' - İÇ ÜZÜ TAM:</span><br><br><b>Çöldə:</b> '+b.show+'<br><br><b>İçində:</b> '+b.inner+'<br><br><b>Zəif yeri:</b> '+b.zayif+'</div>';
+h+='<div class="box"><b>💬 UZUN DANIŞIQ:</b><br>';
+for(var i=0;i<6;i++){
+h+='<div class="left"><b>'+n1+':</b><br>'+a.lines[i]+'<br><span class="inner">İçindən: '+a.inner+'</span></div>';
+h+='<div class="right"><b>'+n2+':</b><br>'+b.lines[i]+'<br><span class="inner">İçindən: '+b.inner+'</span></div>';
+}
 h+='</div>';
-h+='<div class="box"><b>🔮 NƏTİCƏ:</b><br>';
-if(c1==4&&c2==3) h+='Ürək sevir, Mədə qorunur. Biri çox sevir, biri gücünü göstərir. Biri bağışlayır, biri sildirib atır. Bir-birinizi tamamlayırsınız, amma biri əyilməyi öyrənməlidir.';
-else if(c1==3&&c2==4) h+='Mədə qorunur, Ürək sevir. Biri çox sevir, biri gücünü göstərir. Bir-birinizi tamamlayırsınız.';
-else if(c1==c2) h+='Eyni çakrasınız! Bir-birinizi çox yaxşı başa düşürsünüz, amma eyni zəifliyiniz də var. Biri güclü olmalıdır.';
-else h+='Fərqli çakralar, fərqli dillər. Biri hisslə, biri güclə danışır. Bir-birinizi dinləməyi öyrənsəniz, ən güclü cütlük olarsınız.';
+h+='<div class="box"><b>🔮 SON NƏTİCƏ:</b><br>';
+if((c1==4&&c2==3)||(c1==3&&c2==4)) h+='Ürək sevir, Mədə qorunur. Biri sevgisini göstərir, biri gizlədir. Ürək olan adam həmişə birinci yazacaq, Mədə olan adam həmişə gözləyəcək. Əgər Mədə olan adam bir dəfə ürəyini açsa, bu cütlük heç vaxt ayrılmayacaq. Amma Ürək olan adam da özünü əzdirməyi dayandırmalıdır.';
+else if(c1==c2) h+='Eyni çakrasınız! Bir-birinizi güzgü kimi görürsünüz. Eyni güclü tərəfiniz var, eyni zəifliyiniz də var. Biri bir az fərqli davranmağı öyrənməlidir, yoxsa eyni yerdə fırlanacaqsınız.';
+else h+='Fərqli çakralar, fərqli dillər. Biri hisslə danışır, biri güclə. Biri içində ağlayır, biri içində susur. Bir-birinizin iç üzünü başa düşsəniz, ən güclü cütlük siz olacaqsınız. Başa düşməsəniz, həmişə biri sevir, biri qaçır kimi olacaq.';
 h+='</div>';
 document.getElementById('out').innerHTML=h;
 }
