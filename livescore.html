@@ -1,0 +1,16 @@
+function simulateMatch(home,away){
+  // DAHA ÇOX RANDOM - güc demək olar ki təsir eləmir
+  let diff=(home.str-away.str)/25 + 0.15; // əvvəl 8 idi, indi 25 - güc azaldı
+  let hg=Math.max(0,Math.round(1.2+diff+ (Math.random()*3.2-1.4)));
+  let ag=Math.max(0,Math.round(1.2-diff+ (Math.random()*3.2-1.4)));
+  
+  // 35% şansla nəticə tərsinə dönür - zəif qalib gəlir
+  if(Math.random()<0.35){let tmp=hg;hg=ag;ag=tmp;}
+  
+  // 10% şansla tam çılğın hesab - 5-4, 6-3 kimi
+  if(Math.random()<0.10){
+    hg=Math.floor(Math.random()*6);
+    ag=Math.floor(Math.random()*6);
+  }
+  return {hg,ag,events:[]};
+}
