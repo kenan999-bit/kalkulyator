@@ -1,35 +1,10 @@
 <!DOCTYPE html>
-<html lang="az"><head><meta charset="UTF-8">
+<html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Super Liqa 16 - AUTO</title>
-<style>body{background:#0f172a;color:#fff;font-family:Arial;padding:12px}h1{text-align:center;color:#22c55e;font-size:21px}button{background:#22c55e;border:0;padding:14px;width:100%;border-radius:10px;font-weight:900;font-size:16px}table{width:100%;background:#1e293b;border-radius:10px;border-collapse:collapse;font-size:13px}td,th{padding:7px;text-align:center;border-bottom:1px solid #334155}.m{display:flex;justify-content:space-between;background:#1e293b;padding:10px;margin:6px 0;border-radius:10px}.s{background:#000;padding:4px 10px;border-radius:8px;font-weight:900}.tab{flex:1;padding:10px;background:#334155;border-radius:10px;text-align:center;cursor:pointer}.active{background:#22c55e;color:#000}.tabs{display:flex;gap:8px;margin:10px 0}.hidden{display:none}.top{display:flex;justify-content:space-between;background:#1e293b;padding:10px;border-radius:10px;font-size:13px}</style></head>
-<body><h1>⚽ SUPER LIQA 16 - AUTO LIVE</h1>
-<div class="top"><div id="info">Tur: 1 / 30</div><div id="status">⏳ Başlayır...</div></div>
-<button onclick="location.reload()">🔄 Yenidən Başlat</button>
-<div class="tabs"><div class="tab active" onclick="tab('a',this)">CANLI</div><div class="tab" onclick="tab('b',this)">CƏDVƏL</div></div>
-<div id="a"><div id="matches"></div></div>
-<div id="b" class="hidden"><table><tr><th>#</th><th>Komanda</th><th>O</th><th>Q</th><th>B</th><th>M</th><th>X</th></tr><tbody id="tb"></tbody></table></div>
-<script>
-var T=["Real Madrid","Man City","Bayern","Barcelona","Arsenal","PSG","Inter","Juventus","Qalatasaray","Fenerbahce","Qarabag","Besiktas","Trabzonspor","Neftci","Sabah","Zire"];
-var S={}; T.forEach(t=>S[t]={p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0});
-var F=[],r=0;
-function fix(){var a=[...T],R=[];for(var i=0;i<15;i++){var m=[];for(var j=0;j<8;j++)m.push([a[j],a[15-j]]);R.push(m);var l=a.pop();a.splice(1,0,l);}var S2=R.map(x=>x.map(y=>[y[1],y[0]]));F=[...R,...S2];}
-function tab(id,e){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));e.classList.add('active');document.getElementById('a').classList.toggle('hidden',id!='a');document.getElementById('b').classList.toggle('hidden',id!='b');}
-function render(){var s=[...T].sort((a,b)=>S[b].pts-S[a].pts);document.getElementById('tb').innerHTML=s.map((t,i)=>`<tr><td>${i+1}</td><td style="text-align:left">${t}</td><td>${S[t].p}</td><td>${S[t].w}</td><td>${S[t].d}</td><td>${S[t].l}</td><td><b>${S[t].pts}</b></td></tr>`).join('');}
-function sleep(ms){return new Promise(x=>setTimeout(x,ms));}
-async function play(){
- if(r>=30){r=0;T.forEach(t=>S[t]={p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0});fix();}
- document.getElementById('status').innerText="🔴 CANLI - Tur "+(r+1);
- var games=F[r].map(m=>{var hg=Math.floor(Math.random()*5),ag=Math.floor(Math.random()*5);if(Math.random()<0.15){hg=Math.floor(Math.random()*7);ag=Math.floor(Math.random()*7);}return {h:m[0],a:m[1],hg:hg,ag:ag,ch:0,ca:0};});
- for(var min=1;min<=90;min+=15){
-  games.forEach(g=>{if(g.ch<g.hg&&Math.random()<0.5)g.ch++;if(g.ca<g.ag&&Math.random()<0.5)g.ca++;});
-  document.getElementById('matches').innerHTML=games.map(g=>`<div class="m"><span>${g.h}</span><span class="s">${g.ch} - ${g.ca}</span><span>${g.a}</span></div>`).join('');
-  await sleep(600);
- }
- games.forEach(g=>{var hs=S[g.h],as=S[g.a];hs.p++;as.p++;hs.gf+=g.hg;hs.ga+=g.ag;as.gf+=g.ag;as.ga+=g.hg;if(g.hg>g.ag){hs.w++;hs.pts+=3;as.l++}else if(g.hg<g.ag){as.w++;as.pts+=3;hs.l++}else{hs.d++;as.d++;hs.pts++;as.pts++;}});
- r++;document.getElementById('info').innerText="Tur: "+Math.min(r+1,30)+" / 30";render();
- if(r>=30){document.getElementById('status').innerText="🏆 Liqa bitdi! Yeni sezon başlayır...";await sleep(3000);}
-}
-// AVTO BAŞLAT - heç nəyə basmağa ehtiyac yoxdur
-fix();render();
-document.getElementById('matches').innerHTML=F[0].map(m=>`<div class="m"><span>${m[0]}</
+<title>Super Liqa 16</title>
+<style>body{background:#0f172a;color:#fff;font-family:Arial;padding:12px}h1{text-align:center;color:#22c55e}table{width:100%;background:#1e293b;border-radius:10px;border-collapse:collapse;font-size:13px}td,th{padding:7px;text-align:center;border-bottom:1px solid #334155}.m{display:flex;justify-content:space-between;background:#1e293b;padding:10px;margin:6px 0;border-radius:10px}.s{background:#000;padding:4px 10px;border-radius:8px;font-weight:900}.tab{flex:1;padding:10px;background:#334155;border-radius:10px;text-align:center}.active{background:#22c55e;color:#000}.tabs{display:flex;gap:8px;margin:10px 0}.hidden{display:none}.top{background:#1e293b;padding:12px;border-radius:10px;text-align:center;font-weight:700}.goal{color:#facc15;font-size:13px}</style></head>
+<body><h1>⚽ SUPER LIQA 16</h1>
+<div class="top"><div id="info">Baslama: 20 Dekabr 2026 - 20:00</div><div id="clock">Dəqiqə: -</div></div><br>
+<div class="tabs"><div class="tab active" id="t1" onclick="showTab(1)">CANLI</div><div class="tab" id="t2" onclick="showTab(2)">CEDVEL</div></div>
+<div id="a"><div id="matches"></div><div id="ev"></div></div>
+<div id="b" class="hidden"><table><tr>
