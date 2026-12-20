@@ -1,16 +1,64 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Liga 16 - LiveScore</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f172a;color:#fff;margin:0;padding:12px}
+h1{text-align:center;color:#22c55e;margin:8px 0;font-size:22px}
+.top{display:flex;justify-content:space-between;align-items:center;background:#1e293b;padding:10px;border-radius:12px;font-size:13px}
+button{background:#22c55e;color:#000;border:0;padding:14px;border-radius:10px;font-weight:900;font-size:16px;cursor:pointer;width:100%;margin:10px 0}
+button:disabled{opacity:.5}
+.live{background:#111827;border:1px solid #374151;border-radius:12px;padding:10px;margin-bottom:12px}
+.match{display:flex;justify-content:space-between;align-items:center;background:#1e293b;margin:6px 0;padding:10px;border-radius:10px;font-size:14px}
+.score{font-weight:900;font-size:18px;background:#000;padding:4px 10px;border-radius:8px;min-width:70px;text-align:center}
+.goal{color:#facc15;font-size:13px}
+table{width:100%;border-collapse:collapse;background:#1e293b;border-radius:12px;overflow:hidden;font-size:13px}
+th,td{padding:7px 5px;text-align:center;border-bottom:1px solid #334155}
+th{background:#020617}
+td:first-child{text-align:left}
+.tabs{display:flex;gap:8px;margin:10px 0}
+.tab{flex:1;padding:10px;text-align:center;background:#334155;border-radius:10px;cursor:pointer;font-weight:700;font-size:13px}
+.tab.active{background:#22c55e;color:#000}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<h1>⚽ SUPER LİQA 16 - LIVESCORE</h1>
+<div class="top"><div id="turInfo">Tur: 1 / 30</div><div id="gunInfo">Gün: 1</div><div id="sezon">Sezon: 1</div></div>
+<button id="playBtn" onclick="playDay()">▶ GÜNÜ OYNA - 8 OYUN</button>
+<div class="tabs"><div class="tab active" onclick="showTab('canli',this)">CANLI</div><div class="tab" onclick="showTab('cedvel',this)">CƏDVƏL</div><div class="tab" onclick="showTab('bomb',this)">BOMBARDİR</div></div>
+<div id="canli"><div class="live"><b id="liveTitle">Bu günkü oyunlar</b><div id="matches"></div><div id="events"></div></div></div>
+<div id="cedvel" class="hidden"><table><thead><tr><th>#</th><th>Komanda</th><th>O</th><th>Q</th><th>B</th><th>M</th><th>Qol</th><th>X</th></tr></thead><tbody id="tableBody"></tbody></table></div>
+<div id="bomb" class="hidden"><table><thead><tr><th>Oyunçu</th><th>Komanda</th><th>Qol</th></tr></thead><tbody id="scorerBody"></tbody></table></div>
+<script>
+const teams=[
+{name:"Real Madrid",str:92,short:"RMA",color:"#fff"},
+{name:"Man City",str:91,short:"MCI",color:"#6cabdd"},
+{name:"Bayern",str:90,short:"BAY",color:"#dc2626"},
+{name:"Barcelona",str:90,short:"BAR",color:"#a50044"},
+{name:"Arsenal",str:89,short:"ARS",color:"#ef0107"},
+{name:"PSG",str:88,short:"PSG",color:"#004170"},
+{name:"Inter",str:87,short:"INT",color:"#0068a8"},
+{name:"Juventus",str:85,short:"JUV",color:"#ccc"},
+{name:"Qalatasaray",str:82,short:"GAL",color:"#f5a800"},
+{name:"Fənərbaxça",str:81,short:"FEN",color:"#0b2e6b"},
+{name:"Qarabağ",str:80,short:"QAR",color:"#fff"},
+{name:"Beşiktaş",str:79,short:"BJK",color:"#fff"},
+{name:"Trabzonspor",str:78,short:"TRA",color:"#7a1c1c"},
+{name:"Neftçi",str:74,short:"NEF",color:"#fff"},
+{name:"Sabah",str:73,short:"SAB",color:"#2563eb"},
+{name:"Zirə",str:71,short:"ZIR",color:"#16a34a"},
+];
+const players={};
+teams.forEach(t=>{players[t.name]=["Qolçu 9","Vinger 7","Kapitan 10","Striker 11","Yarım 8"].map(n=>({name:n+" ("+t.short+")",team:t.name,goals:0}))});
+let stats={}, fixtures=[], round=0, season=1, day=1;
+function resetStats(){stats={};teams.forEach(t=>{stats[t.name]={p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}});Object.values(players).flat().forEach(p=>p.goals=0);}
+function makeFixtures(){let arr=[...teams];let rounds=[];for(let r=0;r<15;r++){let rm=[];for(let i=0;i<8;i++){rm.push({home:arr[i],away:arr[15-i]})}rounds.push(rm);let last=arr.pop();arr.splice(1,0,last);}let second=rounds.map(r=>r.map(m=>({home:m.away,away:m.home})));fixtures=[...rounds,...second];}
+function showTab(id,el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');['canli','cedvel','bomb'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
+function renderTable(){let sorted=[...teams].sort((a,b)=>{let sa=stats[a.name],sb=stats[b.name];return (sb.pts-sa.pts)||((sb.gf-sb.ga)-(sa.gf-sa.ga))||(sb.gf-sa.gf)});document.getElementById('tableBody').innerHTML=sorted.map((t,i)=>{let s=stats[t.name];return `<tr><td>${i+1}</td><td><span style="color:${t.color}">●</span> ${t.name}</td><td>${s.p}</td><td>${s.w}</td><td>${s.d}</td><td>${s.l}</td><td>${s.gf}:${s.ga}</td><td><b>${s.pts}</b></td></tr>`}).join('');let scorers=Object.values(players).flat().sort((a,b)=>b.goals-a.goals).slice(0,10);document.getElementById('scorerBody').innerHTML=scorers.map(p=>`<tr><td>${p.name}</td><td>${p.team}</td><td><b>${p.goals}</b></td></tr>`).join('');}
 function simulateMatch(home,away){
-  // DAHA ÇOX RANDOM - güc demək olar ki təsir eləmir
-  let diff=(home.str-away.str)/25 + 0.15; // əvvəl 8 idi, indi 25 - güc azaldı
-  let hg=Math.max(0,Math.round(1.2+diff+ (Math.random()*3.2-1.4)));
-  let ag=Math.max(0,Math.round(1.2-diff+ (Math.random()*3.2-1.4)));
-  
-  // 35% şansla nəticə tərsinə dönür - zəif qalib gəlir
-  if(Math.random()<0.35){let tmp=hg;hg=ag;ag=tmp;}
-  
-  // 10% şansla tam çılğın hesab - 5-4, 6-3 kimi
-  if(Math.random()<0.10){
-    hg=Math.floor(Math.random()*6);
-    ag=Math.floor(Math.random()*6);
-  }
-  return {hg,ag,events:[]};
-}
+  let diff=(home.str-away.str)/35 + 0.08;
+  let hg=Math.max(0,Math.round(1.25+diff+(Math.random()*3.8-1
