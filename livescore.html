@@ -7,4 +7,60 @@
 <div class="top"><div id="info">Baslama: 20 Dekabr 2026 - 20:00</div><div id="clock">Dəqiqə: -</div></div><br>
 <div class="tabs"><div class="tab active" id="t1" onclick="showTab(1)">CANLI</div><div class="tab" id="t2" onclick="showTab(2)">CEDVEL</div></div>
 <div id="a"><div id="matches"></div><div id="ev"></div></div>
-<div id="b" class="hidden"><table><tr>
+<div id="b" class="hidden"><table><tr><th>#</th><th>Komanda</th><th>O</th><th>Q</th><th>B</th><th>M</th><th>X</th></tr><tbody id="tb"></tbody></table></div>
+<script>
+var START = new Date(2026, 11, 20, 20, 0, 0);
+var T=["Real Madrid","Man City","Bayern","Barcelona","Arsenal","PSG","Inter","Juventus","Qalatasaray","Fenerbahce","Qarabag","Besiktas","Trabzonspor","Neftci","Sabah","Zire"];
+var S={};
+for(var i=0;i<T.length;i++){S[T[i]]={p:0,w:0,d:0,l:0,pts:0};}
+var F=[],r=0,playing=false;
+function fix(){var a=T.slice();var R=[];for(var i=0;i<15;i++){var m=[];for(var j=0;j<8;j++){m.push([a[j],a[15-j]]);}R.push(m);var l=a.pop();a.splice(1,0,l);}var S2=[];for(var k=0;k<R.length;k++){var nm=[];for(var q=0;q<R[k].length;q++){nm.push([R[k][q][1],R[k][q][0]]);}S2.push(nm);}F=R.concat(S2);}
+function showTab(n){document.getElementById('t1').className='tab'+(n==1?' active':'');document.getElementById('t2').className='tab'+(n==2?' active':'');document.getElementById('a').className=n==1?'':'hidden';document.getElementById('b').className=n==2?'':'hidden';}
+function render(){var s=T.slice();s.sort(function(a,b){return S[b].pts-S[a].pts;});var h='';for(var i=0;i<s.length;i++){var t=s[i];h+='<tr><td>'+(i+1)+'</td><td style="text-align:left">'+t+'</td><td>'+S[t].p+'</td><td>'+S[t].w+'</td><td>'+S[t].d+'</td><td>'+S[t].l+'</td><td><b>'+S[t].pts+'</b></td></tr>';}document.getElementById('tb').innerHTML=h;}
+function playRound(){
+if(playing) return;
+playing=true;
+if(r>=30){r=0;for(var i=0;i<T.length;i++){S[T[i]]={p:0,w:0,d:0,l:0,pts:0};}fix();}
+var games=F[r];
+var scores=[];
+for(var i=0;i<games.length;i++){scores.push({h:games[i][0],a:games[i][1],hg:0,ag:0});}
+document.getElementById('ev').innerHTML='';
+document.getElementById('info').innerHTML='Tur '+(r+1)+' / 30 - 8 OYUN EYNİ VAXTDA BAŞLADI';
+var minute=0;
+var timer=setInterval(function(){
+minute++;
+document.getElementById('clock').innerHTML='Dəqiqə: '+minute+' / 90';
+for(var i=0;i<scores.length;i++){
+if(Math.random()<0.035){scores[i].hg++;document.getElementById('ev').innerHTML='<div class="goal">'+minute+'-ci dəq - QOL! '+scores[i].h+' '+scores[i].hg+'-'+scores[i].ag+' '+scores[i].a+'</div>'+document.getElementById('ev').innerHTML;}
+if(Math.random()<0.035){scores[i].ag++;document.getElementById('ev').innerHTML='<div class="goal">'+minute+'-ci dəq - QOL! '+scores[i].h+' '+scores[i].hg+'-'+scores[i].ag+' '+scores[i].a+'</div>'+document.getElementById('ev').innerHTML;}
+}
+var html='';
+for(var i=0;i<scores.length;i++){html+='<div class="m"><span>'+scores[i].h+'</span><span class="s">'+scores[i].hg+' - '+scores[i].ag+'</span><span>'+scores[i].a+'</span></div>';}
+document.getElementById('matches').innerHTML=html;
+if(minute>=90){
+clearInterval(timer);
+for(var i=0;i<scores.length;i++){var hs=S[scores[i].h];var as=S[scores[i].a];hs.p++;as.p++;if(scores[i].hg>scores[i].ag){hs.w++;hs.pts+=3;as.l++;}else if(scores[i].hg<scores[i].ag){as.w++;as.pts+=3;hs.l++;}else{hs.d++;as.d++;hs.pts++;as.pts++;}}
+r++;render();
+document.getElementById('info').innerHTML='Tur '+r+' bitdi! Final - Novbeti tur 10 saniyeye baslayir...';
+document.getElementById('clock').innerHTML='90 / 90 - BITDI';
+playing=false;
+setTimeout(playRound,10000);
+}
+},800);
+}
+fix();render();
+var first='';
+for(var i=0;i<F[0].length;i++){first+='<div class="m"><span>'+F[0][i][0]+'</span><span class="s">- : -</span><span>'+F[0][i][1]+'</span></div>';}
+document.getElementById('matches').innerHTML=first;
+function checkStart(){
+var now=new Date();
+if(now>=START){playRound();}
+else{
+var diff=Math.floor((START-now)/1000);
+var hh=Math.floor(diff/3600);var mm=Math.floor((diff%3600)/60);var ss=diff%60;
+document.getElementById('info').innerHTML='Oyunlar baslayir: 20 Dekabr 20:00 - Qalan: '+hh+' saat '+mm+' deq '+ss+' san';
+setTimeout(checkStart,1000);
+}
+}
+checkStart();
+</script></body></html>
