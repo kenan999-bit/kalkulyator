@@ -1,88 +1,51 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Super Liqa 16 - Real</title>
-<style>body{background:#0f172a;color:#fff;font-family:Arial;padding:12px}h1{text-align:center;color:#22c55e}table{width:100%;background:#1e293b;border-radius:10px;border-collapse:collapse;font-size:13px}td,th{padding:7px;text-align:center;border-bottom:1px solid #334155}.m{display:flex;justify-content:space-between;background:#1e293b;padding:10px;margin:6px 0;border-radius:10px}.s{background:#000;padding:4px 10px;border-radius:8px;font-weight:900}.tab{flex:1;padding:10px;background:#334155;border-radius:10px;text-align:center}.active{background:#22c55e;color:#000}.tabs{display:flex;gap:8px;margin:10px 0}.hidden{display:none}.top{background:#1e293b;padding:12px;border-radius:10px;text-align:center;font-weight:700}.goal{color:#facc15;font-size:13px;background:#1e293b;padding:8px;border-radius:8px;margin:4px 0}.live{color:#ef4444;animation:blink 1s infinite}@keyframes blink{50%{opacity:.3}}</style></head>
-<body><h1>⚽ SUPER LIQA 16</h1>
-<div class="top"><div id="info">Yuklenir...</div><div id="clock"></div><div id="status"></div></div><br>
-<div class="tabs"><div class="tab active" id="t1" onclick="showTab(1)">CANLI</div><div class="tab" id="t2" onclick="showTab(2)">CEDVEL</div></div>
-<div id="a"><div id="matches"></div><div id="ev"></div></div>
-<div id="b" class="hidden"><table><tr><th>#</th><th>Komanda</th><th>O</th><th>Q</th><th>B</th><th>M</th><th>X</th></tr><tbody id="tb"></tbody></table></div>
+<title>Super Liqa 16</title>
+<style>body{background:#0f172a;color:#fff;font-family:Arial;padding:12px}h1{text-align:center;color:#22c55e}.top{background:#1e293b;padding:14px;border-radius:10px;text-align:center;font-weight:700}.m{display:flex;justify-content:space-between;background:#1e293b;padding:12px;margin:6px 0;border-radius:10px}.s{background:#000;padding:4px 12px;border-radius:8px;font-weight:900}</style></head>
+<body>
+<h1>⚽ SUPER LIQA 16</h1>
+<div class="top"><div id="info">Yuklenir...</div><div id="clock"></div></div><br>
+<div id="matches"></div>
 <script>
-var T=["Real Madrid","Man City","Bayern","Barcelona","Arsenal","PSG","Inter","Juventus","Qalatasaray","Fenerbahce","Qarabag","Besiktas","Trabzonspor","Neftci","Sabah","Zire"];
-function fix(){var a=T.slice();var R=[];for(var i=0;i<15;i++){var m=[];for(var j=0;j<8;j++){m.push([a[j],a[15-j]]);}R.push(m);var l=a.pop();a.splice(1,0,l);}var S2=[];for(var k=0;k<R.length;k++){var nm=[];for(var q=0;q<R[k].length;q++){nm.push([R[k][q][1],R[k][q][0]]);}S2.push(nm);}return R.concat(S2);}
-var F=fix();
-// Tarixe gore sabit random - hamida eyni netice cixir, yaddaş kimi işləyir
-function seeded(s){var x=Math.sin(s)*10000;return x-Math.floor(x);}
-function hash(str){var h=0;for(var i=0;i<str.length;i++){h=h*31+str.charCodeAt(i);}return Math.abs(h);}
-function showTab(n){document.getElementById('t1').className='tab'+(n==1?' active':'');document.getElementById('t2').className='tab'+(n==2?' active':'');document.getElementById('a').className=n==1?'':'hidden';document.getElementById('b').className=n==2?'':'hidden';}
-function getGameScore(round, gameIdx, minute, h, a){
-  // Her oyun ucun 90 deqiqede qollar evvelceden mueyyen olunur - refreshde deyismir
-  var hg=0, ag=0, events=[];
-  for(var m=1;m<=minute;m++){
-    var seedBase = hash(round+"-"+gameIdx+"-"+h+"-"+a+"-"+m);
-    if(seeded(seedBase)<0.022){hg++; events.push({min:m,team:h,score:hg+"-"+ag});}
-    var seedBase2 = hash(round+"-A-"+gameIdx+"-"+h+"-"+a+"-"+m);
-    if(seeded(seedBase2)<0.022){ag++; events.push({min:m,team:a,score:hg+"-"+ag});}
-  }
-  return {hg:hg,ag:ag,events:events};
-}
+var matches=[
+["Man City","Qalatasaray"],
+["Barcelona","Neftci"],
+["Bayern","Qarabag"],
+["Real Madrid","Zire"],
+["Arsenal","Sabah"],
+["PSG","Trabzonspor"],
+["Inter","Besiktas"],
+["Juventus","Fenerbahce"]
+];
 function update(){
   var now=new Date();
-  // Liqa baslangic: 20 Dekabr 2026
-  var leagueStart=new Date(2026,11,20);
-  var today=new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  var dayDiff=Math.floor((today-leagueStart)/86400000);
-  if(dayDiff<0) dayDiff=0;
-  var round = (dayDiff % 30); // her gun 1 tur, 30 gunden sonra yeniden
-  var cycle = Math.floor(dayDiff/30);
-  var roundKey = cycle+"-"+round;
-  var startToday=new Date(now.getFullYear(), now.getMonth(), now.getDate(), 20,10,0);
-  var endToday=new Date(now.getFullYear(), now.getMonth(), now.getDate(), 21,40,0);
-  var games=F[round];
-  var isLive = now>=startToday && now<=endToday;
-  var isFinishedToday = now>endToday;
-  var minute = 0;
-  if(isLive) minute=Math.floor((now-startToday)/60000)+1;
-  if(isFinishedToday) minute=90;
-  if(dayDiff<0) minute=0;
-  // Cedvel: bitmis turlar
-  var S={}; for(var i=0;i<T.length;i++){S[T[i]]={p:0,w:0,d:0,l:0,pts:0};}
-  var finishedRounds = dayDiff; // bugunku tur bitmeyibse onu sayma
-  if(isFinishedToday) finishedRounds = dayDiff+1;
-  // Evvelki gunlerin tam neticeleri
-  for(var r=0;r<Math.min(finishedRounds,30);r++){
-    var g=F[r];
-    for(var gi=0;gi<g.length;gi++){
-      var sc=getGameScore(cycle+"-"+r, gi, 90, g[gi][0], g[gi][1]);
-      var hs=S[g[gi][0]], as=S[g[gi][1]]; hs.p++; as.p++;
-      if(sc.hg>sc.ag){hs.w++; hs.pts+=3; as.l++;}
-      else if(sc.hg<sc.ag){as.w++; as.pts+=3; hs.l++;}
-      else{hs.d++; as.d++; hs.pts++; as.pts++;}
+  var start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),20,10,0);
+  var end=new Date(now.getFullYear(),now.getMonth(),now.getDate(),21,40,0);
+  var html="";
+  var minute=0;
+  if(now>=start && now<=end){ minute=Math.floor((now-start)/60000)+1; document.getElementById("info").innerHTML="● CANLI - Tur 2 / 30 - Her gun 20:10"; document.getElementById("clock").innerHTML="Deqiqe: "+minute+" / 90"; }
+  else if(now>end){ minute=90; document.getElementById("info").innerHTML="Tur 2 bitdi! Novbeti tur sabah 20:10"; document.getElementById("clock").innerHTML="90 / 90 - BITDI"; }
+  else{
+    var d=Math.floor((start-now)/1000);
+    var h=Math.floor(d/3600), m=Math.floor((d%3600)/60), s=d%60;
+    document.getElementById("info").innerHTML="Novbeti tur: Bu gun 20:10 - Tur 2 / 30";
+    document.getElementById("clock").innerHTML="Qalan: "+h+" saat "+m+" deq "+s+" san";
+  }
+  for(var i=0;i<matches.length;i++){
+    var hg=0, ag=0;
+    // Sade, sabit qol hesabi - refreshde deyismir
+    for(var mm=1;mm<=minute;mm++){
+      var seed=(i*1000+mm*7)%100;
+      if(seed<2) hg++;
+      var seed2=(i*1000+mm*13+5)%100;
+      if(seed2<2) ag++;
     }
+    html+='<div class="m"><span>'+matches[i][0]+'</span><span class="s">'+hg+' - '+ag+'</span><span>'+matches[i][1]+'</span></div>';
   }
-  // Bugunku tur davam edirse cedvele elave etme, ancaq bitibse et
-  if(isFinishedToday){
-    // artiq yuxarida sayilib
-  }
-  // Ekrana yaz
-  if(dayDiff<0){
-    document.getElementById('info').innerHTML='Liqa 20 Dekabr 2026 saat 20:00-da başlayır';
-  } else if(isLive){
-    document.getElementById('info').innerHTML='<span class="live">● CANLI</span> Tur '+(round+1)+' / 30 - Hər gün 20:00';
-    document.getElementById('clock').innerHTML='Dəqiqə: '+minute+' / 90 - Həqiqi vaxt';
-    document.getElementById('status').innerHTML='Bitməyə: '+(90-minute)+' dəq qalıb';
-  } else if(isFinishedToday){
-    document.getElementById('info').innerHTML='Tur '+(round+1)+' bitdi! Növbəti tur sabah 20:00';
-    document.getElementById('clock').innerHTML='90 / 90 - BİTDİ';
-  } else {
-    var diff=Math.floor((startToday-now)/1000);
-    var hh=Math.floor(diff/3600), mm=Math.floor((diff%3600)/60), ss=diff%60;
-    document.getElementById('info').innerHTML='Növbəti tur: Bu gün 20:00 - Tur '+(round+1)+' / 30';
-    document.getElementById('clock').innerHTML='Qalan: '+hh+' saat '+mm+' dəq '+ss+' san';
-    document.getElementById('status').innerHTML='Oyun hələ başlamayıb - saat 20:00-da avtomatik başlayacaq';
-  }
-  var html='', evHtml='';
-  var allEvents=[];
-  for(var i=0;i<games.length;i++){
-    var sc=getGameScore(roundKey, i, minute, games[i]
+  document.getElementById("matches").innerHTML=html;
+}
+update();
+setInterval(update,1000);
+</script>
+</body></html>
