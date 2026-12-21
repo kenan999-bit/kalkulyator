@@ -2,14 +2,19 @@
 <html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Super Liqa 16</title>
-<style>body{background:#0f172a;color:#fff;font-family:Arial;padding:12px}h1{text-align:center;color:#22c55e}.top{background:#1e293b;padding:14px;border-radius:10px;text-align:center;font-weight:700}.m{display:flex;justify-content:space-between;background:#1e293b;padding:12px;margin:6px 0;border-radius:10px}.s{background:#000;padding:4px 12px;border-radius:8px;font-weight:900}.tabs{display:flex;gap:8px;margin:10px 0}.tab{flex:1;padding:12px;background:#334155;border-radius:10px;text-align:center;font-weight:900;font-size:13px}.active{background:#22c55e;color:#000}.hidden{display:none}table{width:100%;background:#1e293b;border-radius:10px;border-collapse:collapse;font-size:13px}td,th{padding:8px;text-align:center;border-bottom:1px solid #334155}.roundTitle{background:#22c55e;color:#000;padding:10px;border-radius:10px;font-weight:900;margin:14px 0 6px;text-align:center}.matchBox{background:#1e293b;border-radius:10px;margin:6px 0;overflow:hidden}.events{padding:0 12px 10px;font-size:12px;color:#cbd5e1}.ev{padding:3px 0;border-bottom:1px solid #334155}.ev b{color:#fff}</style></head>
+<style>body{background:#0f172a;color:#fff;font-family:Arial;padding:12px}h1{text-align:center;color:#22c55e}.top{background:#1e293b;padding:14px;border-radius:10px;text-align:center;font-weight:700}.m{display:flex;justify-content:space-between;background:#1e293b;padding:12px;margin:6px 0;border-radius:10px}.s{background:#000;padding:4px 12px;border-radius:8px;font-weight:900}.tabs{display:flex;gap:6px;margin:10px 0}.tab{flex:1;padding:12px;background:#334155;border-radius:10px;text-align:center;font-weight:900;font-size:12px}.active{background:#22c55e;color:#000}.hidden{display:none}table{width:100%;background:#1e293b;border-radius:10px;border-collapse:collapse;font-size:13px}td,th{padding:8px;text-align:center;border-bottom:1px solid #334155}.roundTitle{background:#22c55e;color:#000;padding:10px;border-radius:10px;font-weight:900;margin:14px 0 6px;text-align:center}.matchBox{background:#1e293b;border-radius:10px;margin:6px 0;overflow:hidden}.events{padding:0 12px 10px;font-size:12px;color:#cbd5e1}.ev{padding:3px 0;border-bottom:1px solid #334155}input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:none;background:#334155;color:#fff;font-size:15px;box-sizing:border-box}button{width:100%;padding:12px;margin:6px 0;border:none;border-radius:10px;background:#22c55e;font-weight:900;font-size:16px}button.gray{background:#475569;color:#fff}.userBox{background:#1e293b;padding:14px;border-radius:10px;margin-bottom:10px;text-align:center}.fav{color:#22c55e;font-weight:900}</style></head>
 <body>
 <h1>⚽ SUPER LIQA 16</h1>
+
+<div id="authArea"></div>
+
 <div class="top"><div id="info">Yuklenir...</div><div id="clock"></div></div>
-<div class="tabs"><div class="tab active" id="t1" onclick="showTab(1)">CANLI</div><div class="tab" id="t2" onclick="showTab(2)">CEDVEL</div><div class="tab" id="t3" onclick="showTab(3)">TARIX</div></div>
+<div class="tabs"><div class="tab active" id="t1" onclick="showTab(1)">CANLI</div><div class="tab" id="t2" onclick="showTab(2)">CEDVEL</div><div class="tab" id="t3" onclick="showTab(3)">TARIX</div><div class="tab" id="t4" onclick="showTab(4)">PROFIL</div></div>
 <div id="a"><div id="matches"></div></div>
 <div id="b" class="hidden"><table><tr><th>#</th><th>Komanda</th><th>O</th><th>Q</th><th>B</th><th>M</th><th>X</th></tr><tbody id="tb"></tbody></table></div>
 <div id="c" class="hidden"><div id="history"></div></div>
+<div id="d" class="hidden"><div id="profileArea"></div></div>
+
 <script>
 var TEAMS=["Real Madrid","Man City","Bayern","Barcelona","Arsenal","PSG","Inter","Juventus","Qalatasaray","Fenerbahce","Qarabag","Besiktas","Trabzonspor","Neftci","Sabah","Zire"];
 var PLAYERS={ "Real Madrid":["Mbappe","Vinicius","Bellingham"], "Man City":["Haaland","Foden","Rodri"], "Bayern":["Kane","Musiala","Olise"], "Barcelona":["Yamal","Lewandowski","Pedri"], "Arsenal":["Saka","Gyokeres","Odegaard"], "PSG":["Dembele","Kvaratskhelia","Vitinha"], "Inter":["Lautaro","Thuram","Barella"], "Juventus":["Vlahovic","Yildiz","Conceicao"], "Qalatasaray":["Osimhen","Sane","Torreira"], "Fenerbahce":["Asensio","Jhon Duran","Skriniar"], "Qarabag":["Zoubir","Andrade","Benzia"], "Besiktas":["Abraham","Orkun","Cerny"], "Trabzonspor":["Onuachu","Muci","Augusto"], "Neftci":["Ozobic","Salas","Santos"], "Sabah":["Parris","Nuri","Apeh"], "Zire":["Nuriyev","Volkovi","Djibrilla"] };
@@ -19,17 +24,57 @@ var allRounds=[
 [["Qalatasaray","Barcelona"],["Qarabag","Real Madrid"],["Zire","Man City"],["Sabah","Bayern"],["Neftci","Arsenal"],["Trabzonspor","PSG"],["Besiktas","Inter"],["Fenerbahce","Juventus"]],
 [["Real Madrid","Man City"],["Bayern","Barcelona"],["Arsenal","PSG"],["Inter","Juventus"],["Qalatasaray","Qarabag"],["Fenerbahce","Zire"],["Qarabag","Sabah"],["Besiktas","Neftci"]]
 ];
+// --- QEYDIYYAT ---
+function getUsers(){ try{ return JSON.parse(localStorage.getItem('sl_users')||'[]'); }catch(e){ return []; } }
+function getCurrent(){ try{ return JSON.parse(localStorage.getItem('sl_current')||'null'); }catch(e){ return null; } }
+function renderAuth(){
+  var cur=getCurrent();
+  var users=getUsers();
+  var teamOpts=TEAMS.map(function(t){return '<option value="'+t+'">'+t+'</option>'}).join('');
+  if(cur){
+    document.getElementById('authArea').innerHTML='<div class="userBox">👋 Salam, <b>'+cur.name+'</b>! | Sevimli komandan: <span class="fav">'+cur.team+'</span> <button class="gray" onclick="logout()">Çıxış</button></div>';
+    document.getElementById('profileArea').innerHTML='<div class="userBox"><h3>👤 Profilim</h3><p>Ad: <b>'+cur.name+'</b></p><p>İstifadəçi adı: <b>@'+cur.user+'</b></p><p>Sevimli komanda: <span class="fav">'+cur.team+'</span></p><p>Qeydiyyat tarixi: '+cur.date+'</p><p>Ümumi istifadəçi: <b>'+users.length+'</b> nəfər</p><button onclick="logout()">Çıxış Et</button></div><div class="userBox"><h3>👥 Qeydiyyatlılar</h3>'+users.map(function(u){return '<div style="padding:6px;border-bottom:1px solid #334155">👤 '+u.name+' @'+u.user+' - ❤️ '+u.team+'</div>'}).join('')+'</div>';
+  } else {
+    document.getElementById('authArea').innerHTML='<div class="userBox">👋 Qonaq kimi baxırsan<br><button onclick="showTab(4)">Qeydiyyat / Giriş</button></div>';
+    document.getElementById('profileArea').innerHTML='<div class="userBox"><h3>📝 Qeydiyyat</h3><input id="rName" placeholder="Adın"><input id="rUser" placeholder="İstifadəçi adı"><input id="rPass" type="password" placeholder="Şifrə"><select id="rTeam">'+teamOpts+'</select><button onclick="register()">Qeydiyyatdan Keç</button><hr><h3>🔑 Giriş</h3><input id="lUser" placeholder="İstifadəçi adı"><input id="lPass" type="password" placeholder="Şifrə"><button onclick="login()">Giriş Et</button><p id="authMsg" style="color:#facc15"></p></div>';
+  }
+}
+function register(){
+  var name=document.getElementById('rName').value.trim();
+  var user=document.getElementById('rUser').value.trim();
+  var pass=document.getElementById('rPass').value.trim();
+  var team=document.getElementById('rTeam').value;
+  if(!name||!user||!pass){ document.getElementById('authMsg').innerHTML='Zəhmət olmasa hamısını doldur!'; return; }
+  var users=getUsers();
+  if(users.find(function(u){return u.user.toLowerCase()==user.toLowerCase()})){ document.getElementById('authMsg').innerHTML='Bu istifadəçi adı artıq var!'; return; }
+  var obj={name:name,user:user,pass:pass,team:team,date:new Date().toLocaleDateString('az-AZ')};
+  users.push(obj); localStorage.setItem('sl_users',JSON.stringify(users));
+  localStorage.setItem('sl_current',JSON.stringify(obj));
+  renderAuth(); showTab(1); alert('Xoş gəldin, '+name+'! ✅');
+}
+function login(){
+  var user=document.getElementById('lUser').value.trim();
+  var pass=document.getElementById('lPass').value.trim();
+  var users=getUsers();
+  var f=users.find(function(u){return u.user.toLowerCase()==user.toLowerCase() && u.pass==pass});
+  if(!f){ document.getElementById('authMsg').innerHTML='İstifadəçi adı və ya şifrə yanlışdır!'; return; }
+  localStorage.setItem('sl_current',JSON.stringify(f));
+  renderAuth(); showTab(1); alert('Xoş gəldin, '+f.name+'! ✅');
+}
+function logout(){ localStorage.removeItem('sl_current'); renderAuth(); showTab(4); }
+
 function showTab(n){
   document.getElementById('t1').className='tab'+(n==1?' active':'');
   document.getElementById('t2').className='tab'+(n==2?' active':'');
   document.getElementById('t3').className='tab'+(n==3?' active':'');
+  document.getElementById('t4').className='tab'+(n==4?' active':'');
   document.getElementById('a').className=n==1?'':'hidden';
   document.getElementById('b').className=n==2?'':'hidden';
   document.getElementById('c').className=n==3?'':'hidden';
+  document.getElementById('d').className=n==4?'':'hidden';
 }
 function getEvents(roundIndex,i,minute,home,away){
-  var evs=[];
-  var ph=PLAYERS[home], pa=PLAYERS[away];
+  var evs=[]; var ph=PLAYERS[home], pa=PLAYERS[away];
   for(var mm=1;mm<=minute;mm++){
     var s1=(roundIndex*17+i*37+mm*7+11)%100;
     if(s1<3){ var isPen=s1==0; var p=ph[(mm+i)%3]; evs.push({m:mm,txt:(isPen?"🎯 Penalti Qol ":"⚽ Qol ")+mm+"' - <b>"+home+"</b> - "+p}); }
@@ -48,8 +93,7 @@ function getEvents(roundIndex,i,minute,home,away){
     var o2=(roundIndex*53+i*13+mm*37+25)%100;
     if(o2<5){ evs.push({m:mm,txt:"🚩 Offside "+mm+"' - <b>"+away+"</b>"}); }
   }
-  evs.sort(function(a,b){return a.m-b.m});
-  return evs;
+  evs.sort(function(a,b){return a.m-b.m}); return evs;
 }
 function getScore(roundIndex,i,minute){
   var hg=0, ag=0;
@@ -79,6 +123,7 @@ function update(){
     document.getElementById("info").innerHTML="Novbeti tur: Bu gun 00:20 - Tur "+tur+" / 30";
     document.getElementById("clock").innerHTML="Qalan: "+h+" saat "+m+" deq "+s+" san";
   }
+  var cur=getCurrent();
   var html="";
   for(var i=0;i<matches.length;i++){
     var sc=getScore(roundIndex,i,minute);
@@ -86,7 +131,9 @@ function update(){
     var evHtml="";
     if(evs.length==0) evHtml='<div class="ev">Hələ hadisə yoxdur...</div>';
     else { for(var e=0;e<evs.length;e++){ evHtml+='<div class="ev">'+evs[e].txt+'</div>'; } }
-    html+='<div class="matchBox"><div class="m"><span>'+matches[i][0]+'</span><span class="s">'+sc.hg+' - '+sc.ag+'</span><span>'+matches[i][1]+'</span></div><div class="events">'+evHtml+'</div></div>';
+    var favMark='';
+    if(cur && (cur.team==matches[i][0] || cur.team==matches[i][1])) favMark=' ❤️';
+    html+='<div class="matchBox"><div class="m"><span>'+matches[i][0]+favMark+'</span><span class="s">'+sc.hg+' - '+sc.ag+'</span><span>'+matches[i][1]+favMark+'</span></div><div class="events">'+evHtml+'</div></div>';
   }
   document.getElementById("matches").innerHTML=html;
   var S={}; for(var t=0;t<TEAMS.length;t++){ S[TEAMS[t]]={p:0,w:0,d:0,l:0,pts:0}; }
@@ -107,7 +154,8 @@ function update(){
   var th="";
   for(var k=0;k<sorted.length;k++){
     var tm=sorted[k];
-    th+='<tr><td>'+(k+1)+'</td><td style="text-align:left">'+tm+'</td><td>'+S[tm].p+'</td><td>'+S[tm].w+'</td><td>'+S[tm].d+'</td><td>'+S[tm].l+'</td><td><b>'+S[tm].pts+'</b></td></tr>';
+    var fav2=(cur && cur.team==tm)?' ❤️':'';
+    th+='<tr><td>'+(k+1)+'</td><td style="text-align:left">'+tm+fav2+'</td><td>'+S[tm].p+'</td><td>'+S[tm].w+'</td><td>'+S[tm].d+'</td><td>'+S[tm].l+'</td><td><b>'+S[tm].pts+'</b></td></tr>';
   }
   document.getElementById("tb").innerHTML=th;
   var hist="";
@@ -131,6 +179,7 @@ function update(){
   }
   document.getElementById("history").innerHTML=hist;
 }
+renderAuth();
 update();
 setInterval(update,1000);
 </script>
