@@ -3,135 +3,175 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coin - Yaxın Zamanda Hədiyyələr</title>
+<title>LiveScore2 - Coin</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-  body{background:#0f0f1a;color:#fff;min-height:100vh;padding:20px}
-  .container{max-width:480px;margin:0 auto}
-  .card{background:#1c1c2e;border:1px solid #2e2e4a;border-radius:16px;padding:20px;margin-bottom:16px}
-  h1{font-size:28px;text-align:center;margin:10px 0 5px}
-  .subtitle{text-align:center;color:#aaa;font-size:14px;margin-bottom:20px}
-  .balance{font-size:42px;text-align:center;color:#ffd700;font-weight:bold}
-  .balance-label{text-align:center;color:#aaa;font-size:13px;margin-bottom:10px}
-  .soon{background:linear-gradient(135deg,#ffd700,#ff8c00);color:#000;border-radius:12px;padding:15px;text-align:center;font-weight:bold;margin-bottom:16px}
-  .soon small{display:block;font-weight:normal;margin-top:5px;font-size:13px}
-  button{width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
-  .btn-gold{background:#ffd700;color:#000}
-  .btn-dark{background:#2e2e4a;color:#fff}
-  .btn-green{background:#22c55e;color:#fff}
-  .btn-yellow{background:#eab308;color:#000}
-  .btn-red{background:#ef4444;color:#fff}
-  select{width:100%;padding:14px;border-radius:12px;background:#2e2e4a;color:#fff;border:none;font-size:16px;margin-top:10px}
-  .row{display:flex;gap:10px}
-  .row button{flex:1}
-  .rule{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #2e2e4a;font-size:15px}
-  .rule b{color:#ffd700}
-  .note{font-size:12px;color:#999;text-align:center;line-height:1.6;margin-top:15px}
-  .gift{ display:flex;justify-content:space-between;align-items:center;background:#25253a;padding:14px;border-radius:12px;margin-top:10px}
-  .gift b{color:#ffd700}
-  .locked{opacity:0.6}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f0f1a;color:#fff;padding:16px}
+.container{max-width:500px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;background:#1c1c2e;border:1px solid #2e2e4a;border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.top b{color:#ffd700;font-size:20px}
+.top small{color:#aaa;display:block;font-size:12px}
+.btn{width:100%;padding:13px;border:none;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:10px}
+.btn-gold{background:#ffd700;color:#000}
+.btn-dark{background:#2e2e4a;color:#fff}
+.btn-green{background:#22c55e;color:#fff}
+.card{background:#1c1c2e;border:1px solid #2e2e4a;border-radius:16px;padding:16px;margin-bottom:14px}
+.soon{background:linear-gradient(135deg,#ffd700,#ff8c00);color:#000;border-radius:12px;padding:13px;text-align:center;font-weight:bold}
+.soon small{display:block;font-weight:normal;font-size:12px;margin-top:4px}
+select,input{width:100%;padding:13px;border-radius:12px;background:#2e2e4a;color:#fff;border:none;font-size:15px;margin-top:10px}
+.match{background:#25253a;border-radius:12px;padding:13px;margin-top:10px}
+.match-top{display:flex;justify-content:space-between;color:#aaa;font-size:12px}
+.match-teams{display:flex;justify-content:space-between;align-items:center;margin:10px 0;font-size:16px;font-weight:bold}
+.score{color:#ffd700;font-size:20px}
+.live{color:#22c55e}
+.row{display:flex;gap:8px}
+.row button{flex:1;padding:11px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;color:#fff}
+.win{background:#22c55e}.draw{background:#eab308;color:#000}.lose{background:#ef4444}
+.note{font-size:12px;color:#999;text-align:center;line-height:1.6;margin-top:12px}
+.rule{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #2e2e4a;font-size:14px}
+.rule b{color:#ffd700}
+.gift{display:flex;justify-content:space-between;background:#25253a;padding:12px;border-radius:12px;margin-top:8px;opacity:.65}
+.gift b{color:#ffd700}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{flex:1;padding:11px;border-radius:12px;border:none;background:#1c1c2e;color:#fff;font-weight:bold;cursor:pointer;min-width:70px}
+.tabs button.active{background:#ffd700;color:#000}
+.hidden{display:none}
+.avatar{width:64px;height:64px;border-radius:50%;background:#ffd700;color:#000;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;margin:0 auto 10px}
+.leader{display:flex;justify-content:space-between;align-items:center;background:#25253a;padding:12px;border-radius:12px;margin-top:8px}
+.leader.me{border:2px solid #ffd700;background:#2e2a10}
+.badge{font-size:11px;background:#ffd700;color:#000;padding:3px 8px;border-radius:20px;font-weight:bold}
+.streak{color:#ff8c00;font-weight:bold}
 </style>
 </head>
 <body>
 <div class="container">
 
-  <h1>🪙 COIN</h1>
-  <p class="subtitle">Satış yoxdur — yalnız coin-ə görə hədiyyə</p>
+<div class="top">
+  <div><b>⚽ LiveScore2</b><small>Canlı + Coin + Hədiyyə</small></div>
+  <div style="text-align:right"><b><span id="balance">0</span> 🪙</b><small id="userLabel">Qonaq</small></div>
+</div>
 
-  <div class="soon">
-    YAXINDA: Hədiyyələr Açılır
-    <small>Topladığın coin-ə görə hədiyyə qazanacaqsan</small>
-  </div>
+<div class="soon">YAXINDA: Hədiyyələr Açılır<small>Satış yoxdur — yalnız coin-ə görə hədiyyə</small></div>
 
-  <div class="card">
-    <div class="balance-label">Balansın</div>
-    <div class="balance"><span id="balance">0</span> 🪙</div>
-    <button class="btn-gold" onclick="register()">Qeydiyyat ol — +100 Coin qazan</button>
-    <p class="note" id="registerNote">Hələ qeydiyyatdan keçməmisən</p>
-  </div>
+<div class="tabs">
+  <button id="tabLive" class="active" onclick="showTab('live')">Canlı</button>
+  <button id="tabCoin" onclick="showTab('coin')">Coin</button>
+  <button id="tabLeader" onclick="showTab('leader')">Liderlər</button>
+  <button id="tabProfile" onclick="showTab('profile')">Profil</button>
+  <button id="tabGift" onclick="showTab('gift')">Hədiyyə</button>
+</div>
 
+<!-- LIVE -->
+<div id="page-live">
   <div class="card">
     <h3>⭐ Sevimli Komandan</h3>
-    <select id="team">
-      <option value="Qarabağ">Qarabağ</option>
-      <option value="Neftçi">Neftçi</option>
-      <option value="Sabah">Sabah</option>
-      <option value="Zirə">Zirə</option>
-      <option value="Turan Tovuz">Turan Tovuz</option>
-      <option value="Araz-Naxçıvan">Araz-Naxçıvan</option>
+    <select id="team" onchange="saveTeam()">
+      <option>Qarabağ</option><option>Neftçi</option><option>Sabah</option>
+      <option>Zirə</option><option>Turan Tovuz</option><option>Araz-Naxçıvan</option>
     </select>
-    <p class="note">Komandanı ayda 1 dəfə dəyişə bilərsən</p>
-    <div class="row">
-      <button class="btn-green" onclick="result('win')">Qələbə +100</button>
-      <button class="btn-yellow" onclick="result('draw')">Heç-heçə +50</button>
-      <button class="btn-red" onclick="result('lose')">Məğlubiyyət -75</button>
-    </div>
-    <p class="note" id="teamNote">Sevimli komandanı seç və nəticəni bas</p>
+    <p class="note" id="teamChangeNote">Komanda ayda 1 dəfə dəyişilir</p>
+    <input id="userName" placeholder="Adını yaz (məs: Kenan)">
+    <button class="btn btn-gold" onclick="register()">Qeydiyyat ol — +100 Coin</button>
+    <button class="btn btn-green" onclick="dailyBonus()">🎁 Gündəlik Bonus — +20 Coin al</button>
+    <p class="note" id="registerNote">Qeydiyyatdan keç — 100 coin qazan</p>
+    <p class="note" id="dailyNote">🔥 Seriya: <span class="streak" id="streak">0</span> gün</p>
   </div>
 
+  <div class="card">
+    <h3>📺 Canlı Oyunlar <span class="live">● AVTO</span></h3>
+    <p class="note">Hər 30 saniyədə avtomatik yenilənir • Son yeniləmə: <span id="lastUpdate">—</span></p>
+    <div id="matches"></div>
+    <input id="homeTeam" placeholder="Ev komandası">
+    <input id="awayTeam" placeholder="Səfər komandası">
+    <button class="btn btn-dark" onclick="addMatch()">+ Oyun əlavə et</button>
+  </div>
+</div>
+
+<!-- COIN -->
+<div id="page-coin" class="hidden">
   <div class="card">
     <h3>📋 Qaydalar</h3>
     <div class="rule"><span>Qeydiyyat Bonusu</span><b>+100</b></div>
-    <div class="rule"><span>Sevimli komanda — Qələbə</span><b>+100</b></div>
-    <div class="rule"><span>Sevimli komanda — Heç-heçə</span><b>+50</b></div>
-    <div class="rule"><span>Sevimli komanda — Məğlubiyyət</span><b>-75</b></div>
+    <div class="rule"><span>Gündəlik Giriş</span><b>+20</b></div>
+    <div class="rule"><span>Sevimli — Qələbə</span><b>+100</b></div>
+    <div class="rule"><span>Sevimli — Heç-heçə</span><b>+50</b></div>
+    <div class="rule"><span>Sevimli — Məğlubiyyət</span><b>-75</b></div>
+    <p class="note">Balans 0-dan aşağı düşmür. Coin pul deyil, pula çevrilmir.</p>
   </div>
-
   <div class="card">
-    <h3>🎁 Yaxın Zamanda — Hədiyyələr</h3>
-    <div class="gift locked"><span>⚽ Futbol Topu</span><b>5.000 🪙</b></div>
-    <div class="gift locked"><span>👕 Forma</span><b>10.000 🪙</b></div>
-    <div class="gift locked"><span>🎧 Qulaqlıq</span><b>20.000 🪙</b></div>
-    <div class="gift locked"><span>⌚ Qol Saatı</span><b>50.000 🪙</b></div>
+    <h3>🕘 Tarixçə</h3>
+    <div id="history"><p class="note">Hələ hərəkət yoxdur</p></div>
+  </div>
+</div>
+
+<!-- LEADER -->
+<div id="page-leader" class="hidden">
+  <div class="card">
+    <h3>🏆 Liderlər Cədvəli</h3>
+    <p class="note">Ən çox coin yığanlar — ayın sonunda hədiyyə onlara veriləcək</p>
+    <div id="leaderboard"></div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div id="page-profile" class="hidden">
+  <div class="card" style="text-align:center">
+    <div class="avatar" id="avatarLetter">?</div>
+    <h3 id="profileName">Qonaq</h3>
+    <p class="note" id="profileTeam">Sevimli komanda: —</p>
+    <div style="font-size:36px;color:#ffd700;font-weight:bold;margin:10px 0"><span id="balance2">0</span> 🪙</div>
+    <div class="rule"><span>Qələbə sayı</span><b id="statWin">0</b></div>
+    <div class="rule"><span>Heç-heçə</span><b id="statDraw">0</b></div>
+    <div class="rule"><span>Məğlubiyyət</span><b id="statLose">0</b></div>
+    <div class="rule"><span>Gündəlik seriya</span><b id="statStreak">0 gün</b></div>
+    <div class="rule"><span>Ümumi qazanc</span><b id="statTotal">0 🪙</b></div>
+    <button class="btn btn-dark" onclick="resetProfile()">Profili sıfırla</button>
+  </div>
+</div>
+
+<!-- GIFT -->
+<div id="page-gift" class="hidden">
+  <div class="card">
+    <h3>🎁 Yaxın Zamanda</h3>
+    <div class="gift"><span>⚽ Futbol Topu</span><b>5.000 🪙</b></div>
+    <div class="gift"><span>👕 Forma</span><b>10.000 🪙</b></div>
+    <div class="gift"><span>🎧 Qulaqlıq</span><b>20.000 🪙</b></div>
+    <div class="gift"><span>⌚ Qol Saatı</span><b>50.000 🪙</b></div>
     <p class="note">Satış olmayacaq. Hədiyyə yalnız topladığın coin-ə görə veriləcək.</p>
   </div>
-
-  <p class="note">
-    Coin pul deyil və pula çevrilmir.<br>
-    Hədiyyə şansla yox, topladığın coin-ə görə verilir.<br>
-    Balans 0-dan aşağı düşmür.
-  </p>
+</div>
 
 </div>
 
 <script>
-let balance = 0;
-let registered = false;
+let balance = parseInt(localStorage.getItem('ls_balance')||'0');
+let registered = localStorage.getItem('ls_reg')==='1';
+let userName = localStorage.getItem('ls_name')||'';
+let streak = parseInt(localStorage.getItem('ls_streak')||'0');
+let lastDaily = localStorage.getItem('ls_daily')||'';
+let wins=parseInt(localStorage.getItem('ls_wins')||'0'), draws=parseInt(localStorage.getItem('ls_draws')||'0'), loses=parseInt(localStorage.getItem('ls_loses')||'0');
+let totalEarned=parseInt(localStorage.getItem('ls_total')||'0');
+let historyArr = JSON.parse(localStorage.getItem('ls_hist')||'[]');
+let teamChangeDate = localStorage.getItem('ls_teamdate')||'';
 
-function update(){
-  document.getElementById('balance').innerText = balance;
-}
+let matches = [
+  {home:"Qarabağ", away:"Neftçi", hs:2, as:1, min:"78'", live:true},
+  {home:"Sabah", away:"Zirə", hs:0, as:0, min:"34'", live:true},
+  {home:"Turan Tovuz", away:"Araz-Naxçıvan", hs:1, as:1, min:"Bitdi", live:false},
+];
 
-function register(){
-  if(registered){
-    alert('Artıq qeydiyyatdan keçmisən!');
-    return;
-  }
-  registered = true;
-  balance += 100;
-  document.getElementById('registerNote').innerText = 'Qeydiyyat tamamlandı! +100 coin qazandın';
-  update();
+function save(){
+  localStorage.setItem('ls_balance',balance);
+  localStorage.setItem('ls_reg',registered?'1':'0');
+  localStorage.setItem('ls_name',userName);
+  localStorage.setItem('ls_streak',streak);
+  localStorage.setItem('ls_daily',lastDaily);
+  localStorage.setItem('ls_wins',wins);
+  localStorage.setItem('ls_draws',draws);
+  localStorage.setItem('ls_loses',loses);
+  localStorage.setItem('ls_total',totalEarned);
+  localStorage.setItem('ls_hist',JSON.stringify(historyArr));
+  localStorage.setItem('ls_teamdate',teamChangeDate);
 }
-
-function result(type){
-  if(!registered){
-    alert('Əvvəlcə qeydiyyatdan keç!');
-    return;
-  }
-  let team = document.getElementById('team').value;
-  if(type === 'win'){
-    balance += 100;
-    document.getElementById('teamNote').innerText = team + ' qələbə qazandı! +100 coin';
-  } else if(type === 'draw'){
-    balance += 50;
-    document.getElementById('teamNote').innerText = team + ' heç-heçə etdi! +50 coin';
-  } else {
-    balance -= 75;
-    if(balance < 0) balance = 0;
-    document.getElementById('teamNote').innerText = team + ' məğlub oldu! -75 coin';
-  }
-  update();
-}
-</script>
-</body>
-</html>
+function showTab(t){
+  ['live','coin','leader','profile','gift'].
