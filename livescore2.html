@@ -1,186 +1,137 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Super Liqa 16</title>
-<style>body{background:#0f172a;color:#fff;font-family:Arial;padding:12px}h1{text-align:center;color:#22c55e}.top{background:#1e293b;padding:14px;border-radius:10px;text-align:center;font-weight:700}.m{display:flex;justify-content:space-between;background:#1e293b;padding:12px;margin:6px 0;border-radius:10px}.s{background:#000;padding:4px 12px;border-radius:8px;font-weight:900}.tabs{display:flex;gap:6px;margin:10px 0}.tab{flex:1;padding:12px;background:#334155;border-radius:10px;text-align:center;font-weight:900;font-size:12px}.active{background:#22c55e;color:#000}.hidden{display:none}table{width:100%;background:#1e293b;border-radius:10px;border-collapse:collapse;font-size:13px}td,th{padding:8px;text-align:center;border-bottom:1px solid #334155}.roundTitle{background:#22c55e;color:#000;padding:10px;border-radius:10px;font-weight:900;margin:14px 0 6px;text-align:center}.matchBox{background:#1e293b;border-radius:10px;margin:6px 0;overflow:hidden}.events{padding:0 12px 10px;font-size:12px;color:#cbd5e1}.ev{padding:3px 0;border-bottom:1px solid #334155}input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:none;background:#334155;color:#fff;font-size:15px;box-sizing:border-box}button{width:100%;padding:12px;margin:6px 0;border:none;border-radius:10px;background:#22c55e;font-weight:900;font-size:16px}button.gray{background:#475569;color:#fff}.userBox{background:#1e293b;padding:14px;border-radius:10px;margin-bottom:10px;text-align:center}.fav{color:#22c55e;font-weight:900}</style></head>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coin - Yaxın Zamanda Hədiyyələr</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#0f0f1a;color:#fff;min-height:100vh;padding:20px}
+  .container{max-width:480px;margin:0 auto}
+  .card{background:#1c1c2e;border:1px solid #2e2e4a;border-radius:16px;padding:20px;margin-bottom:16px}
+  h1{font-size:28px;text-align:center;margin:10px 0 5px}
+  .subtitle{text-align:center;color:#aaa;font-size:14px;margin-bottom:20px}
+  .balance{font-size:42px;text-align:center;color:#ffd700;font-weight:bold}
+  .balance-label{text-align:center;color:#aaa;font-size:13px;margin-bottom:10px}
+  .soon{background:linear-gradient(135deg,#ffd700,#ff8c00);color:#000;border-radius:12px;padding:15px;text-align:center;font-weight:bold;margin-bottom:16px}
+  .soon small{display:block;font-weight:normal;margin-top:5px;font-size:13px}
+  button{width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
+  .btn-gold{background:#ffd700;color:#000}
+  .btn-dark{background:#2e2e4a;color:#fff}
+  .btn-green{background:#22c55e;color:#fff}
+  .btn-yellow{background:#eab308;color:#000}
+  .btn-red{background:#ef4444;color:#fff}
+  select{width:100%;padding:14px;border-radius:12px;background:#2e2e4a;color:#fff;border:none;font-size:16px;margin-top:10px}
+  .row{display:flex;gap:10px}
+  .row button{flex:1}
+  .rule{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #2e2e4a;font-size:15px}
+  .rule b{color:#ffd700}
+  .note{font-size:12px;color:#999;text-align:center;line-height:1.6;margin-top:15px}
+  .gift{ display:flex;justify-content:space-between;align-items:center;background:#25253a;padding:14px;border-radius:12px;margin-top:10px}
+  .gift b{color:#ffd700}
+  .locked{opacity:0.6}
+</style>
+</head>
 <body>
-<h1>⚽ SUPER LIQA 16</h1>
+<div class="container">
 
-<div id="authArea"></div>
+  <h1>🪙 COIN</h1>
+  <p class="subtitle">Satış yoxdur — yalnız coin-ə görə hədiyyə</p>
 
-<div class="top"><div id="info">Yuklenir...</div><div id="clock"></div></div>
-<div class="tabs"><div class="tab active" id="t1" onclick="showTab(1)">CANLI</div><div class="tab" id="t2" onclick="showTab(2)">CEDVEL</div><div class="tab" id="t3" onclick="showTab(3)">TARIX</div><div class="tab" id="t4" onclick="showTab(4)">PROFIL</div></div>
-<div id="a"><div id="matches"></div></div>
-<div id="b" class="hidden"><table><tr><th>#</th><th>Komanda</th><th>O</th><th>Q</th><th>B</th><th>M</th><th>X</th></tr><tbody id="tb"></tbody></table></div>
-<div id="c" class="hidden"><div id="history"></div></div>
-<div id="d" class="hidden"><div id="profileArea"></div></div>
+  <div class="soon">
+    YAXINDA: Hədiyyələr Açılır
+    <small>Topladığın coin-ə görə hədiyyə qazanacaqsan</small>
+  </div>
+
+  <div class="card">
+    <div class="balance-label">Balansın</div>
+    <div class="balance"><span id="balance">0</span> 🪙</div>
+    <button class="btn-gold" onclick="register()">Qeydiyyat ol — +100 Coin qazan</button>
+    <p class="note" id="registerNote">Hələ qeydiyyatdan keçməmisən</p>
+  </div>
+
+  <div class="card">
+    <h3>⭐ Sevimli Komandan</h3>
+    <select id="team">
+      <option value="Qarabağ">Qarabağ</option>
+      <option value="Neftçi">Neftçi</option>
+      <option value="Sabah">Sabah</option>
+      <option value="Zirə">Zirə</option>
+      <option value="Turan Tovuz">Turan Tovuz</option>
+      <option value="Araz-Naxçıvan">Araz-Naxçıvan</option>
+    </select>
+    <p class="note">Komandanı ayda 1 dəfə dəyişə bilərsən</p>
+    <div class="row">
+      <button class="btn-green" onclick="result('win')">Qələbə +100</button>
+      <button class="btn-yellow" onclick="result('draw')">Heç-heçə +50</button>
+      <button class="btn-red" onclick="result('lose')">Məğlubiyyət -75</button>
+    </div>
+    <p class="note" id="teamNote">Sevimli komandanı seç və nəticəni bas</p>
+  </div>
+
+  <div class="card">
+    <h3>📋 Qaydalar</h3>
+    <div class="rule"><span>Qeydiyyat Bonusu</span><b>+100</b></div>
+    <div class="rule"><span>Sevimli komanda — Qələbə</span><b>+100</b></div>
+    <div class="rule"><span>Sevimli komanda — Heç-heçə</span><b>+50</b></div>
+    <div class="rule"><span>Sevimli komanda — Məğlubiyyət</span><b>-75</b></div>
+  </div>
+
+  <div class="card">
+    <h3>🎁 Yaxın Zamanda — Hədiyyələr</h3>
+    <div class="gift locked"><span>⚽ Futbol Topu</span><b>5.000 🪙</b></div>
+    <div class="gift locked"><span>👕 Forma</span><b>10.000 🪙</b></div>
+    <div class="gift locked"><span>🎧 Qulaqlıq</span><b>20.000 🪙</b></div>
+    <div class="gift locked"><span>⌚ Qol Saatı</span><b>50.000 🪙</b></div>
+    <p class="note">Satış olmayacaq. Hədiyyə yalnız topladığın coin-ə görə veriləcək.</p>
+  </div>
+
+  <p class="note">
+    Coin pul deyil və pula çevrilmir.<br>
+    Hədiyyə şansla yox, topladığın coin-ə görə verilir.<br>
+    Balans 0-dan aşağı düşmür.
+  </p>
+
+</div>
 
 <script>
-var TEAMS=["Real Madrid","Man City","Bayern","Barcelona","Arsenal","PSG","Inter","Juventus","Qalatasaray","Fenerbahce","Qarabag","Besiktas","Trabzonspor","Neftci","Sabah","Zire"];
-var PLAYERS={ "Real Madrid":["Mbappe","Vinicius","Bellingham"], "Man City":["Haaland","Foden","Rodri"], "Bayern":["Kane","Musiala","Olise"], "Barcelona":["Yamal","Lewandowski","Pedri"], "Arsenal":["Saka","Gyokeres","Odegaard"], "PSG":["Dembele","Kvaratskhelia","Vitinha"], "Inter":["Lautaro","Thuram","Barella"], "Juventus":["Vlahovic","Yildiz","Conceicao"], "Qalatasaray":["Osimhen","Sane","Torreira"], "Fenerbahce":["Asensio","Jhon Duran","Skriniar"], "Qarabag":["Zoubir","Andrade","Benzia"], "Besiktas":["Abraham","Orkun","Cerny"], "Trabzonspor":["Onuachu","Muci","Augusto"], "Neftci":["Ozobic","Salas","Santos"], "Sabah":["Parris","Nuri","Apeh"], "Zire":["Nuriyev","Volkovi","Djibrilla"] };
-var allRounds=[
-[["Real Madrid","Zire"],["Man City","Sabah"],["Bayern","Neftci"],["Barcelona","Trabzonspor"],["Arsenal","Besiktas"],["PSG","Fenerbahce"],["Inter","Qarabag"],["Juventus","Qalatasaray"]],
-[["Man City","Qalatasaray"],["Barcelona","Neftci"],["Bayern","Qarabag"],["Real Madrid","Zire"],["Arsenal","Sabah"],["PSG","Trabzonspor"],["Inter","Besiktas"],["Juventus","Fenerbahce"]],
-[["Qalatasaray","Barcelona"],["Qarabag","Real Madrid"],["Zire","Man City"],["Sabah","Bayern"],["Neftci","Arsenal"],["Trabzonspor","PSG"],["Besiktas","Inter"],["Fenerbahce","Juventus"]],
-[["Real Madrid","Man City"],["Bayern","Barcelona"],["Arsenal","PSG"],["Inter","Juventus"],["Qalatasaray","Qarabag"],["Fenerbahce","Zire"],["Qarabag","Sabah"],["Besiktas","Neftci"]]
-];
-// --- QEYDIYYAT ---
-function getUsers(){ try{ return JSON.parse(localStorage.getItem('sl_users')||'[]'); }catch(e){ return []; } }
-function getCurrent(){ try{ return JSON.parse(localStorage.getItem('sl_current')||'null'); }catch(e){ return null; } }
-function renderAuth(){
-  var cur=getCurrent();
-  var users=getUsers();
-  var teamOpts=TEAMS.map(function(t){return '<option value="'+t+'">'+t+'</option>'}).join('');
-  if(cur){
-    document.getElementById('authArea').innerHTML='<div class="userBox">👋 Salam, <b>'+cur.name+'</b>! | Sevimli komandan: <span class="fav">'+cur.team+'</span> <button class="gray" onclick="logout()">Çıxış</button></div>';
-    document.getElementById('profileArea').innerHTML='<div class="userBox"><h3>👤 Profilim</h3><p>Ad: <b>'+cur.name+'</b></p><p>İstifadəçi adı: <b>@'+cur.user+'</b></p><p>Sevimli komanda: <span class="fav">'+cur.team+'</span></p><p>Qeydiyyat tarixi: '+cur.date+'</p><p>Ümumi istifadəçi: <b>'+users.length+'</b> nəfər</p><button onclick="logout()">Çıxış Et</button></div><div class="userBox"><h3>👥 Qeydiyyatlılar</h3>'+users.map(function(u){return '<div style="padding:6px;border-bottom:1px solid #334155">👤 '+u.name+' @'+u.user+' - ❤️ '+u.team+'</div>'}).join('')+'</div>';
-  } else {
-    document.getElementById('authArea').innerHTML='<div class="userBox">👋 Qonaq kimi baxırsan<br><button onclick="showTab(4)">Qeydiyyat / Giriş</button></div>';
-    document.getElementById('profileArea').innerHTML='<div class="userBox"><h3>📝 Qeydiyyat</h3><input id="rName" placeholder="Adın"><input id="rUser" placeholder="İstifadəçi adı"><input id="rPass" type="password" placeholder="Şifrə"><select id="rTeam">'+teamOpts+'</select><button onclick="register()">Qeydiyyatdan Keç</button><hr><h3>🔑 Giriş</h3><input id="lUser" placeholder="İstifadəçi adı"><input id="lPass" type="password" placeholder="Şifrə"><button onclick="login()">Giriş Et</button><p id="authMsg" style="color:#facc15"></p></div>';
-  }
-}
-function register(){
-  var name=document.getElementById('rName').value.trim();
-  var user=document.getElementById('rUser').value.trim();
-  var pass=document.getElementById('rPass').value.trim();
-  var team=document.getElementById('rTeam').value;
-  if(!name||!user||!pass){ document.getElementById('authMsg').innerHTML='Zəhmət olmasa hamısını doldur!'; return; }
-  var users=getUsers();
-  if(users.find(function(u){return u.user.toLowerCase()==user.toLowerCase()})){ document.getElementById('authMsg').innerHTML='Bu istifadəçi adı artıq var!'; return; }
-  var obj={name:name,user:user,pass:pass,team:team,date:new Date().toLocaleDateString('az-AZ')};
-  users.push(obj); localStorage.setItem('sl_users',JSON.stringify(users));
-  localStorage.setItem('sl_current',JSON.stringify(obj));
-  renderAuth(); showTab(1); alert('Xoş gəldin, '+name+'! ✅');
-}
-function login(){
-  var user=document.getElementById('lUser').value.trim();
-  var pass=document.getElementById('lPass').value.trim();
-  var users=getUsers();
-  var f=users.find(function(u){return u.user.toLowerCase()==user.toLowerCase() && u.pass==pass});
-  if(!f){ document.getElementById('authMsg').innerHTML='İstifadəçi adı və ya şifrə yanlışdır!'; return; }
-  localStorage.setItem('sl_current',JSON.stringify(f));
-  renderAuth(); showTab(1); alert('Xoş gəldin, '+f.name+'! ✅');
-}
-function logout(){ localStorage.removeItem('sl_current'); renderAuth(); showTab(4); }
+let balance = 0;
+let registered = false;
 
-function showTab(n){
-  document.getElementById('t1').className='tab'+(n==1?' active':'');
-  document.getElementById('t2').className='tab'+(n==2?' active':'');
-  document.getElementById('t3').className='tab'+(n==3?' active':'');
-  document.getElementById('t4').className='tab'+(n==4?' active':'');
-  document.getElementById('a').className=n==1?'':'hidden';
-  document.getElementById('b').className=n==2?'':'hidden';
-  document.getElementById('c').className=n==3?'':'hidden';
-  document.getElementById('d').className=n==4?'':'hidden';
-}
-function getEvents(roundIndex,i,minute,home,away){
-  var evs=[]; var ph=PLAYERS[home], pa=PLAYERS[away];
-  for(var mm=1;mm<=minute;mm++){
-    var s1=(roundIndex*17+i*37+mm*7+11)%100;
-    if(s1<3){ var isPen=s1==0; var p=ph[(mm+i)%3]; evs.push({m:mm,txt:(isPen?"🎯 Penalti Qol ":"⚽ Qol ")+mm+"' - <b>"+home+"</b> - "+p}); }
-    var s2=(roundIndex*23+i*53+mm*13+29)%100;
-    if(s2<3){ var isPen2=s2==0; var p2=pa[(mm+i+1)%3]; evs.push({m:mm,txt:(isPen2?"🎯 Penalti Qol ":"⚽ Qol ")+mm+"' - <b>"+away+"</b> - "+p2}); }
-    var y1=(roundIndex*31+i*19+mm*17+5)%100;
-    if(y1<4){ evs.push({m:mm,txt:"🟨 Sarı Kart "+mm+"' - <b>"+home+"</b> - "+ph[(mm+1)%3]}); }
-    var y2=(roundIndex*37+i*29+mm*19+9)%100;
-    if(y2<4){ evs.push({m:mm,txt:"🟨 Sarı Kart "+mm+"' - <b>"+away+"</b> - "+pa[(mm+2)%3]}); }
-    var r1=(roundIndex*41+i*23+mm*23+13)%100;
-    if(r1<1){ evs.push({m:mm,txt:"🟥 Qırmızı Kart "+mm+"' - <b>"+home+"</b> - "+ph[mm%3]}); }
-    var r2=(roundIndex*43+i*31+mm*29+17)%100;
-    if(r2<1){ evs.push({m:mm,txt:"🟥 Qırmızı Kart "+mm+"' - <b>"+away+"</b> - "+pa[mm%3]}); }
-    var o1=(roundIndex*47+i*11+mm*31+21)%100;
-    if(o1<5){ evs.push({m:mm,txt:"🚩 Offside "+mm+"' - <b>"+home+"</b>"}); }
-    var o2=(roundIndex*53+i*13+mm*37+25)%100;
-    if(o2<5){ evs.push({m:mm,txt:"🚩 Offside "+mm+"' - <b>"+away+"</b>"}); }
-  }
-  evs.sort(function(a,b){return a.m-b.m}); return evs;
-}
-function getScore(roundIndex,i,minute){
-  var hg=0, ag=0;
-  for(var mm=1;mm<=minute;mm++){
-    if(((roundIndex*17+i*37+mm*7+11)%100)<3) hg++;
-    if(((roundIndex*23+i*53+mm*13+29)%100)<3) ag++;
-  }
-  return {hg:hg,ag:ag};
-}
 function update(){
-  var now=new Date();
-  var leagueStart=new Date(2026,11,22);
-  var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  var dayDiff=Math.floor((today-leagueStart)/86400000);
-  if(dayDiff<0) dayDiff=0;
-  var tur=dayDiff+1;
-  var roundIndex=dayDiff % allRounds.length;
-  var matches=allRounds[roundIndex];
-  var start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),0,20,0);
-  var end=new Date(now.getFullYear(),now.getMonth(),now.getDate(),1,50,0);
-  var minute=0;
-  if(now>=start && now<=end){ minute=Math.floor((now-start)/60000); document.getElementById("info").innerHTML="● CANLI - Tur "+tur+" / 30 - 00:20"; document.getElementById("clock").innerHTML="Deqiqe: "+minute+" / 90"; }
-  else if(now>end){ minute=90; document.getElementById("info").innerHTML="Tur "+tur+" bitdi! Novbeti tur sabah 00:20"; document.getElementById("clock").innerHTML="90 / 90 - BITDI"; }
-  else{
-    var d=Math.floor((start-now)/1000);
-    var h=Math.floor(d/3600), m=Math.floor((d%3600)/60), s=d%60;
-    document.getElementById("info").innerHTML="Novbeti tur: Bu gun 00:20 - Tur "+tur+" / 30";
-    document.getElementById("clock").innerHTML="Qalan: "+h+" saat "+m+" deq "+s+" san";
-  }
-  var cur=getCurrent();
-  var html="";
-  for(var i=0;i<matches.length;i++){
-    var sc=getScore(roundIndex,i,minute);
-    var evs=getEvents(roundIndex,i,minute,matches[i][0],matches[i][1]);
-    var evHtml="";
-    if(evs.length==0) evHtml='<div class="ev">Hələ hadisə yoxdur...</div>';
-    else { for(var e=0;e<evs.length;e++){ evHtml+='<div class="ev">'+evs[e].txt+'</div>'; } }
-    var favMark='';
-    if(cur && (cur.team==matches[i][0] || cur.team==matches[i][1])) favMark=' ❤️';
-    html+='<div class="matchBox"><div class="m"><span>'+matches[i][0]+favMark+'</span><span class="s">'+sc.hg+' - '+sc.ag+'</span><span>'+matches[i][1]+favMark+'</span></div><div class="events">'+evHtml+'</div></div>';
-  }
-  document.getElementById("matches").innerHTML=html;
-  var S={}; for(var t=0;t<TEAMS.length;t++){ S[TEAMS[t]]={p:0,w:0,d:0,l:0,pts:0}; }
-  var finished=dayDiff;
-  if(now>end) finished=dayDiff+1;
-  for(var r=0;r<finished;r++){
-    var rr=r % allRounds.length;
-    var g=allRounds[rr];
-    for(var gi=0;gi<g.length;gi++){
-      var s2=getScore(rr,gi,90);
-      var hs=S[g[gi][0]], as=S[g[gi][1]]; hs.p++; as.p++;
-      if(s2.hg>s2.ag){ hs.w++; hs.pts+=3; as.l++; }
-      else if(s2.hg<s2.ag){ as.w++; as.pts+=3; hs.l++; }
-      else{ hs.d++; as.d++; hs.pts++; as.pts++; }
-    }
-  }
-  var sorted=TEAMS.slice(); sorted.sort(function(a,b){ return S[b].pts-S[a].pts; });
-  var th="";
-  for(var k=0;k<sorted.length;k++){
-    var tm=sorted[k];
-    var fav2=(cur && cur.team==tm)?' ❤️':'';
-    th+='<tr><td>'+(k+1)+'</td><td style="text-align:left">'+tm+fav2+'</td><td>'+S[tm].p+'</td><td>'+S[tm].w+'</td><td>'+S[tm].d+'</td><td>'+S[tm].l+'</td><td><b>'+S[tm].pts+'</b></td></tr>';
-  }
-  document.getElementById("tb").innerHTML=th;
-  var hist="";
-  if(finished==0){
-    hist='<div style="text-align:center;padding:20px;background:#1e293b;border-radius:10px">Hele kecmis oyun yoxdur.<br>Ilk tur bu gun 00:20-de baslayir.</div>';
-  } else {
-    for(var r=finished-1;r>=0;r--){
-      var rr2=r % allRounds.length;
-      var g2=allRounds[rr2];
-      var date=new Date(2026,11,22+r);
-      var ds=date.getDate()+"."+(date.getMonth()+1)+"."+date.getFullYear();
-      hist+='<div class="roundTitle">Tur '+(r+1)+' - '+ds+'</div>';
-      for(var gi2=0;gi2<g2.length;gi2++){
-        var s3=getScore(rr2,gi2,90);
-        var evs2=getEvents(rr2,gi2,90,g2[gi2][0],g2[gi2][1]);
-        var eh="";
-        for(var e2=0;e2<evs2.length;e2++){ eh+='<div class="ev">'+evs2[e2].txt+'</div>'; }
-        hist+='<div class="matchBox"><div class="m"><span>'+g2[gi2][0]+'</span><span class="s">'+s3.hg+' - '+s3.ag+'</span><span>'+g2[gi2][1]+'</span></div><div class="events">'+eh+'</div></div>';
-      }
-    }
-  }
-  document.getElementById("history").innerHTML=hist;
+  document.getElementById('balance').innerText = balance;
 }
-renderAuth();
-update();
-setInterval(update,1000);
+
+function register(){
+  if(registered){
+    alert('Artıq qeydiyyatdan keçmisən!');
+    return;
+  }
+  registered = true;
+  balance += 100;
+  document.getElementById('registerNote').innerText = 'Qeydiyyat tamamlandı! +100 coin qazandın';
+  update();
+}
+
+function result(type){
+  if(!registered){
+    alert('Əvvəlcə qeydiyyatdan keç!');
+    return;
+  }
+  let team = document.getElementById('team').value;
+  if(type === 'win'){
+    balance += 100;
+    document.getElementById('teamNote').innerText = team + ' qələbə qazandı! +100 coin';
+  } else if(type === 'draw'){
+    balance += 50;
+    document.getElementById('teamNote').innerText = team + ' heç-heçə etdi! +50 coin';
+  } else {
+    balance -= 75;
+    if(balance < 0) balance = 0;
+    document.getElementById('teamNote').innerText = team + ' məğlub oldu! -75 coin';
+  }
+  update();
+}
 </script>
-</body></html>
+</body>
+</html>
