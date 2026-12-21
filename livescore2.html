@@ -2,13 +2,14 @@
 <html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Super Liqa 16</title>
-<style>body{background:#0f172a;color:#fff;font-family:Arial;padding:12px}h1{text-align:center;color:#22c55e}.top{background:#1e293b;padding:14px;border-radius:10px;text-align:center;font-weight:700}.m{display:flex;justify-content:space-between;background:#1e293b;padding:12px;margin:6px 0;border-radius:10px}.s{background:#000;padding:4px 12px;border-radius:8px;font-weight:900}.tabs{display:flex;gap:8px;margin:10px 0}.tab{flex:1;padding:12px;background:#334155;border-radius:10px;text-align:center;font-weight:900}.active{background:#22c55e;color:#000}.hidden{display:none}table{width:100%;background:#1e293b;border-radius:10px;border-collapse:collapse;font-size:13px}td,th{padding:8px;text-align:center;border-bottom:1px solid #334155}</style></head>
+<style>body{background:#0f172a;color:#fff;font-family:Arial;padding:12px}h1{text-align:center;color:#22c55e}.top{background:#1e293b;padding:14px;border-radius:10px;text-align:center;font-weight:700}.m{display:flex;justify-content:space-between;background:#1e293b;padding:12px;margin:6px 0;border-radius:10px}.s{background:#000;padding:4px 12px;border-radius:8px;font-weight:900}.tabs{display:flex;gap:8px;margin:10px 0}.tab{flex:1;padding:12px;background:#334155;border-radius:10px;text-align:center;font-weight:900;font-size:13px}.active{background:#22c55e;color:#000}.hidden{display:none}table{width:100%;background:#1e293b;border-radius:10px;border-collapse:collapse;font-size:13px}td,th{padding:8px;text-align:center;border-bottom:1px solid #334155}.roundTitle{background:#22c55e;color:#000;padding:10px;border-radius:10px;font-weight:900;margin:14px 0 6px;text-align:center}</style></head>
 <body>
 <h1>⚽ SUPER LIQA 16</h1>
 <div class="top"><div id="info">Yuklenir...</div><div id="clock"></div></div>
-<div class="tabs"><div class="tab active" id="t1" onclick="showTab(1)">CANLI</div><div class="tab" id="t2" onclick="showTab(2)">CEDVEL</div></div>
+<div class="tabs"><div class="tab active" id="t1" onclick="showTab(1)">CANLI</div><div class="tab" id="t2" onclick="showTab(2)">CEDVEL</div><div class="tab" id="t3" onclick="showTab(3)">TARIX</div></div>
 <div id="a"><div id="matches"></div></div>
 <div id="b" class="hidden"><table><tr><th>#</th><th>Komanda</th><th>O</th><th>Q</th><th>B</th><th>M</th><th>X</th></tr><tbody id="tb"></tbody></table></div>
+<div id="c" class="hidden"><div id="history"></div></div>
 <script>
 var TEAMS=["Real Madrid","Man City","Bayern","Barcelona","Arsenal","PSG","Inter","Juventus","Qalatasaray","Fenerbahce","Qarabag","Besiktas","Trabzonspor","Neftci","Sabah","Zire"];
 var allRounds=[
@@ -20,8 +21,10 @@ var allRounds=[
 function showTab(n){
   document.getElementById('t1').className='tab'+(n==1?' active':'');
   document.getElementById('t2').className='tab'+(n==2?' active':'');
+  document.getElementById('t3').className='tab'+(n==3?' active':'');
   document.getElementById('a').className=n==1?'':'hidden';
   document.getElementById('b').className=n==2?'':'hidden';
+  document.getElementById('c').className=n==3?'':'hidden';
 }
 function getScore(roundIndex,i,minute){
   var hg=0, ag=0;
@@ -35,22 +38,22 @@ function getScore(roundIndex,i,minute){
 }
 function update(){
   var now=new Date();
-  var leagueStart=new Date(2026,11,20);
+  var leagueStart=new Date(2026,11,22);
   var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   var dayDiff=Math.floor((today-leagueStart)/86400000);
   if(dayDiff<0) dayDiff=0;
   var tur=dayDiff+1;
   var roundIndex=dayDiff % allRounds.length;
   var matches=allRounds[roundIndex];
-  var start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),22,0,0);
-  var end=new Date(now.getFullYear(),now.getMonth(),now.getDate(),23,30,0);
+  var start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),0,17,0);
+  var end=new Date(now.getFullYear(),now.getMonth(),now.getDate(),1,47,0);
   var minute=0;
-  if(now>=start && now<=end){ minute=Math.floor((now-start)/60000)+1; document.getElementById("info").innerHTML="● CANLI - Tur "+tur+" / 30 - 22:00"; document.getElementById("clock").innerHTML="Deqiqe: "+minute+" / 90"; }
-  else if(now>end){ minute=90; document.getElementById("info").innerHTML="Tur "+tur+" bitdi! Novbeti tur sabah 22:00"; document.getElementById("clock").innerHTML="90 / 90 - BITDI"; }
+  if(now>=start && now<=end){ minute=Math.floor((now-start)/60000); document.getElementById("info").innerHTML="● CANLI - Tur "+tur+" / 30 - 00:17"; document.getElementById("clock").innerHTML="Deqiqe: "+minute+" / 90"; }
+  else if(now>end){ minute=90; document.getElementById("info").innerHTML="Tur "+tur+" bitdi! Novbeti tur sabah 00:17"; document.getElementById("clock").innerHTML="90 / 90 - BITDI"; }
   else{
     var d=Math.floor((start-now)/1000);
     var h=Math.floor(d/3600), m=Math.floor((d%3600)/60), s=d%60;
-    document.getElementById("info").innerHTML="Novbeti tur: Bu gun 22:00 - Tur "+tur+" / 30";
+    document.getElementById("info").innerHTML="Novbeti tur: Bu gun 00:17 - Tur "+tur+" / 30";
     document.getElementById("clock").innerHTML="Qalan: "+h+" saat "+m+" deq "+s+" san";
   }
   var html="";
@@ -80,6 +83,24 @@ function update(){
     th+='<tr><td>'+(k+1)+'</td><td style="text-align:left">'+tm+'</td><td>'+S[tm].p+'</td><td>'+S[tm].w+'</td><td>'+S[tm].d+'</td><td>'+S[tm].l+'</td><td><b>'+S[tm].pts+'</b></td></tr>';
   }
   document.getElementById("tb").innerHTML=th;
+  // TARIX
+  var hist="";
+  if(finished==0){
+    hist='<div style="text-align:center;padding:20px;background:#1e293b;border-radius:10px">Hele kecmis oyun yoxdur.<br>Ilk tur bu gun 00:17-de baslayir.</div>';
+  } else {
+    for(var r=finished-1;r>=0;r--){
+      var rr2=r % allRounds.length;
+      var g2=allRounds[rr2];
+      var date=new Date(2026,11,22+r);
+      var ds=date.getDate()+"."+(date.getMonth()+1)+"."+date.getFullYear();
+      hist+='<div class="roundTitle">Tur '+(r+1)+' - '+ds+'</div>';
+      for(var gi2=0;gi2<g2.length;gi2++){
+        var s3=getScore(rr2,gi2,90);
+        hist+='<div class="m"><span>'+g2[gi2][0]+'</span><span class="s">'+s3.hg+' - '+s3.ag+'</span><span>'+g2[gi2][1]+'</span></div>';
+      }
+    }
+  }
+  document.getElementById("history").innerHTML=hist;
 }
 update();
 setInterval(update,1000);
