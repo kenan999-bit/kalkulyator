@@ -23,7 +23,7 @@ function showTab(n){
   document.getElementById('a').className=n==1?'':'hidden';
   document.getElementById('b').className=n==2?'':'hidden';
 }
-function getScore(roundIndex, i, minute, h, a){
+function getScore(roundIndex,i,minute){
   var hg=0, ag=0;
   for(var mm=1;mm<=minute;mm++){
     var seed=(roundIndex*17+i*37+mm*7+11)%100;
@@ -42,25 +42,23 @@ function update(){
   var tur=dayDiff+1;
   var roundIndex=dayDiff % allRounds.length;
   var matches=allRounds[roundIndex];
-  var start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),20,10,0);
-  var end=new Date(now.getFullYear(),now.getMonth(),now.getDate(),21,40,0);
+  var start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),22,0,0);
+  var end=new Date(now.getFullYear(),now.getMonth(),now.getDate(),23,30,0);
   var minute=0;
-  if(now>=start && now<=end){ minute=Math.floor((now-start)/60000)+1; document.getElementById("info").innerHTML="● CANLI - Tur "+tur+" / 30 - Her gun 20:10"; document.getElementById("clock").innerHTML="Deqiqe: "+minute+" / 90"; }
-  else if(now>end){ minute=90; document.getElementById("info").innerHTML="Tur "+tur+" bitdi! Novbeti tur sabah 20:10"; document.getElementById("clock").innerHTML="90 / 90 - BITDI"; }
+  if(now>=start && now<=end){ minute=Math.floor((now-start)/60000)+1; document.getElementById("info").innerHTML="● CANLI - Tur "+tur+" / 30 - 22:00"; document.getElementById("clock").innerHTML="Deqiqe: "+minute+" / 90"; }
+  else if(now>end){ minute=90; document.getElementById("info").innerHTML="Tur "+tur+" bitdi! Novbeti tur sabah 22:00"; document.getElementById("clock").innerHTML="90 / 90 - BITDI"; }
   else{
     var d=Math.floor((start-now)/1000);
     var h=Math.floor(d/3600), m=Math.floor((d%3600)/60), s=d%60;
-    document.getElementById("info").innerHTML="Novbeti tur: Bu gun 21:22 - Tur "+tur+" / 30";
+    document.getElementById("info").innerHTML="Novbeti tur: Bu gun 22:00 - Tur "+tur+" / 30";
     document.getElementById("clock").innerHTML="Qalan: "+h+" saat "+m+" deq "+s+" san";
   }
-  // OYUNLAR
   var html="";
   for(var i=0;i<matches.length;i++){
-    var sc=getScore(roundIndex,i,minute,matches[i][0],matches[i][1]);
+    var sc=getScore(roundIndex,i,minute);
     html+='<div class="m"><span>'+matches[i][0]+'</span><span class="s">'+sc.hg+' - '+sc.ag+'</span><span>'+matches[i][1]+'</span></div>';
   }
   document.getElementById("matches").innerHTML=html;
-  // CEDVEL - bitmis turlar
   var S={}; for(var t=0;t<TEAMS.length;t++){ S[TEAMS[t]]={p:0,w:0,d:0,l:0,pts:0}; }
   var finished=dayDiff;
   if(now>end) finished=dayDiff+1;
@@ -68,7 +66,7 @@ function update(){
     var rr=r % allRounds.length;
     var g=allRounds[rr];
     for(var gi=0;gi<g.length;gi++){
-      var s2=getScore(rr,gi,90,g[gi][0],g[gi][1]);
+      var s2=getScore(rr,gi,90);
       var hs=S[g[gi][0]], as=S[g[gi][1]]; hs.p++; as.p++;
       if(s2.hg>s2.ag){ hs.w++; hs.pts+=3; as.l++; }
       else if(s2.hg<s2.ag){ as.w++; as.pts+=3; hs.l++; }
