@@ -1,131 +1,62 @@
 <!DOCTYPE html>
-<html lang="az"><head><meta charset="UTF-8">
+<html>
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LiveScore</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#0f172a;color:#fff;font-size:14px}
-header{padding:12px;text-align:center;border-bottom:1px solid #1e293b}
-h1{margin:0;font-size:22px}
-h1 span{color:#22c55e}
-.tabs{display:flex;gap:8px;padding:10px 12px}
-.tabs button{flex:1;padding:12px;border:0;border-radius:12px;background:#1e293b;color:#fff;font-weight:900;font-size:14px;cursor:pointer}
-.tabs button.active{background:#22c55e;color:#000}
-.hidden{display:none}
-.wrap{padding:0 12px 20px}
-.matchBox{background:#1e293b;border-radius:12px;padding:12px;margin-bottom:10px}
-.m{display:flex;justify-content:space-between;align-items:center;font-weight:bold}
-.m span:first-child,.m span:last-child{flex:1}
-.m span:last-child{text-align:right}
-.s{background:#0f172a;padding:6px 12px;border-radius:8px;min-width:70px;text-align:center}
-.events{margin-top:10px;border-top:1px solid #334155;padding-top:8px}
-.ev{padding:6px 0;border-bottom:1px solid #334155;font-size:13px;color:#cbd5e1}
-table{width:100%;border-collapse:collapse}
-th{color:#94a3b8;font-size:11px;text-align:right;padding:8px 5px;border-bottom:1px solid #334155}
-th:first-child,th:nth-child(2){text-align:left}
-td{padding:10px 5px;border-bottom:1px solid #1e293b;text-align:right;font-size:13px}
-td:first-child,td:nth-child(2){text-align:left}
-.team{font-weight:bold}
-.pos{width:28px;height:28px;background:#22c55e;color:#000;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:12px}
-.top{background:rgba(34,197,94,.15)}
-</style></head><body>
+<title>ONE MILLION IDEA - LiveScore</title>
+</head>
+<body style="margin:0;background:#000;color:#fff;font-family:Arial">
 
-<header><h1>⚽ Live<span>Score</span></h1><div style="color:#94a3b8;font-size:12px">CANLI • XAL • TARIX</div></header>
-
-<div class="tabs">
- <button id="btn1" class="active" onclick="showTab(1)">🔴 CANLI</button>
- <button id="btn2" onclick="showTab(2)">🏆 XAL</button>
- <button id="btn3" onclick="showTab(3)">📅 TARIX</button>
+<div style="background:#111;padding:18px;text-align:center;border-bottom:2px solid #FFD700">
+<b style="color:#FFD700;letter-spacing:2px">ONE MILLION IDEA</b><br>
+<span style="font-size:12px;color:#aaa">LIVESCORE • CANLI NƏTİCƏLƏR</span>
 </div>
 
-<!-- 1. CANLI -->
-<div id="page1" class="wrap"><div id="matches"></div></div>
+<div style="max-width:500px;margin:0 auto;padding:15px">
 
-<!-- 2. XAL - COIN-in yerinə -->
-<div id="page2" class="wrap hidden">
- <div style="text-align:center;color:#94a3b8;font-size:12px;margin-bottom:10px">Xal cədvəli — qalib 3 xal, heç-heçə 1 xal</div>
- <table>
- <thead><tr><th>#</th><th>Komanda</th><th>O</th><th>Q</th><th>H</th><th>M</th><th>Qollar</th><th>Xal</th></tr></thead>
- <tbody id="xalTable"></tbody>
- </table>
- <div style="text-align:center;margin-top:12px"><button onclick="showTab(1)" style="background:#22c55e;border:0;padding:12px 20px;border-radius:10px;font-weight:900;cursor:pointer">← CANLI-ya qayıt</button></div>
+<div style="display:flex;gap:8px;margin-bottom:15px">
+<div style="flex:1;background:#FFD700;color:#000;text-align:center;padding:10px;border-radius:10px;font-weight:900">BU GÜN</div>
+<div style="flex:1;background:#222;color:#fff;text-align:center;padding:10px;border-radius:10px">SABAH</div>
+<div style="flex:1;background:#222;color:#fff;text-align:center;padding:10px;border-radius:10px">DÜNƏN</div>
 </div>
 
-<!-- 3. TARIX -->
-<div id="page3" class="wrap hidden"><div id="history"></div></div>
+<p style="color:#FFD700;font-size:13px;letter-spacing:2px">TÜRKİYƏ • SÜPER LİQ</p>
 
-<script>
-let teams=["Qalatasaray","Fenerbahçe","Beşiktaş","Trabzonspor","Başakşehir","Samsunspor","Rizespor","Göztepe"];
-let matches=[
- ["Qalatasaray","Fenerbahçe"],
- ["Beşiktaş","Trabzonspor"],
- ["Başakşehir","Samsunspor"],
- ["Rizespor","Göztepe"]
-];
-// Nümunə nəticələr - sənin oyunlarına görə dəyiş
-let results=[
- {h:"Qalatasaray",a:"Fenerbahçe",hg:3,ag:3},
- {h:"Beşiktaş",a:"Trabzonspor",hg:2,ag:1},
- {h:"Başakşehir",a:"Samsunspor",hg:1,ag:1},
- {h:"Rizespor",a:"Göztepe",hg:0,ag:2}
-];
-let start=new Date(); start.setHours(0,20,0,0);
-let end=new Date(); end.setHours(23,59,0,0);
-let now=new Date();
+<div style="background:#111;border:1px solid #333;padding:15px;border-radius:12px;margin:8px 0">
+<div style="display:flex;justify-content:space-between"><span>Qalatasaray</span><b>-</b></div>
+<div style="display:flex;justify-content:space-between;margin-top:8px"><span>Fenerbahçe</span><b>-</b></div>
+<p style="color:#25D366;font-size:12px;margin:8px 0 0">● CANLI • 1-ci hissə</p>
+</div>
 
-function showTab(n){
-  document.getElementById('page1').classList.toggle('hidden',n!==1);
-  document.getElementById('page2').classList.toggle('hidden',n!==2);
-  document.getElementById('page3').classList.toggle('hidden',n!==3);
-  document.getElementById('btn1').className=n==1?'active':'';
-  document.getElementById('btn2').className=n==2?'active':'';
-  document.getElementById('btn3').className=n==3?'active':'';
-  if(n==2) renderXal();
-  if(n==3) renderHistory();
-}
-function getScore(ri,mi,minute){ return {hg: results[mi].hg, ag: results[mi].ag}; }
-function getEvents(ri,mi,minute,h,a){ return [{txt:"Qol 13' - "+h},{txt:"Sarı Kart 26'"}]; }
+<div style="background:#111;border:1px solid #333;padding:15px;border-radius:12px;margin:8px 0">
+<div style="display:flex;justify-content:space-between"><span>Beşiktaş</span><b>-</b></div>
+<div style="display:flex;justify-content:space-between;margin-top:8px"><span>Trabzonspor</span><b>-</b></div>
+<p style="color:#aaa;font-size:12px;margin:8px 0 0">Başlama 20:00</p>
+</div>
 
-function update(){
-  let html="";
-  if(now < start){
-    html+='<div style="text-align:center;padding:15px;background:#1e293b;border-radius:10px;margin-bottom:10px">⏳ Oyunlar hələ başlamayıb<br>Bu gün 00:20-də başlayacaq</div>';
-    for(let i=0;i<matches.length;i++){
-      html+='<div class="matchBox"><div class="m"><span>'+matches[i][0]+'</span><span class="s">- : -</span><span>'+matches[i][1]+'</span></div></div>';
-    }
-  } else if(now>=start && now<=end){
-    for(let i=0;i<matches.length;i++){
-      let sc=getScore(0,i,0);
-      let evs=getEvents(0,i,0,matches[i][0],matches[i][1]);
-      let evHtml=evs.map(e=>'<div class="ev">'+e.txt+'</div>').join('');
-      html+='<div class="matchBox"><div class="m"><span>'+matches[i][0]+'</span><span class="s">'+sc.hg+' - '+sc.ag+'</span><span>'+matches[i][1]+'</span></div><div class="events">'+evHtml+'</div></div>';
-    }
-  } else {
-    html+='<div style="text-align:center;padding:25px;background:#1e293b;border-radius:10px">✅ Tur bitdi!<br><br>Bitmiş oyunlara baxmaq üçün<br><button onclick="showTab(3)" style="background:#22c55e;border:0;padding:10px 18px;border-radius:10px;font-weight:900;margin-top:8px">📅 TARIX tabına keç</button><br><br><span style="color:#94a3b8;font-size:13px">Növbəti tur sabah 00:20-də</span></div>';
-  }
-  document.getElementById("matches").innerHTML=html;
-}
+<div style="background:#111;border:1px solid #333;padding:15px;border-radius:12px;margin:8px 0">
+<div style="display:flex;justify-content:space-between"><span>Başakşehir</span><b>-</b></div>
+<div style="display:flex;justify-content:space-between;margin-top:8px"><span>Samsunspor</span><b>-</b></div>
+<p style="color:#aaa;font-size:12px;margin:8px 0 0">Başlama 18:00</p>
+</div>
 
-function renderXal(){
-  let table={};
-  teams.forEach(t=>table[t]={o:0,q:0,h:0,m:0,aq:0,yq:0,xal:0});
-  results.forEach(r=>{
-    table[r.h].o++; table[r.a].o++;
-    table[r.h].aq+=r.hg; table[r.h].yq+=r.ag;
-    table[r.a].aq+=r.ag; table[r.a].yq+=r.hg;
-    if(r.hg>r.ag){ table[r.h].q++; table[r.a].m++; table[r.h].xal+=3; }
-    else if(r.hg<r.ag){ table[r.a].q++; table[r.h].m++; table[r.a].xal+=3; }
-    else { table[r.h].h++; table[r.a].h++; table[r.h].xal+=1; table[r.a].xal+=1; }
-  });
-  let sorted=Object.keys(table).sort((a,b)=>table[b].xal-table[a].xal || (table[b].aq-table[b].yq)-(table[a].aq-table[a].yq));
-  document.getElementById("xalTable").innerHTML=sorted.map((t,i)=>{
-    let s=table[t];
-    return `<tr class="${i<2?'top':''}"><td><span class="pos">${i+1}</span></td><td class="team">${t}</td><td>${s.o}</td><td>${s.q}</td><td>${s.h}</td><td>${s.m}</td><td>${s.aq}:${s.yq}</td><td><b>${s.xal}</b></td></tr>`;
-  }).join('');
-}
-function renderHistory(){
-  let h=results.map(r=>`<div class="matchBox"><div class="m"><span>${r.h}</span><span class="s">${r.hg} - ${r.ag}</span><span>${r.a}</span></div><div style="color:#94a3b8;font-size:12px;text-align:center;margin-top:6px">Bitib ✅</div></div>`).join('');
-  document.getElementById("history").innerHTML=h;
-}
-update(); renderXal();
-</script></body></html>
+<p style="color:#FFD700;font-size:13px;letter-spacing:2px;margin-top:20px">AZƏRBAYCAN • PREMYER LİQA</p>
+
+<div style="background:#111;border:1px solid #333;padding:15px;border-radius:12px;margin:8px 0">
+<div style="display:flex;justify-content:space-between"><span>Qarabağ</span><b>-</b></div>
+<div style="display:flex;justify-content:space-between;margin-top:8px"><span>Neftçi</span><b>-</b></div>
+<p style="color:#aaa;font-size:12px;margin:8px 0 0">Başlama 19:00</p>
+</div>
+
+<div style="background:#111;border:1px solid #333;padding:15px;border-radius:12px;margin:8px 0">
+<div style="display:flex;justify-content:space-between"><span>Sabah</span><b>-</b></div>
+<div style="display:flex;justify-content:space-between;margin-top:8px"><span>Zirə</span><b>-</b></div>
+<p style="color:#aaa;font-size:12px;margin:8px 0 0">Başlama 17:00</p>
+</div>
+
+<a href="https://kenan999-bit.github.io/kalkulyator/onemillionidea.html" style="display:block;background:#FFD700;color:#000;text-align:center;text-decoration:none;font-weight:900;padding:16px;border-radius:12px;margin-top:20px">👑 ONE MILLION IDEA VIP →</a>
+
+<p style="text-align:center;color:#555;font-size:11px;margin-top:15px">kenan999 • © 2026 • Nəticələr tezliklə canlı yenilənəcək</p>
+</div>
+</body>
+</html>
