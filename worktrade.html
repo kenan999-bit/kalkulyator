@@ -31,14 +31,15 @@ select{margin-top:0}textarea{resize:none;min-height:60px}
 table{width:100%;border-collapse:collapse}
 th{color:#808a9d;font-size:11px;text-align:right;padding:8px 5px;border-bottom:1px solid #222b3a;white-space:nowrap}
 th:first-child,th:nth-child(2),th:nth-child(3){text-align:left}
-td{padding:9px 5px;border-bottom:1px solid #1b2436;text-align:right;white-space:nowrap;font-size:12px;vertical-align:middle}
+td{padding:9px 5px;border-bottom:1px solid #1b2436;text-align:right;white-space:nowrap;font-size:12px;vertical-align:middle;transition:background .3s}
 td:first-child,td:nth-child(2),td:nth-child(3){text-align:left}
-tr{cursor:pointer}
+tr{cursor:pointer;transition:background .3s}
 .name{font-weight:bold;white-space:normal;line-height:1.3;display:inline-block;max-width:150px;vertical-align:middle}
 .desc{color:#808a9d;font-size:11px;margin-top:2px;white-space:normal;line-height:1.3}
-.sym{color:#808a9d}.up{color:#16c784}.down{color:#ea3943}
+.sym{color:#808a9d}.up{color:#16c784 !important}.down{color:#ea3943 !important}
 .coin{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#3861fb;align-items:center;justify-content:center;font-weight:bold;margin-right:6px;font-size:12px;flex-shrink:0;vertical-align:middle}
-.flashUp{background:rgba(22,199,132,.25)!important}.flashDown{background:rgba(234,57,67,.25)!important}
+tr.flashUp td{background:rgba(22,199,132,.28) !important}
+tr.flashDown td{background:rgba(234,57,67,.28) !important}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);padding:12px;z-index:9;overflow:auto}
 .box{background:#171f2e;border-radius:16px;padding:16px;max-width:560px;margin:20px auto;max-height:85vh;overflow:auto;font-size:13px}
 .line{background:#0d1421;border-radius:10px;padding:9px;margin:7px 0;line-height:1.4}
@@ -208,12 +209,12 @@ function ciz(){
  if(bolge=="❤️ Favorites" && favs.length==0){ document.getElementById("liste").innerHTML='<tr><td colspan="9" style="text-align:center;padding:20px">No favorites yet ❤️</td></tr>'; return; }
  document.getElementById("liste").innerHTML=filt.map(o=>{
   let tip=o.fiyat*deptMul[dept]; let vote=getVote(o.sym);
-  return `<tr onclick="ac('${o.sym}')">
+  return `<tr class="${o.flash}" onclick="ac('${o.sym}')">
   <td><span class="heart ${favs.includes(o.sym)?'on':''}" onclick="toggleFav('${o.sym}',event)">${favs.includes(o.sym)?'❤️':'🤍'}</span></td>
   <td>${sirali.indexOf(o)+1}</td>
   <td><span class="coin">${o.sym[0]}</span><span class="name">${o.ad}</span> <span class="sym">${o.sym}</span>
   <div class="desc">${o.yer} • ${seviye(o.sira)[0].split(",")[0]} ${o.hiring?'<span class="hire">HIRING</span>':''}</div></td>
-  <td><b>₺${tip.toFixed(0)}</b><div style="font-size:10px;color:#808a9d">${deptName[dept]}</div></td>
+  <td><b class="${o.flash=='flashUp'?'up':o.flash=='flashDown'?'down':''}">₺${tip.toFixed(0)}</b><div style="font-size:10px;color:#808a9d">${deptName[dept]}</div></td>
   <td class="hide-m ${o.d>=0?"up":"down"}">${o.d>=0?"▲":"▼"} ${Math.abs(o.d).toFixed(2)}%</td>
   <td class="hide-m ${o.w>=0?"up":"down"}">${o.w>=0?"▲":"▼"} ${Math.abs(o.w).toFixed(2)}%</td>
   <td class="hide-m">₺${o.cap.toFixed(2)} M</td><td class="hide-m">${lojman(o.sira)}</td><td class="hide-m">⭐ ${vote}%</td>
@@ -295,7 +296,7 @@ function randomCompare(){
 }
 function oynat(){
  oteller.forEach(o=>{ let x=(Math.random()-0.48)*0.04; o.fiyat*=1+x;o.cap*=1+x;o.hacim*=1+(Math.random()-0.5)*0.08; o.d+=x*100;o.w+=x*60;o.flash=x>=0?"flashUp":"flashDown"; });
- ciz(); setTimeout(()=>{oteller.forEach(o=>o.flash="");ciz();},600);
+ ciz(); setTimeout(()=>{oteller.forEach(o=>o.flash="");ciz();},700);
 }
 function updateVisitor(){
   let today=new Date().toDateString(); let todayKey='otel_today_'+today;
