@@ -46,8 +46,6 @@ tr{cursor:pointer}
 .close{width:100%;padding:12px;border:0;border-radius:12px;background:#3861fb;color:#fff;font-size:15px;font-weight:bold}
 .heart{font-size:18px;cursor:pointer;padding:2px;display:inline-block}
 .heart.on{color:#ea3943}
-.calc{background:#171f2e;border-radius:12px;padding:12px;margin:0 12px 10px}
-.calc b{color:#16c784;font-size:16px}
 .voteBtn{padding:9px;border:0;border-radius:10px;font-weight:bold;flex:1;cursor:pointer}
 .voteYes{background:#16c784;color:#fff}.voteNo{background:#ea3943;color:#fff}
 .bar{height:10px;background:#222b3a;border-radius:10px;overflow:hidden;margin:8px 0}
@@ -97,8 +95,6 @@ tr{cursor:pointer}
  <option value="Resepsiya">🛎️ Departament: Resepsiya</option>
  <option value="Metbex">👨‍🍳 Departament: Mətbəx</option>
 </select>
-
-<div class="calc">💰 <b>Bahşiş Kalkulyatoru:</b> <span>Bir otel seç, ayda nə qədər yığacağını gör</span><div id="calcResult" style="margin-top:6px"></div></div>
 
 <input id="ara" placeholder="🔍 Otel ara..." oninput="ciz()">
 <div class="filters" id="filters"></div>
@@ -228,7 +224,6 @@ function ac(sym){
  let tip=o.fiyat*deptMul[dept]; let monthly=tip*26; let vote=getVote(sym);
  let revs=reviews[sym]||[];
  let revHtml=revs.length?revs.map(r=>`<div class="review">👤 <b>Anonim işçi</b> • ${r.time}<br>${r.txt}</div>`).join(''):'<div style="color:#808a9d;font-size:12px">Hələ rəy yoxdur — birinci sən yaz!</div>';
- document.getElementById("calcResult").innerHTML=`<b>${o.ad}</b> — ${deptName[dept]} olaraq ayda təxmini <b>₺${monthly.toFixed(0)}</b> bahşiş`;
  document.getElementById("detay").innerHTML=`
  <h2 style="font-size:18px;margin:0 0 6px">${o.ad} <span class="sym">${o.sym}</span> ${o.hiring?'<span class="hire">📢 İŞƏ GÖTÜRÜR</span>':''}</h2>
  <p class="desc" style="max-width:100%">${o.yer} • Market Cap ₺${o.cap.toFixed(2)} Mr • Bahşiş ₺${tip.toFixed(0)} (${deptName[dept]})</p>
@@ -268,6 +263,9 @@ function compare(){
    <div class="line"><span>Market Cap:</span> ₺${o.cap.toFixed(2)} Mr</div>
    <div class="line"><span>Lojman:</span> ${lojman(o.sira)}</div>
    <div class="line"><span>Yemek:</span> ${seviye(o.sira)[2]}</div>
+   <div class="line"><span>Maaş:</span> ${seviye(o.sira)[3]}</div>
+   <div class="line"><span>İzin:</span> ${seviye(o.sira)[4]}</div>
+   <div class="line"><span>Servis:</span> ${seviye(o.sira)[5]}</div>
    <div class="line"><span>⭐ Səs:</span> %${vote}<div class="bar"><i style="width:${vote}%"></i></div></div>
    <div class="line"><span>24s:</span> ${o.d.toFixed(2)}% • <span>7g:</span> ${o.w.toFixed(2)}%</div>
    <div class="line"><span>İşə götürür:</span> ${o.hiring?'✅ Bəli':'❌ Yox'}</div></div>`;
