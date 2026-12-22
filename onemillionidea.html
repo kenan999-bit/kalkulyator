@@ -2,35 +2,66 @@
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ONE MILLION IDEA | kenan999</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
-body{background:#070b14;color:#fff;min-height:100vh;padding:16px}
-.top{text-align:center;padding:22px 10px 14px;background:linear-gradient(135deg,#0d1421,#1a2b4a);border-radius:22px;border:1px solid #2a3a5a}
-.logo{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#ffd400,#ff7a00);display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 10px;box-shadow:0 0 30px rgba(255,212,0,.4)}
-h1{font-size:26px;letter-spacing:1px}h1 span{color:#ffd400}
-.sub{color:#aab4c7;font-size:13px;margin-top:6px}
-.badge{display:inline-block;margin-top:12px;background:#ffd400;color:#000;font-weight:900;font-size:12px;padding:7px 14px;border-radius:20px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.card{background:#131d2f;border:1px solid #222f4a;border-radius:16px;padding:14px;text-align:center}
-.card .ico{font-size:26px}.card b{font-size:13px;display:block;margin-top:6px}.card p{color:#8b96ab;font-size:11px;margin-top:3px}
-.big{background:linear-gradient(135deg,#16c784,#0a8a5c);border-radius:18px;padding:16px;text-align:center;margin:6px 0}
-.join{display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none;font-weight:900;font-size:18px;padding:16px;border-radius:16px;margin:14px 0}
-.author{text-align:center;background:#131d2f;border:1px solid #222f4a;border-radius:16px;padding:14px}
-.author .ava{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#ffd400,#ff7a00);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#000;margin:0 auto;border:2px solid #ffd400}
-.author b{color:#ffd400;font-size:16px}.author p{color:#8b96ab;font-size:12px;margin-top:4px}
-.foot{text-align:center;color:#5f6b80;font-size:11px;margin:14px 0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05060f;color:#fff;font-family:'Inter',Arial;overflow-x:hidden}
+.bg{position:fixed;inset:0;background:radial-gradient(circle at 50% -10%,#2a1e00 0%,#05060f 55%),radial-gradient(circle at 90% 90%,#0a2e1f 0%,transparent 40%);z-index:-1}
+.glow{position:fixed;width:300px;height:300px;background:#ffd400;filter:blur(120px);opacity:.18;border-radius:50%;top:-80px;left:-80px}
+.glow2{position:fixed;width:250px;height:250px;background:#25D366;filter:blur(120px);opacity:.15;border-radius:50%;bottom:-80px;right:-80px}
+.wrap{max-width:480px;margin:0 auto;padding:18px 14px 30px}
+.top{text-align:center;padding:28px 16px 20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,212,0,.35);border-radius:28px;backdrop-filter:blur(12px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.logo{width:96px;height:96px;margin:0 auto 14px;border-radius:28px;background:linear-gradient(135deg,#fff3a0,#ffd400 35%,#b8860b);display:flex;align-items:center;justify-content:center;font-family:Montserrat;font-weight:900;font-size:34px;color:#000;letter-spacing:-1px;box-shadow:0 0 0 4px rgba(255,212,0,.2),0 15px 30px rgba(255,212,0,.35);transform:rotate(-3deg)}
+h1{font-family:Montserrat;font-size:29px;line-height:1.05;letter-spacing:-.5px}h1 span{background:linear-gradient(90deg,#ffd400,#ff9a00);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:#cbd5e1;font-size:13px;margin-top:8px;line-height:1.5}
+.badge{display:inline-flex;gap:6px;align-items:center;margin-top:14px;background:#ffd400;color:#000;font-weight:900;font-size:11px;padding:8px 14px;border-radius:100px;letter-spacing:.5px}
+.stats{display:flex;gap:10px;margin:14px 0}
+.stat{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:12px 6px;text-align:center}
+.stat b{font-family:Montserrat;font-size:20px;color:#ffd400;display:block}.stat span{font-size:11px;color:#94a3b8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px 10px;text-align:center}
+.card:hover{border-color:#ffd400}
+.card .ico{font-size:28px}.card b{font-size:13px;display:block;margin-top:8px}.card p{color:#94a3b8;font-size:11px;margin-top:3px}
+.vip{background:linear-gradient(135deg,#ffd400,#ff7a00);color:#000;border-radius:22px;padding:18px;text-align:center}
+.vip h2{font-family:Montserrat;font-size:19px}.vip p{font-size:12px;margin-top:5px;opacity:.8}
+.join{display:flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;font-weight:900;font-size:18px;padding:18px;border-radius:18px;margin:14px 0 10px;box-shadow:0 12px 30px rgba(37,211,102,.4)}
+.join:active{transform:scale(.98)}
+.join2{display:block;text-align:center;border:1px solid rgba(255,212,0,.5);color:#ffd400;text-decoration:none;font-weight:800;font-size:14px;padding:14px;border-radius:18px;margin-bottom:14px}
+.author{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:14px}
+.ava{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#ffd400,#ff7a00);display:flex;align-items:center;justify-content:center;font-family:Montserrat;font-weight:900;color:#000;font-size:20px;flex-shrink:0;border:2px solid #fff}
+.author b{color:#ffd400;font-size:16px}.author p{color:#94a3b8;font-size:12px;margin-top:2px;line-height:1.4}
+.foot{text-align:center;color:#64748b;font-size:11px;margin-top:16px;line-height:1.6}
 </style></head><body>
-<div class="top"><div class="logo">💡</div><h1>ONE <span>MILLION</span> IDEA</h1><div class="sub">İcma • 10 Qrup • İş • Səyahət • Karyera</div><div class="badge">⭐ THE DIGITAL ID OF AZERBAIJAN</div></div>
+<div class="bg"></div><div class="glow"></div><div class="glow2"></div>
+<div class="wrap">
+<div class="top">
+<div class="logo">OMI</div>
+<h1>ONE <span>MILLION</span><br>IDEA 💡</h1>
+<p class="sub">Azərbaycanın ən böyük iş + səyahət icması<br>10 qrup — 1 ailə</p>
+<div class="badge">⭐ THE DIGITAL ID OF AZERBAIJAN</div>
+</div>
+
+<div class="stats">
+<div class="stat"><b>10+</b><span>Qrup</span></div>
+<div class="stat"><b>1M</b><span>İdeya</span></div>
+<div class="stat"><b>24/7</b><span>Aktiv</span></div>
+</div>
+
 <div class="grid">
-<div class="card"><div class="ico">✈️</div><b>GOLDEN TRAVEL</b><p>Səyahət qrupu</p></div>
-<div class="card"><div class="ico">🇹🇷</div><b>GO TURKEY</b><p>Türkiyə işləri</p></div>
-<div class="card"><div class="ico">🇧🇦</div><b>BOSNİYA</b><p>Bosniya işləri</p></div>
-<div class="card"><div class="ico">🎓</div><b>ASA</b><p>Təhsil / ASA</p></div>
+<div class="card"><div class="ico">✈️</div><b>GOLDEN TRAVEL</b><p>Səyahət</p></div>
+<div class="card"><div class="ico">🇹🇷</div><b>GO TURKEY</b><p>Türkiyə işi</p></div>
+<div class="card"><div class="ico">🇧🇦</div><b>BOSNİYA</b><p>Bosniya işi</p></div>
+<div class="card"><div class="ico">🎓</div><b>ASA</b><p>Təhsil</p></div>
 <div class="card"><div class="ico">🦅</div><b>ANKA JOB</b><p>İş elanları</p></div>
 <div class="card"><div class="ico">🌍</div><b>JOB IN GLOBAL</b><p>Xaricdə iş</p></div>
 </div>
-<div class="big"><h2>🚀 10 Qrup — 1 İcma</h2><p>İş, səyahət, Bosniya, Türkiyə, ASA — hamısı bir yerdə</p></div>
-<a class="join" href="https://chat.whatsapp.com/I9zWEck6LAGGck6rQRI1fn" target="_blank">💬 WhatsApp QRUPA QOŞUL</a>
-<div class="author"><div class="ava">K9</div><div style="margin-top:8px"><b>kenan999</b></div><p>Müəllif • Author<br>The Digital ID of Azerbaijan 🇦🇿</p></div>
-<div class="foot">ONE MILLION IDEA • Made by kenan999 • © 2026</div>
+
+<div class="vip"><h2>🚀 Sən də qoşul, fürsəti qaçırma!</h2><p>İş, səyahət, viza, Bosniya, Türkiyə — hamısı burada paylaşılır</p></div>
+
+<a class="join" href="https://chat.whatsapp.com/I9zWEck6LAGGck6rQRI1fn" target="_blank">💬 WhatsApp-a Qoşul →</a>
+<a class="join2" href="https://chat.whatsapp.com/I9zWEck6LAGGck6rQRI1fn" target="_blank">👉 Qrupa Bağlan — JOIN NOW</a>
+
+<div class="author"><div class="ava">K9</div><div><b>kenan999</b><p>Müəllif • Founder<br>The Digital ID of Azerbaijan 🇦🇿</p></div><div style="margin-left:auto;font-size:22px">✔️</div></div>
+<div class="foot">ONE MILLION IDEA • Made by kenan999<br>© 2026 — All Rights Reserved</div>
+</div>
 </body></html>
