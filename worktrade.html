@@ -10,8 +10,9 @@ h1{margin:0;font-size:20px}h1 span{color:#3861fb}
 .sub{color:#808a9d;font-size:11px;margin-top:3px}.live{color:#16c784;font-weight:bold}
 .count{color:#ffd400;font-weight:bold}
 .badge{margin-top:8px;background:#ffd400;color:#000;font-size:11px;font-weight:900;padding:6px 10px;border-radius:20px;display:inline-block;letter-spacing:.5px}
-input{width:calc(100% - 24px);margin:10px 12px;padding:10px;border:1px solid #222b3a;border-radius:10px;background:#171f2e;color:#fff;font-size:13px}
-.filters{padding:0 12px 4px;display:flex;gap:6px;flex-wrap:wrap;max-height:92px;overflow:auto}
+input,select,textarea{width:calc(100% - 24px);margin:10px 12px;padding:10px;border:1px solid #222b3a;border-radius:10px;background:#171f2e;color:#fff;font-size:13px}
+select{margin-top:0}textarea{resize:none;min-height:60px}
+.filters{padding:0 12px 4px;display:flex;gap:6px;flex-wrap:wrap}
 .filters button{background:#171f2e;color:#fff;border:1px solid #222b3a;padding:7px 12px;border-radius:20px;font-size:12px}
 .filters button.active{background:#3861fb}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px}
@@ -20,7 +21,7 @@ input{width:calc(100% - 24px);margin:10px 12px;padding:10px;border:1px solid #22
 .mini{display:flex;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px solid #222b3a;font-size:12px}
 .mini span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wrap{overflow-x:auto;padding:0 12px 12px}
-table{width:100%;min-width:520px;border-collapse:collapse}
+table{width:100%;min-width:560px;border-collapse:collapse}
 th{color:#808a9d;font-size:11px;text-align:right;padding:8px 6px;border-bottom:1px solid #222b3a;white-space:nowrap}
 th:first-child,th:nth-child(2){text-align:left}
 td{padding:9px 6px;border-bottom:1px solid #1b2436;text-align:right;white-space:nowrap;font-size:12px}
@@ -30,110 +31,214 @@ tr{cursor:pointer}
 .sym{color:#808a9d}.up{color:#16c784}.down{color:#ea3943}
 .coin{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#3861fb;align-items:center;justify-content:center;font-weight:bold;margin-right:6px;font-size:12px;flex-shrink:0}
 .flashUp{background:rgba(22,199,132,.25)!important}.flashDown{background:rgba(234,57,67,.25)!important}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);padding:12px;z-index:9}
-.box{background:#171f2e;border-radius:16px;padding:16px;max-width:520px;margin:20px auto;max-height:85vh;overflow:auto;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);padding:12px;z-index:9;overflow:auto}
+.box{background:#171f2e;border-radius:16px;padding:16px;max-width:560px;margin:20px auto;max-height:85vh;overflow:auto;font-size:13px}
 .line{background:#0d1421;border-radius:10px;padding:9px;margin:7px 0;line-height:1.4}
 .line span{color:#ffd400;font-weight:bold}
 .close{width:100%;padding:12px;border:0;border-radius:12px;background:#3861fb;color:#fff;font-size:15px;font-weight:bold}
-@media(max-width:480px){table{min-width:480px}.desc{max-width:130px}}
+.heart{font-size:18px;cursor:pointer;padding:4px}.heart.on{color:#ea3943}
+.calc{background:#171f2e;border-radius:12px;padding:12px;margin:0 12px 10px}
+.calc b{color:#16c784;font-size:16px}
+.voteBtn{padding:9px;border:0;border-radius:10px;font-weight:bold;flex:1;cursor:pointer}
+.voteYes{background:#16c784;color:#fff}.voteNo{background:#ea3943;color:#fff}
+.bar{height:10px;background:#222b3a;border-radius:10px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:#16c784}
+.hire{font-size:10px;background:#16c784;color:#fff;padding:2px 6px;border-radius:10px;font-weight:bold;white-space:nowrap}
+.cmpBtn{background:#3861fb;color:#fff;border:0;padding:10px;border-radius:10px;font-weight:bold;width:calc(100% - 24px);margin:0 12px 10px;cursor:pointer}
+.cmpBtn:disabled{opacity:.4}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.compare .col{background:#0d1421;border-radius:12px;padding:10px}
+.review{padding:7px 0;border-bottom:1px solid #222b3a;font-size:12px;line-height:1.5}
+.review b{color:#ffd400}
+.best{border:2px solid #ffd400 !important}
+@media(max-width:480px){table{min-width:520px}.desc{max-width:130px}.compare{grid-template-columns:1fr}}
 </style></head><body>
 
 <header>
 <h1>🏨 Otel<span>MarketCap</span></h1>
-<div class="sub"><span class="live">● CANLI</span> Türkiye Otelleri • <span class="count"><span id="otelSayi">...</span> Otel</span> • Bahşiş • Lojman • Market Cap</div>
+<div class="sub"><span class="live">● CANLI</span> Türkiye Otelleri • <span class="count">50 Otel</span> • Bahşiş • Lojman</div>
 <div class="badge">⭐ THE FIRST HOTEL VALUATION SITE FOR WORKERS</div>
 </header>
 
+<!-- YENI: HEFTENIN EN YAXŞISI -->
+<div class="cards">
+ <div class="card best" id="bestCard"><h3>🏆 Həftənin Ən Yaxşı Oteli</h3><div id="bestHotel">Hesablanır...</div></div>
+ <div class="card"><h3>📢 İndi İşə Götürür</h3><div id="hiringList"></div></div>
+</div>
 <div class="cards">
  <div class="card"><h3>🚀 Top Gainers</h3><div id="gainers"></div></div>
  <div class="card"><h3>📉 Top Losers</h3><div id="losers"></div></div>
 </div>
 
-<input id="ara" placeholder="🔍 Otel ara... (örn: Kiriş, Çamyuva...)" oninput="ciz()">
+<select id="dept" onchange="ciz()">
+ <option value="Garson">💼 Departament: Garson / Servis</option>
+ <option value="Barmen">🍹 Departament: Barmen</option>
+ <option value="Housekeeping">🧹 Departament: Housekeeping</option>
+ <option value="Resepsiya">🛎️ Departament: Resepsiya</option>
+ <option value="Metbex">👨‍🍳 Departament: Mətbəx</option>
+</select>
+
+<div class="calc">💰 <b>Bahşiş Kalkulyatoru:</b> <span id="calcText">Bir otel seç, ayda nə qədər yığacağını gör</span><div id="calcResult" style="margin-top:6px"></div></div>
+
+<!-- YENI: MUQAYISE -->
+<button class="cmpBtn" id="cmpBtn" onclick="showCompare()" disabled>⚖️ Müqayisə et (<span id="cmpCount">0</span>/2 seçildi)</button>
+
+<input id="ara" placeholder="🔍 Otel ara..." oninput="ciz()">
 <div class="filters" id="filters"></div>
 
 <div class="wrap"><table>
-<thead><tr><th>#</th><th>Otel</th><th>Bahşiş</th><th>24s %</th><th>7g %</th><th>Market Cap</th><th>Hacim</th><th>Lojman</th></tr></thead>
+<thead><tr><th>❤️</th><th>⚖️</th><th>#</th><th>Otel</th><th>Bahşiş <span id="deptLabel">Garson</span></th><th>24s %</th><th>7g %</th><th>Market Cap</th><th>Lojman</th><th>⭐ Səs</th></tr></thead>
 <tbody id="liste"></tbody>
 </table></div>
 
-<div class="modal" id="modal" onclick="if(event.target==this)kapat()">
- <div class="box" id="detay"></div>
-</div>
+<div class="modal" id="modal" onclick="if(event.target==this)kapat()"><div class="box" id="detay"></div></div>
+<div class="modal" id="modalCmp" onclick="if(event.target==this)kapatCmp()"><div class="box" id="detayCmp"></div></div>
 
 <script>
 let bolge="Hamısı";
+let favs=JSON.parse(localStorage.getItem('otel_fav')||'[]');
+let votes=JSON.parse(localStorage.getItem('otel_vote')||'{}');
+let reviews=JSON.parse(localStorage.getItem('otel_reviews')||'{}');
+let cmp=[];
 let oteller=[
-["Maxx Royal Belek","MAXX","Belek"],["Regnum Carya","REG","Belek"],["Cullinan Belek","CUL","Belek"],["Rixos Premium Belek","RIX","Belek"],["Kaya Palazzo Golf","KAYA","Belek"],["Cornelia Diamond","CORN","Belek"],["Gloria Serenity","GLOR","Belek"],["Calista Luxury","CAL","Belek"],["Susesi Luxury","SUS","Belek"],["Ela Excellence","ELA","Belek"],["Voyage Belek","VOY","Belek"],["Selectum Luxury","SEL","Belek"],["Dobedan Exclusive Belek","DOBE","Belek"],["Sirene Belek","SIR","Belek"],["Papillon Zeugma","PAP","Belek"],
-["Titanic Mardan Palace","TITAN","Lara"],["Delphin Imperial","DEL","Lara"],["Delphin Be Grand","DELB","Lara"],["Barut Lara","BAR","Lara"],["Concorde De Luxe","CON","Lara"],["Limak Lara","LIM","Lara"],["Royal Wings","ROY","Lara"],["Royal Seginus","ROYS","Lara"],["Royal Holiday Palace","ROYH","Lara"],["Adalya Elite Lara","ADA","Lara"],["Nirvana Cosmopolitan","NIR","Lara"],["Swandor Topkapi Palace","SWAN","Lara"],["Kremlin Palace","KREM","Lara"],["Miracle Resort","MIR","Lara"],["Baia Lara","BAIA","Lara"],
-["Maxx Royal Kemer","MAXXK","Kemer"],["Rixos Sungate","RIXS","Kemer"],["NG Phaselis Bay","NG","Kemer"],["Akka Antedon","AKKA","Kemer"],["Dobedan World Palace","DOBW","Kemer"],["Akka Alinda","AKKAL","Kemer"],["Swandor Kemer","SWANK","Kemer"],["Sailors Beach Club","SAIL","Kemer"],["Kempinski The Dome","KEMP","Kemer"],["Mirage Park Resort","MIRP","Kemer"],["Fame Residence Kemer","FAMK","Kemer"],["Limak Limra","LIML","Kemer"],
-["Crystal Flora Beach","CRYF","Kiriş"],["Amara Dolce Vita","AMAR","Kiriş"],["Queen's Park Le Jardin","QUE","Kiriş"],["Armas Gul Beach","ARM","Kiriş"],["Pirate's Beach Club","PIR","Kiriş"],["Crystal De Luxe","CRYD","Kiriş"],["Kiriş World","KIRW","Kiriş"],["Selge Beach","SELG","Kiriş"],["Amara Premier Palace","AMAP","Kiriş"],["Kiriş Resort","KIRR","Kiriş"],
-["Queen's Park Rai Premium","QRAI","Çamyuva"],["Miramare Beach","MIRA","Çamyuva"],["Simena Sun Club","SIME","Çamyuva"],["Çamyuva Beach","CAMY","Çamyuva"],["Rixos Tekirova","RIXT","Çamyuva"],["Ulusoy Kemer Holiday","ULUS","Çamyuva"],["Marti Myra","MART","Çamyuva"],["Grand Park Çamyuva","GPC","Çamyuva"],
-["Sherwood Exclusive Göynük","SHER","Göynük"],["Cornelia Azure","CORZ","Göynük"],["Göynük Beach Resort","GOYN","Göynük"],["Mirage World","MIRW","Göynük"],["Kilikkaya Hotel","KILI","Göynük"],["Göynük Majesty","GOYM","Göynük"],["Rose Beach","ROSE","Göynük"],["Göynük Palm","GOYP","Göynük"],
-["Beldibi Beach","BELB","Beldibi"],["Selin Hotel Beldibi","SELI","Beldibi"],["Rixos Beldibi","RIXB","Beldibi"],["Beldibi Resort","BELR","Beldibi"],["Larissa Phaselis","LARI","Beldibi"],["Beldibi Sun","BELS","Beldibi"],
-["Phaselis Rose","PHAS","Tekirova"],["Tekirova Grand","TEKG","Tekirova"],["Queen's Park Tekirova","QTEK","Tekirova"],["Martı Tekirova","MTEK","Tekirova"],["Tekirova Beach","TEKB","Tekirova"],["Sunis Kumköy","SUN","Tekirova"],
-["Dobedan Beach Resort","DOBB","Side"],["Barut Hemera","BARH","Side"],["Royal Dragon","ROYD","Side"],["Royal Taj Mahal","ROYT","Side"],["Side Star Elegance","SIDE","Side"],["Crystal Sunset","CRYS","Side"],["Dream World Aqua","DREAM","Side"],["Fame Residence Lara","FAME","Side"],["Grand Park Lara","GRAND","Side"],["Wind of Lara","WIND","Side"],
-["Delphin Diva Premiere","DIVA","Alanya"],["Utopia World","UTOP","Alanya"],["Alanya Sapphire","SAPP","Alanya"],["Long Beach Resort","LONG","Alanya"],["Mukarnas Spa Resort","MUK","Alanya"],
-["Akra Hotel","AKRA","Antalya"],["Crowne Plaza Antalya","CROW","Antalya"],["Ramada Plaza Antalya","RAMA","Antalya"],["Antalya Bilgi Hotel","BILG","Antalya"],["Su Hotel","SU","Antalya"]
-].map((o,i)=>({ad:o[0],sym:o[1],yer:o[2],sira:i,fiyat:1650-i*13,cap:(100-i)*0.45+1.2,hacim:2200-i*18,d:((i*37)%17-6)/2,w:((i*53)%25-8)/2,flash:""}));
+["Maxx Royal Belek","MAXX","Belek"],["Maxx Royal Kemer","MAXXK","Kemer"],["Regnum Carya","REG","Belek"],
+["Cullinan Belek","CUL","Belek"],["Titanic Mardan Palace","TITAN","Lara"],["Rixos Premium Belek","RIX","Belek"],
+["Rixos Sungate","RIXS","Kemer"],["Kaya Palazzo Golf","KAYA","Belek"],["Cornelia Diamond","CORN","Belek"],
+["Gloria Serenity","GLOR","Belek"],["Calista Luxury","CAL","Belek"],["Susesi Luxury","SUS","Belek"],
+["Ela Excellence","ELA","Belek"],["Voyage Belek","VOY","Belek"],["Selectum Luxury","SEL","Belek"],
+["Dobedan Exclusive Belek","DOBE","Belek"],["Sirene Belek","SIR","Belek"],["Papillon Zeugma","PAP","Belek"],
+["NG Phaselis Bay","NG","Kemer"],["Akka Antedon","AKKA","Kemer"],["Delphin Imperial","DEL","Lara"],
+["Delphin Be Grand","DELB","Lara"],["Barut Lara","BAR","Lara"],["Concorde De Luxe","CON","Lara"],
+["Limak Lara","LIM","Lara"],["Royal Wings","ROY","Lara"],["Royal Seginus","ROYS","Lara"],
+["Royal Holiday Palace","ROYH","Lara"],["Adalya Elite Lara","ADA","Lara"],["Nirvana Cosmopolitan","NIR","Lara"],
+["Swandor Topkapi Palace","SWAN","Lara"],["Kremlin Palace","KREM","Lara"],["Miracle Resort","MIR","Lara"],
+["Baia Lara","BAIA","Lara"],["Fame Residence Lara","FAME","Lara"],["Grand Park Lara","GRAND","Lara"],
+["Akra Hotel","AKRA","Antalya"],["Kempinski The Dome","KEMP","Belek"],["Dobedan World Palace","DOBW","Kemer"],
+["Akka Alinda","AKKAL","Kemer"],["Swandor Kemer","SWANK","Kemer"],["Sailors Beach Club","SAIL","Kemer"],
+["Dobedan Beach Resort","DOBB","Side"],["Barut Hemera","BARH","Side"],["Royal Dragon","ROYD","Side"],
+["Royal Taj Mahal","ROYT","Side"],["Side Star Elegance","SIDE","Side"],["Crystal Sunset","CRYS","Side"],
+["Dream World Aqua","DREAM","Side"],["Wind of Lara","WIND","Lara"]
+].map((o,i)=>({ad:o[0],sym:o[1],yer:o[2],sira:i,fiyat:1450-i*24,cap:(50-i)*0.25+0.8,hacim:1200-i*20,d:((i*37)%17-6)/2,w:((i*53)%25-8)/2,flash:"",hiring:(i*7)%5==0}));
 
+let deptMul={Garson:1,Barmen:0.85,Housekeeping:0.55,Resepsiya:0.45,Metbex:0.35};
+let deptName={Garson:"Garson",Barmen:"Barmen",Housekeeping:"Housekeeping",Resepsiya:"Resepsiya",Metbex:"Mətbəx"};
 function seviye(i){
- if(i<15) return ["Çok yüksek, euro/dolar bahşişi bol","Çok iyi, az kişilik, klimalı, temiz","Çok iyi, personel yemeği güçlü","Yüksek","Düzenli, haftada 1 gün","Var"];
- if(i<30) return ["Yüksek, sezonda iyi bahşiş olur","İyi, düzenli ve rahat","İyi, çeşit bol","Orta-yüksek","Haftada 1 gün","Var"];
- if(i<55) return ["Orta-yüksek, departmana göre değişir","Orta-iyi, kalabalık olabilir","Orta-iyi","Orta","Haftada 1 gün, sezonda zorlaşabilir","Var"];
+ if(i<8) return ["Çok yüksek, euro/dolar bahşişi bol","Çok iyi, az kişilik, klimalı, temiz","Çok iyi, personel yemeği güçlü","Yüksek","Düzenli, haftada 1 gün","Var"];
+ if(i<20) return ["Yüksek, sezonda iyi bahşiş olur","İyi, düzenli ve rahat","İyi, çeşit bol","Orta-yüksek","Haftada 1 gün","Var"];
+ if(i<35) return ["Orta-yüksek, departmana göre değişir","Orta-iyi, kalabalık olabilir","Orta-iyi","Orta","Haftada 1 gün, sezonda zorlaşabilir","Var"];
  return ["Orta, misafire ve sezona bağlı","Orta, eskiyen lojman olabilir","Orta","Orta","Sezonda izin zor olabilir","Bölgeye göre"];
 }
-function lojman(i){return i<15?"Çok iyi":i<30?"İyi":i<55?"Orta-iyi":"Orta"}
+function lojman(i){return i<8?"Çok iyi":i<20?"İyi":i<35?"Orta-iyi":"Orta"}
+function getVote(sym){
+  if(!votes[sym]) votes[sym]={yes:Math.floor(Math.random()*40)+20,no:Math.floor(Math.random()*15)+3};
+  let v=votes[sym]; return Math.round(v.yes/(v.yes+v.no)*100);
+}
 function filtreler(){
- let bs=["Hamısı","Belek","Lara","Kemer","Kiriş","Çamyuva","Göynük","Beldibi","Tekirova","Side","Alanya","Antalya"];
- document.getElementById("filters").innerHTML=bs.map(b=>{
-   let say = b=="Hamısı" ? oteller.length : oteller.filter(o=>o.yer==b).length;
-   return `<button class="${b==bolge?"active":""}" onclick="bolge='${b}';filtreler();ciz()">${b} (${say})</button>`;
- }).join("");
+ let bs=["Hamısı","❤️ Sevimlilər","📢 İşə Götürür","Belek","Lara","Kemer","Side","Antalya"];
+ document.getElementById("filters").innerHTML=bs.map(b=>`<button class="${b==bolge?"active":""}" onclick="bolge='${b}';filtreler();ciz()">${b}</button>`).join("");
 }
 function kartlar(){
  let s=[...oteller].sort((a,b)=>b.d-a.d);
- document.getElementById("gainers").innerHTML=s.slice(0,3).map(o=>`<div class="mini"><span>${o.ad} <small style="color:#808a9d">• ${o.yer}</small></span><b class="up">▲ ${o.d.toFixed(2)}%</b></div>`).join("");
- document.getElementById("losers").innerHTML=s.slice(-3).reverse().map(o=>`<div class="mini"><span>${o.ad} <small style="color:#808a9d">• ${o.yer}</small></span><b class="down">▼ ${Math.abs(o.d).toFixed(2)}%</b></div>`).join("");
+ document.getElementById("gainers").innerHTML=s.slice(0,3).map(o=>`<div class="mini"><span>${o.ad}</span><b class="up">▲ ${o.d.toFixed(2)}%</b></div>`).join("");
+ document.getElementById("losers").innerHTML=s.slice(-3).reverse().map(o=>`<div class="mini"><span>${o.ad}</span><b class="down">▼ ${Math.abs(o.d).toFixed(2)}%</b></div>`).join("");
+ // 1. Həftənin ən yaxşısı - ən çox səs alan
+ let best=[...oteller].sort((a,b)=>getVote(b.sym)-getVote(a.sym))[0];
+ document.getElementById("bestHotel").innerHTML=`<div class="mini"><span>🏆 ${best.ad} • ${best.yer}</span><b>⭐ ${getVote(best.sym)}%</b></div><div style="font-size:11px;color:#808a9d">İşçilərin səsi ilə seçildi • Bahşiş ₺${best.fiyat.toFixed(0)}</div>`;
+ // 4. İşə götürür
+ let hiring=oteller.filter(o=>o.hiring).slice(0,3);
+ document.getElementById("hiringList").innerHTML=hiring.map(o=>`<div class="mini"><span>${o.ad} • ${o.yer}</span><span class="hire">İŞ VAR</span></div>`).join("");
+}
+function toggleFav(sym,e){ e.stopPropagation(); if(favs.includes(sym)) favs=favs.filter(x=>x!==sym); else favs.push(sym); localStorage.setItem('otel_fav',JSON.stringify(favs)); filtreler(); ciz(); }
+function toggleCmp(sym,e){
+  e.stopPropagation();
+  if(cmp.includes(sym)) cmp=cmp.filter(x=>x!==sym);
+  else { if(cmp.length>=2){ alert('Ən çox 2 otel müqayisə edə bilərsən!'); return; } cmp.push(sym); }
+  document.getElementById("cmpCount").innerText=cmp.length;
+  document.getElementById("cmpBtn").disabled=cmp.length!==2;
+  ciz();
 }
 function ciz(){
  kartlar();
- document.getElementById("otelSayi").innerText=oteller.length;
+ let dept=document.getElementById("dept").value;
+ document.getElementById("deptLabel").innerText=deptName[dept];
  let q=document.getElementById("ara").value.toLowerCase();
  let sirali=[...oteller].sort((a,b)=>b.cap-a.cap);
- let filt = sirali.filter(o=>o.ad.toLowerCase().includes(q) && (bolge=="Hamısı"||o.yer==bolge));
- document.getElementById("liste").innerHTML=filt.map(o=>`<tr onclick="ac('${o.sym}')">
+ let filt=sirali.filter(o=>{
+   if(!o.ad.toLowerCase().includes(q)) return false;
+   if(bolge=="Hamısı") return true;
+   if(bolge=="❤️ Sevimlilər") return favs.includes(o.sym);
+   if(bolge=="📢 İşə Götürür") return o.hiring;
+   return o.yer==bolge;
+ });
+ if(bolge=="❤️ Sevimlilər" && favs.length==0){ document.getElementById("liste").innerHTML='<tr><td colspan="10" style="text-align:center;padding:20px">Hələ sevimli yoxdur ❤️</td></tr>'; return; }
+ document.getElementById("liste").innerHTML=filt.map(o=>{
+  let tip=o.fiyat*deptMul[dept]; let vote=getVote(o.sym);
+  return `<tr onclick="ac('${o.sym}')">
+  <td><span class="heart ${favs.includes(o.sym)?'on':''}" onclick="toggleFav('${o.sym}',event)">${favs.includes(o.sym)?'❤️':'🤍'}</span></td>
+  <td><input type="checkbox" ${cmp.includes(o.sym)?'checked':''} onclick="toggleCmp('${o.sym}',event)" style="width:18px;height:18px;margin:0"></td>
   <td>${sirali.indexOf(o)+1}</td>
   <td><span class="coin">${o.sym[0]}</span><span class="name">${o.ad}</span> <span class="sym">${o.sym}</span>
-  <div class="desc">${o.yer} • ${seviye(o.sira)[0].split(",")[0]}</div></td>
-  <td class="${o.flash}"><b>₺${o.fiyat.toFixed(0)}</b></td>
+  <div class="desc">${o.yer} • ${seviye(o.sira)[0].split(",")[0]} ${o.hiring?'<span class="hire">İŞ VAR</span>':''}</div></td>
+  <td class="${o.flash}"><b>₺${tip.toFixed(0)}</b><div style="font-size:10px;color:#808a9d">${deptName[dept]}</div></td>
   <td class="${o.d>=0?"up":"down"}">${o.d>=0?"▲":"▼"} ${Math.abs(o.d).toFixed(2)}%</td>
   <td class="${o.w>=0?"up":"down"}">${o.w>=0?"▲":"▼"} ${Math.abs(o.w).toFixed(2)}%</td>
-  <td>₺${o.cap.toFixed(2)} Mr</td><td>₺${o.hacim.toFixed(0)} Mn</td><td>${lojman(o.sira)}</td>
- </tr>`).join("");
+  <td>₺${o.cap.toFixed(2)} Mr</td><td>${lojman(o.sira)}</td><td>⭐ ${vote}%</td>
+ </tr>`}).join("");
+}
+function doVote(sym,type,e){ e.stopPropagation(); if(!votes[sym]) votes[sym]={yes:0,no:0}; votes[sym][type]++; localStorage.setItem('otel_vote',JSON.stringify(votes)); ac(sym); }
+function addReview(sym){
+  let txt=document.getElementById("revInput").value.trim();
+  if(!txt){ alert('Rəyi yaz!'); return; }
+  if(!reviews[sym]) reviews[sym]=[];
+  reviews[sym].unshift({txt:txt,time:new Date().toLocaleDateString('tr-TR')});
+  localStorage.setItem('otel_reviews',JSON.stringify(reviews));
+  ac(sym);
 }
 function ac(sym){
  let o=oteller.find(x=>x.sym==sym), s=seviye(o.sira);
+ let dept=document.getElementById("dept").value;
+ let tip=o.fiyat*deptMul[dept]; let monthly=tip*26; let vote=getVote(sym);
+ let revs=reviews[sym]||[];
+ let revHtml=revs.length?revs.map(r=>`<div class="review">👤 <b>Anonim işçi</b> • ${r.time}<br>${r.txt}</div>`).join(''):'<div style="color:#808a9d;font-size:12px">Hələ rəy yoxdur — birinci sən yaz!</div>';
+ document.getElementById("calcResult").innerHTML=`<b>${o.ad}</b> — ${deptName[dept]} olaraq ayda təxmini <b>₺${monthly.toFixed(0)}</b> bahşiş`;
  document.getElementById("detay").innerHTML=`
- <h2 style="font-size:18px;margin:0 0 6px">${o.ad} <span class="sym">${o.sym}</span></h2>
- <p class="desc" style="max-width:100%">${o.yer} • Market Cap ₺${o.cap.toFixed(2)} Mr • Bahşiş ₺${o.fiyat.toFixed(0)} • Sıra #${o.sira+1}/${oteller.length}</p>
- <div class="line"><span>Bölge:</span> ${o.yer}</div>
+ <h2 style="font-size:18px;margin:0 0 6px">${o.ad} <span class="sym">${o.sym}</span> ${o.hiring?'<span class="hire">📢 İŞƏ GÖTÜRÜR</span>':''}</h2>
+ <p class="desc" style="max-width:100%">${o.yer} • Market Cap ₺${o.cap.toFixed(2)} Mr • Bahşiş ₺${tip.toFixed(0)} (${deptName[dept]})</p>
+ <div class="line"><span>Bahşiş (${deptName[dept]}):</span> ₺${tip.toFixed(0)}/gün • Ayda ~₺${monthly.toFixed(0)}</div>
  <div class="line"><span>Bahşiş:</span> ${s[0]}</div>
  <div class="line"><span>Lojman:</span> ${s[1]}</div>
  <div class="line"><span>Yemek:</span> ${s[2]}</div>
  <div class="line"><span>Maaş:</span> ${s[3]}</div>
  <div class="line"><span>İzin:</span> ${s[4]}</div>
  <div class="line"><span>Servis:</span> ${s[5]}</div>
+ <div class="line"><span>⭐ İşçi Səsi:</span> %${vote} yenidən işləyərəm deyir<div class="bar"><i style="width:${vote}%"></i></div>
+ <div style="display:flex;gap:8px"><button class="voteBtn voteYes" onclick="doVote('${o.sym}','yes',event)">👍 Yenidən işləyərəm</button><button class="voteBtn voteNo" onclick="doVote('${o.sym}','no',event)">👎 İşləmərəm</button></div></div>
+ <div class="line"><span>💬 Anonim Rəylər (${revs.length}):</span><div style="margin-top:6px">${revHtml}</div>
+ <textarea id="revInput" placeholder="Anonim yaz... məs: Lojman pisdir, amma bahşiş yaxşıdır..."></textarea>
+ <button class="close" onclick="addReview('${o.sym}')" style="padding:10px;font-size:13px">💬 Rəy Göndər (Anonim)</button></div>
  <button class="close" onclick="kapat()">Kapat</button>`;
  document.getElementById("modal").style.display="block";
 }
+function showCompare(){
+  if(cmp.length!==2) return;
+  let a=oteller.find(x=>x.sym==cmp[0]), b=oteller.find(x=>x.sym==cmp[1]);
+  let dept=document.getElementById("dept").value;
+  let mk=(o)=>`<div class="col"><h3>${o.ad}</h3><p style="color:#808a9d">${o.yer} • ${o.sym}</p>
+   <div class="line"><span>Bahşiş:</span> ₺${(o.fiyat*deptMul[dept]).toFixed(0)}/gün</div>
+   <div class="line"><span>Market Cap:</span> ₺${o.cap.toFixed(2)} Mr</div>
+   <div class="line"><span>Lojman:</span> ${lojman(o.sira)}</div>
+   <div class="line"><span>⭐ Səs:</span> %${getVote(o.sym)}</div>
+   <div class="line"><span>24s:</span> ${o.d.toFixed(2)}%</div>
+   <div class="line"><span>İşə götürür:</span> ${o.hiring?'✅ Bəli':'❌ Yox'}</div>
+   <div class="line"><span>Yemek:</span> ${seviye(o.sira)[2]}</div></div>`;
+  let winner = (a.fiyat*deptMul[dept]+getVote(a.sym)) > (b.fiyat*deptMul[dept]+getVote(b.sym)) ? a.ad : b.ad;
+  document.getElementById("detayCmp").innerHTML=`<h2 style="margin:0 0 10px">⚖️ Müqayisə — ${deptName[dept]}</h2><div class="compare">${mk(a)}${mk(b)}</div><div class="line" style="text-align:center"><span>🏆 Qalib:</span> ${winner} — bahşiş + işçi səsi ilə öndədir</div><button class="close" onclick="kapatCmp()">Kapat</button>`;
+  document.getElementById("modalCmp").style.display="block";
+}
 function kapat(){document.getElementById("modal").style.display="none"}
+function kapatCmp(){document.getElementById("modalCmp").style.display="none"; cmp=[]; document.getElementById("cmpCount").innerText="0"; document.getElementById("cmpBtn").disabled=true; ciz();}
 function oynat(){
- oteller.forEach(o=>{
-  let x=(Math.random()-0.48)*0.04;
-  o.fiyat*=1+x;o.cap*=1+x;o.hacim*=1+(Math.random()-0.5)*0.08;
-  o.d+=x*100;o.w+=x*60;o.flash=x>=0?"flashUp":"flashDown";
- });
+ oteller.forEach(o=>{ let x=(Math.random()-0.48)*0.04; o.fiyat*=1+x;o.cap*=1+x;o.hacim*=1+(Math.random()-0.5)*0.08; o.d+=x*100;o.w+=x*60;o.flash=x>=0?"flashUp":"flashDown"; });
  ciz(); setTimeout(()=>{oteller.forEach(o=>o.flash="");ciz();},600);
 }
 filtreler();ciz();setInterval(oynat,2000);
