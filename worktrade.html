@@ -10,6 +10,14 @@ h1{margin:0;font-size:20px}h1 span{color:#3861fb}
 .sub{color:#808a9d;font-size:11px;margin-top:3px}.live{color:#16c784;font-weight:bold}
 .count{color:#ffd400;font-weight:bold}
 .badge{margin-top:8px;background:#ffd400;color:#000;font-size:11px;font-weight:900;padding:6px 10px;border-radius:20px;display:inline-block;letter-spacing:.5px}
+.visitor{text-align:center;padding:8px;background:#171f2e;border-radius:10px;margin:10px 12px 0;font-size:13px}
+.visitor b{color:#ffd400}
+/* YENI: TABLAR - Livescore-dakı kimi */
+.tabs{display:flex;gap:8px;padding:10px 12px 0}
+.tabs button{flex:1;padding:12px;border:0;border-radius:12px;background:#171f2e;color:#fff;font-weight:900;font-size:14px;cursor:pointer}
+.tabs button.active{background:#3861fb}
+.tabs button.active-gold{background:#ffd400;color:#000}
+.hidden{display:none}
 input,select,textarea{width:calc(100% - 24px);margin:10px 12px;padding:10px;border:1px solid #222b3a;border-radius:10px;background:#171f2e;color:#fff;font-size:13px}
 select{margin-top:0}textarea{resize:none;min-height:60px}
 .filters{padding:0 12px 4px;display:flex;gap:6px;flex-wrap:wrap}
@@ -21,7 +29,7 @@ select{margin-top:0}textarea{resize:none;min-height:60px}
 .mini{display:flex;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px solid #222b3a;font-size:12px}
 .mini span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wrap{overflow-x:auto;padding:0 12px 12px}
-table{width:100%;min-width:560px;border-collapse:collapse}
+table{width:100%;min-width:520px;border-collapse:collapse}
 th{color:#808a9d;font-size:11px;text-align:right;padding:8px 6px;border-bottom:1px solid #222b3a;white-space:nowrap}
 th:first-child,th:nth-child(2){text-align:left}
 td{padding:9px 6px;border-bottom:1px solid #1b2436;text-align:right;white-space:nowrap;font-size:12px}
@@ -44,14 +52,17 @@ tr{cursor:pointer}
 .bar{height:10px;background:#222b3a;border-radius:10px;overflow:hidden;margin:8px 0}
 .bar i{display:block;height:100%;background:#16c784}
 .hire{font-size:10px;background:#16c784;color:#fff;padding:2px 6px;border-radius:10px;font-weight:bold;white-space:nowrap}
-.cmpBtn{background:#3861fb;color:#fff;border:0;padding:10px;border-radius:10px;font-weight:bold;width:calc(100% - 24px);margin:0 12px 10px;cursor:pointer}
-.cmpBtn:disabled{opacity:.4}
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.compare .col{background:#0d1421;border-radius:12px;padding:10px}
 .review{padding:7px 0;border-bottom:1px solid #222b3a;font-size:12px;line-height:1.5}
 .review b{color:#ffd400}
 .best{border:2px solid #ffd400 !important}
-@media(max-width:480px){table{min-width:520px}.desc{max-width:130px}.compare{grid-template-columns:1fr}}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+.compare .col{background:#171f2e;border-radius:16px;padding:14px}
+.compare .col.winner{border:2px solid #ffd400}
+.vs{text-align:center;font-size:26px;font-weight:900;color:#ffd400;margin:6px 0}
+.winnerBox{background:#ffd400;color:#000;padding:13px;border-radius:12px;text-align:center;font-weight:900;font-size:15px;margin:0 12px 10px}
+.selects{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+.selects select{width:100%;margin:0}
+@media(max-width:480px){table{min-width:480px}.desc{max-width:130px}.compare{grid-template-columns:1fr}.selects{grid-template-columns:1fr}}
 </style></head><body>
 
 <header>
@@ -60,9 +71,18 @@ tr{cursor:pointer}
 <div class="badge">⭐ THE FIRST HOTEL VALUATION SITE FOR WORKERS</div>
 </header>
 
-<!-- YENI: HEFTENIN EN YAXŞISI -->
+<div class="visitor">👁️ Sayta girənlərin ümumi sayı: <b id="visitorCount">hesablanır...</b> • Bu gün: <b id="todayCount" style="color:#16c784">-</b></div>
+
+<!-- TABLAR -->
+<div class="tabs">
+ <button id="tabBtn1" class="active" onclick="showTab(1)">🏨 OTELLƏR</button>
+ <button id="tabBtn2" onclick="showTab(2)">⚖️ MÜQAYİSƏ</button>
+</div>
+
+<!-- 1. OTELLƏR SƏHİFƏSİ -->
+<div id="page1">
 <div class="cards">
- <div class="card best" id="bestCard"><h3>🏆 Həftənin Ən Yaxşı Oteli</h3><div id="bestHotel">Hesablanır...</div></div>
+ <div class="card best"><h3>🏆 Həftənin Ən Yaxşı Oteli</h3><div id="bestHotel">Hesablanır...</div></div>
  <div class="card"><h3>📢 İndi İşə Götürür</h3><div id="hiringList"></div></div>
 </div>
 <div class="cards">
@@ -78,28 +98,41 @@ tr{cursor:pointer}
  <option value="Metbex">👨‍🍳 Departament: Mətbəx</option>
 </select>
 
-<div class="calc">💰 <b>Bahşiş Kalkulyatoru:</b> <span id="calcText">Bir otel seç, ayda nə qədər yığacağını gör</span><div id="calcResult" style="margin-top:6px"></div></div>
-
-<!-- YENI: MUQAYISE -->
-<button class="cmpBtn" id="cmpBtn" onclick="showCompare()" disabled>⚖️ Müqayisə et (<span id="cmpCount">0</span>/2 seçildi)</button>
+<div class="calc">💰 <b>Bahşiş Kalkulyatoru:</b> <span>Bir otel seç, ayda nə qədər yığacağını gör</span><div id="calcResult" style="margin-top:6px"></div></div>
 
 <input id="ara" placeholder="🔍 Otel ara..." oninput="ciz()">
 <div class="filters" id="filters"></div>
 
 <div class="wrap"><table>
-<thead><tr><th>❤️</th><th>⚖️</th><th>#</th><th>Otel</th><th>Bahşiş <span id="deptLabel">Garson</span></th><th>24s %</th><th>7g %</th><th>Market Cap</th><th>Lojman</th><th>⭐ Səs</th></tr></thead>
+<thead><tr><th>❤️</th><th>#</th><th>Otel</th><th>Bahşiş <span id="deptLabel">Garson</span></th><th>24s %</th><th>7g %</th><th>Market Cap</th><th>Lojman</th><th>⭐ Səs</th></tr></thead>
 <tbody id="liste"></tbody>
 </table></div>
+</div>
+
+<!-- 2. MÜQAYİSƏ SƏHİFƏSİ - EYNİ SAYTIN İÇİNDƏ -->
+<div id="page2" class="hidden">
+ <div style="padding:10px 12px 0"><p style="color:#808a9d;font-size:12px;text-align:center;margin:0">2 otel seç, hansının yaxşı olduğunu gör • Eyni saytdasan, səhifə dəyişmir</p></div>
+ <div class="selects" style="margin-top:10px">
+  <div><label>1-ci Otel</label><select id="otel1" onchange="compare()"></select></div>
+  <div><label>2-ci Otel</label><select id="otel2" onchange="compare()"></select></div>
+ </div>
+ <div class="vs">VS</div>
+ <div id="compareResult"></div>
+ <div style="padding:0 12px">
+  <button class="close" onclick="randomCompare()" style="background:#22c55e;margin-bottom:8px">🎲 Təsadüfi 2 Otel Müqayisə Et</button>
+  <button class="close" onclick="goToCompareFromList()">← Otellərə Qayıt</button>
+ </div>
+</div>
+
+<div style="text-align:center;color:#808a9d;font-size:11px;padding:12px">👁️ Toplam <b id="visitorCount2" style="color:#ffd400">...</b> ziyarətçi • THE FIRST HOTEL VALUATION SITE FOR WORKERS</div>
 
 <div class="modal" id="modal" onclick="if(event.target==this)kapat()"><div class="box" id="detay"></div></div>
-<div class="modal" id="modalCmp" onclick="if(event.target==this)kapatCmp()"><div class="box" id="detayCmp"></div></div>
 
 <script>
 let bolge="Hamısı";
 let favs=JSON.parse(localStorage.getItem('otel_fav')||'[]');
 let votes=JSON.parse(localStorage.getItem('otel_vote')||'{}');
 let reviews=JSON.parse(localStorage.getItem('otel_reviews')||'{}');
-let cmp=[];
 let oteller=[
 ["Maxx Royal Belek","MAXX","Belek"],["Maxx Royal Kemer","MAXXK","Kemer"],["Regnum Carya","REG","Belek"],
 ["Cullinan Belek","CUL","Belek"],["Titanic Mardan Palace","TITAN","Lara"],["Rixos Premium Belek","RIX","Belek"],
@@ -119,9 +152,26 @@ let oteller=[
 ["Royal Taj Mahal","ROYT","Side"],["Side Star Elegance","SIDE","Side"],["Crystal Sunset","CRYS","Side"],
 ["Dream World Aqua","DREAM","Side"],["Wind of Lara","WIND","Lara"]
 ].map((o,i)=>({ad:o[0],sym:o[1],yer:o[2],sira:i,fiyat:1450-i*24,cap:(50-i)*0.25+0.8,hacim:1200-i*20,d:((i*37)%17-6)/2,w:((i*53)%25-8)/2,flash:"",hiring:(i*7)%5==0}));
-
 let deptMul={Garson:1,Barmen:0.85,Housekeeping:0.55,Resepsiya:0.45,Metbex:0.35};
 let deptName={Garson:"Garson",Barmen:"Barmen",Housekeeping:"Housekeeping",Resepsiya:"Resepsiya",Metbex:"Mətbəx"};
+
+// TAB KEÇİDİ - Livescore-dakı kimi, səhifə yenilənmir
+function showTab(n){
+  document.getElementById('page1').classList.toggle('hidden', n!==1);
+  document.getElementById('page2').classList.toggle('hidden', n!==2);
+  document.getElementById('tabBtn1').className = n==1?'active':'';
+  document.getElementById('tabBtn2').className = n==2?'active':'';
+  if(n==2) compare();
+}
+function goToCompareFromList(){ showTab(1); }
+// Otel səhifəsindən birbaşa müqayisəyə keçmək üçün - otel detallarından çağırılır
+function goCompare(sym1, sym2){
+  showTab(2);
+  if(sym1) document.getElementById('otel1').value=sym1;
+  if(sym2) document.getElementById('otel2').value=sym2;
+  compare();
+}
+
 function seviye(i){
  if(i<8) return ["Çok yüksek, euro/dolar bahşişi bol","Çok iyi, az kişilik, klimalı, temiz","Çok iyi, personel yemeği güçlü","Yüksek","Düzenli, haftada 1 gün","Var"];
  if(i<20) return ["Yüksek, sezonda iyi bahşiş olur","İyi, düzenli ve rahat","İyi, çeşit bol","Orta-yüksek","Haftada 1 gün","Var"];
@@ -141,22 +191,12 @@ function kartlar(){
  let s=[...oteller].sort((a,b)=>b.d-a.d);
  document.getElementById("gainers").innerHTML=s.slice(0,3).map(o=>`<div class="mini"><span>${o.ad}</span><b class="up">▲ ${o.d.toFixed(2)}%</b></div>`).join("");
  document.getElementById("losers").innerHTML=s.slice(-3).reverse().map(o=>`<div class="mini"><span>${o.ad}</span><b class="down">▼ ${Math.abs(o.d).toFixed(2)}%</b></div>`).join("");
- // 1. Həftənin ən yaxşısı - ən çox səs alan
  let best=[...oteller].sort((a,b)=>getVote(b.sym)-getVote(a.sym))[0];
  document.getElementById("bestHotel").innerHTML=`<div class="mini"><span>🏆 ${best.ad} • ${best.yer}</span><b>⭐ ${getVote(best.sym)}%</b></div><div style="font-size:11px;color:#808a9d">İşçilərin səsi ilə seçildi • Bahşiş ₺${best.fiyat.toFixed(0)}</div>`;
- // 4. İşə götürür
  let hiring=oteller.filter(o=>o.hiring).slice(0,3);
  document.getElementById("hiringList").innerHTML=hiring.map(o=>`<div class="mini"><span>${o.ad} • ${o.yer}</span><span class="hire">İŞ VAR</span></div>`).join("");
 }
-function toggleFav(sym,e){ e.stopPropagation(); if(favs.includes(sym)) favs=favs.filter(x=>x!==sym); else favs.push(sym); localStorage.setItem('otel_fav',JSON.stringify(favs)); filtreler(); ciz(); }
-function toggleCmp(sym,e){
-  e.stopPropagation();
-  if(cmp.includes(sym)) cmp=cmp.filter(x=>x!==sym);
-  else { if(cmp.length>=2){ alert('Ən çox 2 otel müqayisə edə bilərsən!'); return; } cmp.push(sym); }
-  document.getElementById("cmpCount").innerText=cmp.length;
-  document.getElementById("cmpBtn").disabled=cmp.length!==2;
-  ciz();
-}
+function toggleFav(sym,e){ if(e) e.stopPropagation(); if(favs.includes(sym)) favs=favs.filter(x=>x!==sym); else favs.push(sym); localStorage.setItem('otel_fav',JSON.stringify(favs)); filtreler(); ciz(); }
 function ciz(){
  kartlar();
  let dept=document.getElementById("dept").value;
@@ -170,12 +210,11 @@ function ciz(){
    if(bolge=="📢 İşə Götürür") return o.hiring;
    return o.yer==bolge;
  });
- if(bolge=="❤️ Sevimlilər" && favs.length==0){ document.getElementById("liste").innerHTML='<tr><td colspan="10" style="text-align:center;padding:20px">Hələ sevimli yoxdur ❤️</td></tr>'; return; }
+ if(bolge=="❤️ Sevimlilər" && favs.length==0){ document.getElementById("liste").innerHTML='<tr><td colspan="9" style="text-align:center;padding:20px">Hələ sevimli yoxdur ❤️</td></tr>'; return; }
  document.getElementById("liste").innerHTML=filt.map(o=>{
   let tip=o.fiyat*deptMul[dept]; let vote=getVote(o.sym);
   return `<tr onclick="ac('${o.sym}')">
   <td><span class="heart ${favs.includes(o.sym)?'on':''}" onclick="toggleFav('${o.sym}',event)">${favs.includes(o.sym)?'❤️':'🤍'}</span></td>
-  <td><input type="checkbox" ${cmp.includes(o.sym)?'checked':''} onclick="toggleCmp('${o.sym}',event)" style="width:18px;height:18px;margin:0"></td>
   <td>${sirali.indexOf(o)+1}</td>
   <td><span class="coin">${o.sym[0]}</span><span class="name">${o.ad}</span> <span class="sym">${o.sym}</span>
   <div class="desc">${o.yer} • ${seviye(o.sira)[0].split(",")[0]} ${o.hiring?'<span class="hire">İŞ VAR</span>':''}</div></td>
@@ -185,7 +224,7 @@ function ciz(){
   <td>₺${o.cap.toFixed(2)} Mr</td><td>${lojman(o.sira)}</td><td>⭐ ${vote}%</td>
  </tr>`}).join("");
 }
-function doVote(sym,type,e){ e.stopPropagation(); if(!votes[sym]) votes[sym]={yes:0,no:0}; votes[sym][type]++; localStorage.setItem('otel_vote',JSON.stringify(votes)); ac(sym); }
+function doVote(sym,type,e){ if(e) e.stopPropagation(); if(!votes[sym]) votes[sym]={yes:0,no:0}; votes[sym][type]++; localStorage.setItem('otel_vote',JSON.stringify(votes)); ac(sym); }
 function addReview(sym){
   let txt=document.getElementById("revInput").value.trim();
   if(!txt){ alert('Rəyi yaz!'); return; }
@@ -214,32 +253,63 @@ function ac(sym){
  <div class="line"><span>⭐ İşçi Səsi:</span> %${vote} yenidən işləyərəm deyir<div class="bar"><i style="width:${vote}%"></i></div>
  <div style="display:flex;gap:8px"><button class="voteBtn voteYes" onclick="doVote('${o.sym}','yes',event)">👍 Yenidən işləyərəm</button><button class="voteBtn voteNo" onclick="doVote('${o.sym}','no',event)">👎 İşləmərəm</button></div></div>
  <div class="line"><span>💬 Anonim Rəylər (${revs.length}):</span><div style="margin-top:6px">${revHtml}</div>
- <textarea id="revInput" placeholder="Anonim yaz... məs: Lojman pisdir, amma bahşiş yaxşıdır..."></textarea>
+ <textarea id="revInput" placeholder="Anonim yaz..."></textarea>
  <button class="close" onclick="addReview('${o.sym}')" style="padding:10px;font-size:13px">💬 Rəy Göndər (Anonim)</button></div>
+ <button class="close" onclick="goCompare('${o.sym}','')" style="background:#ffd400;color:#000;margin-bottom:8px">⚖️ Bu Oteli Müqayisə Et</button>
  <button class="close" onclick="kapat()">Kapat</button>`;
  document.getElementById("modal").style.display="block";
 }
-function showCompare(){
-  if(cmp.length!==2) return;
-  let a=oteller.find(x=>x.sym==cmp[0]), b=oteller.find(x=>x.sym==cmp[1]);
-  let dept=document.getElementById("dept").value;
-  let mk=(o)=>`<div class="col"><h3>${o.ad}</h3><p style="color:#808a9d">${o.yer} • ${o.sym}</p>
-   <div class="line"><span>Bahşiş:</span> ₺${(o.fiyat*deptMul[dept]).toFixed(0)}/gün</div>
+function kapat(){document.getElementById("modal").style.display="none"}
+
+// MÜQAYİSƏ - eyni faylın içində
+function fillCompareSelects(){
+ let opts=oteller.map(o=>`<option value="${o.sym}">${o.ad} • ${o.yer}</option>`).join('');
+ document.getElementById('otel1').innerHTML=opts;
+ document.getElementById('otel2').innerHTML=opts;
+ document.getElementById('otel2').selectedIndex=1;
+}
+function compare(){
+ let a=oteller.find(x=>x.sym==document.getElementById('otel1').value);
+ let b=oteller.find(x=>x.sym==document.getElementById('otel2').value);
+ let dept=document.getElementById("dept").value;
+ if(!a||!b) return;
+ if(a.sym==b.sym){ document.getElementById('compareResult').innerHTML='<div style="text-align:center;padding:20px;background:#171f2e;border-radius:12px;margin:0 12px">Fərqli 2 otel seç qaqam!</div>'; return; }
+ let mk=(o,isWin)=>{
+   let tip=o.fiyat*deptMul[dept]; let vote=getVote(o.sym);
+   return `<div class="col ${isWin?'winner':''}"><h2 style="margin:0 0 4px;font-size:16px">${isWin?'🏆 ':''}${o.ad}</h2><p style="color:#808a9d;margin:0 0 8px">${o.yer} • ${o.sym} ${o.hiring?'• 📢 İŞ VAR':''}</p>
+   <div class="line"><span>Bahşiş (${deptName[dept]}):</span> ₺${tip.toFixed(0)}/gün • Ayda ~₺${(tip*26).toFixed(0)}</div>
    <div class="line"><span>Market Cap:</span> ₺${o.cap.toFixed(2)} Mr</div>
    <div class="line"><span>Lojman:</span> ${lojman(o.sira)}</div>
-   <div class="line"><span>⭐ Səs:</span> %${getVote(o.sym)}</div>
-   <div class="line"><span>24s:</span> ${o.d.toFixed(2)}%</div>
-   <div class="line"><span>İşə götürür:</span> ${o.hiring?'✅ Bəli':'❌ Yox'}</div>
-   <div class="line"><span>Yemek:</span> ${seviye(o.sira)[2]}</div></div>`;
-  let winner = (a.fiyat*deptMul[dept]+getVote(a.sym)) > (b.fiyat*deptMul[dept]+getVote(b.sym)) ? a.ad : b.ad;
-  document.getElementById("detayCmp").innerHTML=`<h2 style="margin:0 0 10px">⚖️ Müqayisə — ${deptName[dept]}</h2><div class="compare">${mk(a)}${mk(b)}</div><div class="line" style="text-align:center"><span>🏆 Qalib:</span> ${winner} — bahşiş + işçi səsi ilə öndədir</div><button class="close" onclick="kapatCmp()">Kapat</button>`;
-  document.getElementById("modalCmp").style.display="block";
+   <div class="line"><span>Yemek:</span> ${seviye(o.sira)[2]}</div>
+   <div class="line"><span>⭐ Səs:</span> %${vote}<div class="bar"><i style="width:${vote}%"></i></div></div>
+   <div class="line"><span>24s:</span> ${o.d.toFixed(2)}% • <span>7g:</span> ${o.w.toFixed(2)}%</div>
+   <div class="line"><span>İşə götürür:</span> ${o.hiring?'✅ Bəli':'❌ Yox'}</div></div>`;
+ };
+ let scoreA=a.fiyat*deptMul[dept]+getVote(a.sym)*10;
+ let scoreB=b.fiyat*deptMul[dept]+getVote(b.sym)*10;
+ let winner=scoreA>scoreB?a:b;
+ document.getElementById('compareResult').innerHTML=`<div class="winnerBox">🏆 Qalib: ${winner.ad} — ${deptName[dept]} üçün daha yaxşıdır!</div><div class="compare">${mk(a,winner==a)}${mk(b,winner==b)}</div>`;
 }
-function kapat(){document.getElementById("modal").style.display="none"}
-function kapatCmp(){document.getElementById("modalCmp").style.display="none"; cmp=[]; document.getElementById("cmpCount").innerText="0"; document.getElementById("cmpBtn").disabled=true; ciz();}
+function randomCompare(){
+ let i1=Math.floor(Math.random()*oteller.length);
+ let i2=Math.floor(Math.random()*oteller.length);
+ if(i1==i2) i2=(i2+1)%oteller.length;
+ document.getElementById('otel1').selectedIndex=i1;
+ document.getElementById('otel2').selectedIndex=i2;
+ compare();
+}
 function oynat(){
  oteller.forEach(o=>{ let x=(Math.random()-0.48)*0.04; o.fiyat*=1+x;o.cap*=1+x;o.hacim*=1+(Math.random()-0.5)*0.08; o.d+=x*100;o.w+=x*60;o.flash=x>=0?"flashUp":"flashDown"; });
  ciz(); setTimeout(()=>{oteller.forEach(o=>o.flash="");ciz();},600);
 }
-filtreler();ciz();setInterval(oynat,2000);
+function updateVisitor(){
+  let today=new Date().toDateString(); let todayKey='otel_today_'+today;
+  let todayCount=parseInt(localStorage.getItem(todayKey)||'0');
+  if(!sessionStorage.getItem('otel_counted_today')){ todayCount+=1; localStorage.setItem(todayKey,todayCount); sessionStorage.setItem('otel_counted_today','1'); }
+  document.getElementById('todayCount').innerText=todayCount;
+  fetch('https://api.countapi.xyz/hit/kenan999-otelmarketcap/visits')
+    .then(r=>r.json()).then(d=>{ let v=d.value.toLocaleString('tr-TR'); document.getElementById('visitorCount').innerText=v; document.getElementById('visitorCount2').innerText=v; localStorage.setItem('otel_total_visits',v); })
+    .catch(()=>{ let old=localStorage.getItem('otel_total_visits')||'1.247'; document.getElementById('visitorCount').innerText=old+'+'; document.getElementById('visitorCount2').innerText=old+'+'; });
+}
+filtreler();ciz();fillCompareSelects();compare();updateVisitor();setInterval(oynat,2000);
 </script></body></html>
