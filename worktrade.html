@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="UTF-8">
+<html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OtelMarketCap</title>
 <style>
@@ -70,16 +70,16 @@ tr{cursor:pointer}
 </style></head><body>
 
 <header>
-<h1>🏨 Otel<span>MarketCap</span></h1>
-<div class="sub"><span class="live">● CANLI</span> Türkiye Otelleri • <span class="count">50 Otel</span> • Bahşiş • Lojman</div>
+<h1>🏨 Hotel<span>MarketCap</span></h1>
+<div class="sub"><span class="live">● LIVE</span> Turkey Hotels • <span class="count">50 Hotels</span> • Tips • Dormitory</div>
 <div class="badge">⭐ THE FIRST HOTEL VALUATION SITE FOR WORKERS</div>
 </header>
 
-<div class="visitor">👁️ Sayta girənlərin ümumi sayı: <b id="visitorCount">hesablanır...</b> • Bu gün: <b id="todayCount" style="color:#16c784">-</b></div>
+<div class="visitor">👁️ Total visitors: <b id="visitorCount">loading...</b> • Today: <b id="todayCount" style="color:#16c784">-</b></div>
 
 <div class="tabs">
- <button id="tabBtn1" class="active" onclick="showTab(1)">🏨 OTELLƏR</button>
- <button id="tabBtn2" onclick="showTab(2)">⚖️ MÜQAYİSƏ</button>
+ <button id="tabBtn1" class="active" onclick="showTab(1)">🏨 HOTELS</button>
+ <button id="tabBtn2" onclick="showTab(2)">⚖️ COMPARE</button>
 </div>
 
 <div id="page1">
@@ -89,42 +89,52 @@ tr{cursor:pointer}
 </div>
 
 <select id="dept" onchange="ciz()">
- <option value="Garson">💼 Departament: Garson / Servis</option>
- <option value="Barmen">🍹 Departament: Barmen</option>
- <option value="Housekeeping">🧹 Departament: Housekeeping</option>
- <option value="Resepsiya">🛎️ Departament: Resepsiya</option>
- <option value="Metbex">👨‍🍳 Departament: Mətbəx</option>
+ <option value="FB">🍽️ DEPARTMENT: Food and Beverage (F&B)</option>
+ <option value="FrontOffice">🛎️ DEPARTMENT: Front Office / Reception</option>
+ <option value="Reservations">📅 DEPARTMENT: Reservations</option>
+ <option value="GuestRelations">🤝 DEPARTMENT: Guest Relations</option>
+ <option value="Concierge">💼 DEPARTMENT: Concierge / Bell Desk</option>
+ <option value="Housekeeping">🧹 DEPARTMENT: Housekeeping</option>
+ <option value="Laundry">👕 DEPARTMENT: Laundry</option>
+ <option value="Kitchen">👨‍🍳 DEPARTMENT: Kitchen</option>
+ <option value="Sales">📈 DEPARTMENT: Sales and Marketing</option>
+ <option value="Accounting">💰 DEPARTMENT: Accounting / Finance</option>
+ <option value="HR">👥 DEPARTMENT: Human Resources (HR)</option>
+ <option value="Maintenance">🔧 DEPARTMENT: Maintenance / Engineering</option>
+ <option value="Security">🛡️ DEPARTMENT: Security</option>
+ <option value="IT">💻 DEPARTMENT: IT (Information Technology)</option>
+ <option value="Spa">💆 DEPARTMENT: Spa and Recreation</option>
 </select>
 
-<input id="ara" placeholder="🔍 Otel ara..." oninput="ciz()">
+<input id="ara" placeholder="🔍 Search hotel..." oninput="ciz()">
 <div class="filters" id="filters"></div>
 
 <div class="wrap"><table>
-<thead><tr><th>❤️</th><th>#</th><th>Otel</th><th>Bahşiş <span id="deptLabel">Garson</span></th><th class="hide-m">24s %</th><th class="hide-m">7g %</th><th class="hide-m">Market Cap</th><th class="hide-m">Lojman</th><th class="hide-m">⭐ Səs</th></tr></thead>
+<thead><tr><th>❤️</th><th>#</th><th>Hotel</th><th>Tips <span id="deptLabel">F&B</span></th><th class="hide-m">24h %</th><th class="hide-m">7d %</th><th class="hide-m">Market Cap</th><th class="hide-m">Dormitory</th><th class="hide-m">⭐ Vote</th></tr></thead>
 <tbody id="liste"></tbody>
 </table></div>
 </div>
 
 <div id="page2" class="hidden">
- <div style="padding:10px 12px 0"><p style="color:#808a9d;font-size:12px;text-align:center;margin:0">2 otel seç, hansının yaxşı olduğunu gör</p></div>
+ <div style="padding:10px 12px 0"><p style="color:#808a9d;font-size:12px;text-align:center;margin:0">Select 2 hotels and see which one is better</p></div>
  <div class="selects" style="margin-top:10px">
-  <div><label>1-ci Otel</label><select id="otel1" onchange="compare()"></select></div>
-  <div><label>2-ci Otel</label><select id="otel2" onchange="compare()"></select></div>
+  <div><label>1st Hotel</label><select id="otel1" onchange="compare()"></select></div>
+  <div><label>2nd Hotel</label><select id="otel2" onchange="compare()"></select></div>
  </div>
  <div class="vs">VS</div>
  <div id="compareResult"></div>
  <div style="padding:0 12px">
-  <button class="close" onclick="randomCompare()" style="background:#22c55e;margin-bottom:8px">🎲 Təsadüfi 2 Otel Müqayisə Et</button>
-  <button class="close" onclick="showTab(1)">← Otellərə Qayıt</button>
+  <button class="close" onclick="randomCompare()" style="background:#22c55e;margin-bottom:8px">🎲 Random Compare 2 Hotels</button>
+  <button class="close" onclick="showTab(1)">← Back to Hotels</button>
  </div>
 </div>
 
-<div style="text-align:center;color:#808a9d;font-size:11px;padding:12px">👁️ Toplam <b id="visitorCount2" style="color:#ffd400">...</b> ziyarətçi • THE FIRST HOTEL VALUATION SITE FOR WORKERS</div>
+<div style="text-align:center;color:#808a9d;font-size:11px;padding:12px">👁️ Total <b id="visitorCount2" style="color:#ffd400">...</b> visitors • THE FIRST HOTEL VALUATION SITE FOR WORKERS</div>
 
 <div class="modal" id="modal" onclick="if(event.target==this)kapat()"><div class="box" id="detay"></div></div>
 
 <script>
-let bolge="Hamısı";
+let bolge="All";
 let favs=JSON.parse(localStorage.getItem('otel_fav')||'[]');
 let votes=JSON.parse(localStorage.getItem('otel_vote')||'{}');
 let reviews=JSON.parse(localStorage.getItem('otel_reviews')||'{}');
@@ -147,8 +157,8 @@ let oteller=[
 ["Royal Taj Mahal","ROYT","Side"],["Side Star Elegance","SIDE","Side"],["Crystal Sunset","CRYS","Side"],
 ["Dream World Aqua","DREAM","Side"],["Wind of Lara","WIND","Lara"]
 ].map((o,i)=>({ad:o[0],sym:o[1],yer:o[2],sira:i,fiyat:1450-i*24,cap:(50-i)*0.25+0.8,hacim:1200-i*20,d:((i*37)%17-6)/2,w:((i*53)%25-8)/2,flash:"",hiring:(i*7)%5==0}));
-let deptMul={Garson:1,Barmen:0.85,Housekeeping:0.55,Resepsiya:0.45,Metbex:0.35};
-let deptName={Garson:"Garson",Barmen:"Barmen",Housekeeping:"Housekeeping",Resepsiya:"Resepsiya",Metbex:"Mətbəx"};
+let deptMul={FB:1,FrontOffice:0.5,Reservations:0.4,GuestRelations:0.6,Concierge:0.7,Housekeeping:0.55,Laundry:0.35,Kitchen:0.35,Sales:0.4,Accounting:0.35,HR:0.35,Maintenance:0.4,Security:0.3,IT:0.35,Spa:0.6};
+let deptName={FB:"F&B",FrontOffice:"Front Office",Reservations:"Reservations",GuestRelations:"Guest Relations",Concierge:"Concierge",Housekeeping:"Housekeeping",Laundry:"Laundry",Kitchen:"Kitchen",Sales:"Sales & Marketing",Accounting:"Accounting",HR:"HR",Maintenance:"Maintenance",Security:"Security",IT:"IT",Spa:"Spa & Recreation"};
 function showTab(n){
   document.getElementById('page1').classList.toggle('hidden', n!==1);
   document.getElementById('page2').classList.toggle('hidden', n!==2);
@@ -162,18 +172,18 @@ function goCompare(sym1){
   compare();
 }
 function seviye(i){
- if(i<8) return ["Çok yüksek, euro/dolar bahşişi bol","Çok iyi, az kişilik, klimalı, temiz","Çok iyi, personel yemeği güçlü","Yüksek","Düzenli, haftada 1 gün","Var"];
- if(i<20) return ["Yüksek, sezonda iyi bahşiş olur","İyi, düzenli ve rahat","İyi, çeşit bol","Orta-yüksek","Haftada 1 gün","Var"];
- if(i<35) return ["Orta-yüksek, departmana göre değişir","Orta-iyi, kalabalık olabilir","Orta-iyi","Orta","Haftada 1 gün, sezonda zorlaşabilir","Var"];
- return ["Orta, misafire ve sezona bağlı","Orta, eskiyen lojman olabilir","Orta","Orta","Sezonda izin zor olabilir","Bölgeye göre"];
+ if(i<8) return ["Very high, lots of euro/dollar tips","Very good, few people, AC, clean","Very good, strong staff food","High","Regular, 1 day off per week","Available"];
+ if(i<20) return ["High, good tips in season","Good, regular and comfortable","Good, lots of variety","Medium-high","1 day off per week","Available"];
+ if(i<35) return ["Medium-high, depends on department","Medium-good, can be crowded","Medium-good","Medium","1 day off per week, hard in season","Available"];
+ return ["Medium, depends on guest and season","Medium, old dormitory possible","Medium","Medium","Hard to get day off in season","Depends on area"];
 }
-function lojman(i){return i<8?"Çok iyi":i<20?"İyi":i<35?"Orta-iyi":"Orta"}
+function lojman(i){return i<8?"Very good":i<20?"Good":i<35?"Medium-good":"Medium"}
 function getVote(sym){
   if(!votes[sym]) votes[sym]={yes:Math.floor(Math.random()*40)+20,no:Math.floor(Math.random()*15)+3};
   let v=votes[sym]; return Math.round(v.yes/(v.yes+v.no)*100);
 }
 function filtreler(){
- let bs=["Hamısı","❤️ Sevimlilər","📢 İşə Götürür","Belek","Lara","Kemer","Side","Antalya"];
+ let bs=["All","❤️ Favorites","📢 Hiring","Belek","Lara","Kemer","Side","Antalya"];
  document.getElementById("filters").innerHTML=bs.map(b=>`<button class="${b==bolge?"active":""}" onclick="bolge='${b}';filtreler();ciz()">${b}</button>`).join("");
 }
 function kartlar(){
@@ -190,31 +200,31 @@ function ciz(){
  let sirali=[...oteller].sort((a,b)=>b.cap-a.cap);
  let filt=sirali.filter(o=>{
    if(!o.ad.toLowerCase().includes(q)) return false;
-   if(bolge=="Hamısı") return true;
-   if(bolge=="❤️ Sevimlilər") return favs.includes(o.sym);
-   if(bolge=="📢 İşə Götürür") return o.hiring;
+   if(bolge=="All") return true;
+   if(bolge=="❤️ Favorites") return favs.includes(o.sym);
+   if(bolge=="📢 Hiring") return o.hiring;
    return o.yer==bolge;
  });
- if(bolge=="❤️ Sevimlilər" && favs.length==0){ document.getElementById("liste").innerHTML='<tr><td colspan="9" style="text-align:center;padding:20px">Hələ sevimli yoxdur ❤️</td></tr>'; return; }
+ if(bolge=="❤️ Favorites" && favs.length==0){ document.getElementById("liste").innerHTML='<tr><td colspan="9" style="text-align:center;padding:20px">No favorites yet ❤️</td></tr>'; return; }
  document.getElementById("liste").innerHTML=filt.map(o=>{
   let tip=o.fiyat*deptMul[dept]; let vote=getVote(o.sym);
   return `<tr onclick="ac('${o.sym}')">
   <td><span class="heart ${favs.includes(o.sym)?'on':''}" onclick="toggleFav('${o.sym}',event)">${favs.includes(o.sym)?'❤️':'🤍'}</span></td>
   <td>${sirali.indexOf(o)+1}</td>
   <td><span class="coin">${o.sym[0]}</span><span class="name">${o.ad}</span> <span class="sym">${o.sym}</span>
-  <div class="desc">${o.yer} • ${seviye(o.sira)[0].split(",")[0]} ${o.hiring?'<span class="hire">İŞ VAR</span>':''}</div></td>
+  <div class="desc">${o.yer} • ${seviye(o.sira)[0].split(",")[0]} ${o.hiring?'<span class="hire">HIRING</span>':''}</div></td>
   <td><b>₺${tip.toFixed(0)}</b><div style="font-size:10px;color:#808a9d">${deptName[dept]}</div></td>
   <td class="hide-m ${o.d>=0?"up":"down"}">${o.d>=0?"▲":"▼"} ${Math.abs(o.d).toFixed(2)}%</td>
   <td class="hide-m ${o.w>=0?"up":"down"}">${o.w>=0?"▲":"▼"} ${Math.abs(o.w).toFixed(2)}%</td>
-  <td class="hide-m">₺${o.cap.toFixed(2)} Mr</td><td class="hide-m">${lojman(o.sira)}</td><td class="hide-m">⭐ ${vote}%</td>
+  <td class="hide-m">₺${o.cap.toFixed(2)} M</td><td class="hide-m">${lojman(o.sira)}</td><td class="hide-m">⭐ ${vote}%</td>
  </tr>`}).join("");
 }
 function doVote(sym,type,e){ if(e) e.stopPropagation(); if(!votes[sym]) votes[sym]={yes:0,no:0}; votes[sym][type]++; localStorage.setItem('otel_vote',JSON.stringify(votes)); ac(sym); }
 function addReview(sym){
   let txt=document.getElementById("revInput").value.trim();
-  if(!txt){ alert('Rəyi yaz!'); return; }
+  if(!txt){ alert('Write a review!'); return; }
   if(!reviews[sym]) reviews[sym]=[];
-  reviews[sym].unshift({txt:txt,time:new Date().toLocaleDateString('tr-TR')});
+  reviews[sym].unshift({txt:txt,time:new Date().toLocaleDateString('en-GB')});
   localStorage.setItem('otel_reviews',JSON.stringify(reviews));
   ac(sym);
 }
@@ -223,24 +233,24 @@ function ac(sym){
  let dept=document.getElementById("dept").value;
  let tip=o.fiyat*deptMul[dept]; let monthly=tip*26; let vote=getVote(sym);
  let revs=reviews[sym]||[];
- let revHtml=revs.length?revs.map(r=>`<div class="review">👤 <b>Anonim işçi</b> • ${r.time}<br>${r.txt}</div>`).join(''):'<div style="color:#808a9d;font-size:12px">Hələ rəy yoxdur — birinci sən yaz!</div>';
+ let revHtml=revs.length?revs.map(r=>`<div class="review">👤 <b>Anonymous worker</b> • ${r.time}<br>${r.txt}</div>`).join(''):'<div style="color:#808a9d;font-size:12px">No reviews yet — be the first!</div>';
  document.getElementById("detay").innerHTML=`
- <h2 style="font-size:18px;margin:0 0 6px">${o.ad} <span class="sym">${o.sym}</span> ${o.hiring?'<span class="hire">📢 İŞƏ GÖTÜRÜR</span>':''}</h2>
- <p class="desc" style="max-width:100%">${o.yer} • Market Cap ₺${o.cap.toFixed(2)} Mr • Bahşiş ₺${tip.toFixed(0)} (${deptName[dept]})</p>
- <div class="line"><span>Bahşiş (${deptName[dept]}):</span> ₺${tip.toFixed(0)}/gün • Ayda ~₺${monthly.toFixed(0)}</div>
- <div class="line"><span>Bahşiş:</span> ${s[0]}</div>
- <div class="line"><span>Lojman:</span> ${s[1]}</div>
- <div class="line"><span>Yemek:</span> ${s[2]}</div>
- <div class="line"><span>Maaş:</span> ${s[3]}</div>
- <div class="line"><span>İzin:</span> ${s[4]}</div>
- <div class="line"><span>Servis:</span> ${s[5]}</div>
- <div class="line"><span>⭐ İşçi Səsi:</span> %${vote} yenidən işləyərəm deyir<div class="bar"><i style="width:${vote}%"></i></div>
- <div style="display:flex;gap:8px"><button class="voteBtn voteYes" onclick="doVote('${o.sym}','yes',event)">👍 Yenidən işləyərəm</button><button class="voteBtn voteNo" onclick="doVote('${o.sym}','no',event)">👎 İşləmərəm</button></div></div>
- <div class="line"><span>💬 Anonim Rəylər (${revs.length}):</span><div style="margin-top:6px">${revHtml}</div>
- <textarea id="revInput" placeholder="Anonim yaz..."></textarea>
- <button class="close" onclick="addReview('${o.sym}')" style="padding:10px;font-size:13px">💬 Rəy Göndər (Anonim)</button></div>
- <button class="close" onclick="goCompare('${o.sym}')" style="background:#ffd400;color:#000;margin-bottom:8px">⚖️ Bu Oteli Müqayisə Et</button>
- <button class="close" onclick="kapat()">Kapat</button>`;
+ <h2 style="font-size:18px;margin:0 0 6px">${o.ad} <span class="sym">${o.sym}</span> ${o.hiring?'<span class="hire">📢 HIRING</span>':''}</h2>
+ <p class="desc" style="max-width:100%">${o.yer} • Market Cap ₺${o.cap.toFixed(2)} M • Tips ₺${tip.toFixed(0)} (${deptName[dept]})</p>
+ <div class="line"><span>Tips (${deptName[dept]}):</span> ₺${tip.toFixed(0)}/day • ~₺${monthly.toFixed(0)}/month</div>
+ <div class="line"><span>Tips:</span> ${s[0]}</div>
+ <div class="line"><span>Dormitory:</span> ${s[1]}</div>
+ <div class="line"><span>Food:</span> ${s[2]}</div>
+ <div class="line"><span>Salary:</span> ${s[3]}</div>
+ <div class="line"><span>Day Off:</span> ${s[4]}</div>
+ <div class="line"><span>Shuttle:</span> ${s[5]}</div>
+ <div class="line"><span>⭐ Worker Vote:</span> %${vote} would work again<div class="bar"><i style="width:${vote}%"></i></div>
+ <div style="display:flex;gap:8px"><button class="voteBtn voteYes" onclick="doVote('${o.sym}','yes',event)">👍 Would work again</button><button class="voteBtn voteNo" onclick="doVote('${o.sym}','no',event)">👎 Would not work</button></div></div>
+ <div class="line"><span>💬 Anonymous Reviews (${revs.length}):</span><div style="margin-top:6px">${revHtml}</div>
+ <textarea id="revInput" placeholder="Write anonymously..."></textarea>
+ <button class="close" onclick="addReview('${o.sym}')" style="padding:10px;font-size:13px">💬 Send Review (Anonymous)</button></div>
+ <button class="close" onclick="goCompare('${o.sym}')" style="background:#ffd400;color:#000;margin-bottom:8px">⚖️ Compare This Hotel</button>
+ <button class="close" onclick="kapat()">Close</button>`;
  document.getElementById("modal").style.display="block";
 }
 function kapat(){document.getElementById("modal").style.display="none"}
@@ -255,25 +265,25 @@ function compare(){
  let b=oteller.find(x=>x.sym==document.getElementById('otel2').value);
  let dept=document.getElementById("dept").value;
  if(!a||!b) return;
- if(a.sym==b.sym){ document.getElementById('compareResult').innerHTML='<div style="text-align:center;padding:20px;background:#171f2e;border-radius:12px;margin:0 12px">Fərqli 2 otel seç qaqam!</div>'; return; }
+ if(a.sym==b.sym){ document.getElementById('compareResult').innerHTML='<div style="text-align:center;padding:20px;background:#171f2e;border-radius:12px;margin:0 12px">Select 2 different hotels!</div>'; return; }
  let mk=(o,isWin)=>{
    let tip=o.fiyat*deptMul[dept]; let vote=getVote(o.sym);
-   return `<div class="col ${isWin?'winner':''}"><h2 style="margin:0 0 4px;font-size:16px">${isWin?'🏆 ':''}${o.ad}</h2><p style="color:#808a9d;margin:0 0 8px">${o.yer} • ${o.sym} ${o.hiring?'• 📢 İŞ VAR':''}</p>
-   <div class="line"><span>Bahşiş (${deptName[dept]}):</span> ₺${tip.toFixed(0)}/gün • Ayda ~₺${(tip*26).toFixed(0)}</div>
-   <div class="line"><span>Market Cap:</span> ₺${o.cap.toFixed(2)} Mr</div>
-   <div class="line"><span>Lojman:</span> ${lojman(o.sira)}</div>
-   <div class="line"><span>Yemek:</span> ${seviye(o.sira)[2]}</div>
-   <div class="line"><span>Maaş:</span> ${seviye(o.sira)[3]}</div>
-   <div class="line"><span>İzin:</span> ${seviye(o.sira)[4]}</div>
-   <div class="line"><span>Servis:</span> ${seviye(o.sira)[5]}</div>
-   <div class="line"><span>⭐ Səs:</span> %${vote}<div class="bar"><i style="width:${vote}%"></i></div></div>
-   <div class="line"><span>24s:</span> ${o.d.toFixed(2)}% • <span>7g:</span> ${o.w.toFixed(2)}%</div>
-   <div class="line"><span>İşə götürür:</span> ${o.hiring?'✅ Bəli':'❌ Yox'}</div></div>`;
+   return `<div class="col ${isWin?'winner':''}"><h2 style="margin:0 0 4px;font-size:16px">${isWin?'🏆 ':''}${o.ad}</h2><p style="color:#808a9d;margin:0 0 8px">${o.yer} • ${o.sym} ${o.hiring?'• 📢 HIRING':''}</p>
+   <div class="line"><span>Tips (${deptName[dept]}):</span> ₺${tip.toFixed(0)}/day • ~₺${(tip*26).toFixed(0)}/month</div>
+   <div class="line"><span>Market Cap:</span> ₺${o.cap.toFixed(2)} M</div>
+   <div class="line"><span>Dormitory:</span> ${lojman(o.sira)}</div>
+   <div class="line"><span>Food:</span> ${seviye(o.sira)[2]}</div>
+   <div class="line"><span>Salary:</span> ${seviye(o.sira)[3]}</div>
+   <div class="line"><span>Day Off:</span> ${seviye(o.sira)[4]}</div>
+   <div class="line"><span>Shuttle:</span> ${seviye(o.sira)[5]}</div>
+   <div class="line"><span>⭐ Vote:</span> %${vote}<div class="bar"><i style="width:${vote}%"></i></div></div>
+   <div class="line"><span>24h:</span> ${o.d.toFixed(2)}% • <span>7d:</span> ${o.w.toFixed(2)}%</div>
+   <div class="line"><span>Hiring:</span> ${o.hiring?'✅ Yes':'❌ No'}</div></div>`;
  };
  let scoreA=a.fiyat*deptMul[dept]+getVote(a.sym)*10;
  let scoreB=b.fiyat*deptMul[dept]+getVote(b.sym)*10;
  let winner=scoreA>scoreB?a:b;
- document.getElementById('compareResult').innerHTML=`<div class="winnerBox">🏆 Qalib: ${winner.ad} — ${deptName[dept]} üçün daha yaxşıdır!</div><div class="compare">${mk(a,winner==a)}${mk(b,winner==b)}</div>`;
+ document.getElementById('compareResult').innerHTML=`<div class="winnerBox">🏆 Winner: ${winner.ad} — Better for ${deptName[dept]}!</div><div class="compare">${mk(a,winner==a)}${mk(b,winner==b)}</div>`;
 }
 function randomCompare(){
  let i1=Math.floor(Math.random()*oteller.length);
@@ -293,8 +303,8 @@ function updateVisitor(){
   if(!sessionStorage.getItem('otel_counted_today')){ todayCount+=1; localStorage.setItem(todayKey,todayCount); sessionStorage.setItem('otel_counted_today','1'); }
   document.getElementById('todayCount').innerText=todayCount;
   fetch('https://api.countapi.xyz/hit/kenan999-otelmarketcap/visits')
-    .then(r=>r.json()).then(d=>{ let v=d.value.toLocaleString('tr-TR'); document.getElementById('visitorCount').innerText=v; document.getElementById('visitorCount2').innerText=v; localStorage.setItem('otel_total_visits',v); })
-    .catch(()=>{ let old=localStorage.getItem('otel_total_visits')||'1.247'; document.getElementById('visitorCount').innerText=old+'+'; document.getElementById('visitorCount2').innerText=old+'+'; });
+    .then(r=>r.json()).then(d=>{ let v=d.value.toLocaleString('en-US'); document.getElementById('visitorCount').innerText=v; document.getElementById('visitorCount2').innerText=v; localStorage.setItem('otel_total_visits',v); })
+    .catch(()=>{ let old=localStorage.getItem('otel_total_visits')||'1,247'; document.getElementById('visitorCount').innerText=old+'+'; document.getElementById('visitorCount2').innerText=old+'+'; });
 }
 filtreler();ciz();fillCompareSelects();compare();updateVisitor();setInterval(oynat,2000);
 </script></body></html>
