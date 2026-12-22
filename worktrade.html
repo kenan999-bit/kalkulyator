@@ -27,9 +27,8 @@ select{margin-top:0}textarea{resize:none;min-height:60px}
 .mini{display:flex;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px solid #222b3a;font-size:12px;min-width:0}
 .mini span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
 .mini b{flex-shrink:0;margin-left:6px}
-/* DUZELDILMIŞ CƏDVƏL - aralıq qalmır */
 .wrap{overflow-x:auto;padding:0 12px 12px;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;table-layout:auto}
+table{width:100%;border-collapse:collapse}
 th{color:#808a9d;font-size:11px;text-align:right;padding:8px 5px;border-bottom:1px solid #222b3a;white-space:nowrap}
 th:first-child,th:nth-child(2),th:nth-child(3){text-align:left}
 td{padding:9px 5px;border-bottom:1px solid #1b2436;text-align:right;white-space:nowrap;font-size:12px;vertical-align:middle}
@@ -56,7 +55,6 @@ tr{cursor:pointer}
 .hire{font-size:10px;background:#16c784;color:#fff;padding:2px 6px;border-radius:10px;font-weight:bold;white-space:nowrap}
 .review{padding:7px 0;border-bottom:1px solid #222b3a;font-size:12px;line-height:1.5}
 .review b{color:#ffd400}
-.best{border:2px solid #ffd400 !important}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
 .compare .col{background:#171f2e;border-radius:16px;padding:14px}
 .compare .col.winner{border:2px solid #ffd400}
@@ -64,13 +62,11 @@ tr{cursor:pointer}
 .winnerBox{background:#ffd400;color:#000;padding:13px;border-radius:12px;text-align:center;font-weight:900;font-size:15px;margin:0 12px 10px}
 .selects{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
 .selects select{width:100%;margin:0}
-/* TELEFONDA - artıq sütunları gizləd, aralıq qalmasın */
 @media(max-width:520px){
-  table{min-width:0}
-  th.hide-m, td.hide-m{display:none}
-  .name{max-width:125px;font-size:12px}
-  .coin{width:24px;height:24px;font-size:11px;margin-right:4px}
+  table{min-width:0 !important}
+  th.hide-m, td.hide-m{display:none !important}
   td,th{padding:8px 4px}
+  .name{max-width:none}
   .compare{grid-template-columns:1fr}.selects{grid-template-columns:1fr}
 }
 </style></head><body>
@@ -90,10 +86,6 @@ tr{cursor:pointer}
 
 <div id="page1">
 <div class="cards">
- <div class="card best"><h3>🏆 Həftənin Ən Yaxşı Oteli</h3><div id="bestHotel">Hesablanır...</div></div>
- <div class="card"><h3>📢 İndi İşə Götürür</h3><div id="hiringList"></div></div>
-</div>
-<div class="cards">
  <div class="card"><h3>🚀 Top Gainers</h3><div id="gainers"></div></div>
  <div class="card"><h3>📉 Top Losers</h3><div id="losers"></div></div>
 </div>
@@ -112,7 +104,7 @@ tr{cursor:pointer}
 <div class="filters" id="filters"></div>
 
 <div class="wrap"><table>
-<thead><tr><th>❤️</th><th>#</th><th>Otel</th><th>Bahşiş <span id="deptLabel">Garson</span></th><th>24s %</th><th class="hide-m">7g %</th><th class="hide-m">Market Cap</th><th>Lojman</th><th>⭐ Səs</th></tr></thead>
+<thead><tr><th>❤️</th><th>#</th><th>Otel</th><th>Bahşiş <span id="deptLabel">Garson</span></th><th class="hide-m">24s %</th><th class="hide-m">7g %</th><th class="hide-m">Market Cap</th><th class="hide-m">Lojman</th><th class="hide-m">⭐ Səs</th></tr></thead>
 <tbody id="liste"></tbody>
 </table></div>
 </div>
@@ -192,10 +184,6 @@ function kartlar(){
  let s=[...oteller].sort((a,b)=>b.d-a.d);
  document.getElementById("gainers").innerHTML=s.slice(0,3).map(o=>`<div class="mini"><span>${o.ad}</span><b class="up">▲ ${o.d.toFixed(2)}%</b></div>`).join("");
  document.getElementById("losers").innerHTML=s.slice(-3).reverse().map(o=>`<div class="mini"><span>${o.ad}</span><b class="down">▼ ${Math.abs(o.d).toFixed(2)}%</b></div>`).join("");
- let best=[...oteller].sort((a,b)=>getVote(b.sym)-getVote(a.sym))[0];
- document.getElementById("bestHotel").innerHTML=`<div class="mini"><span>🏆 ${best.ad} • ${best.yer}</span><b>⭐ ${getVote(best.sym)}%</b></div><div style="font-size:11px;color:#808a9d">İşçilərin səsi ilə seçildi • Bahşiş ₺${best.fiyat.toFixed(0)}</div>`;
- let hiring=oteller.filter(o=>o.hiring).slice(0,3);
- document.getElementById("hiringList").innerHTML=hiring.map(o=>`<div class="mini"><span>${o.ad} • ${o.yer}</span><span class="hire">İŞ VAR</span></div>`).join("");
 }
 function toggleFav(sym,e){ if(e) e.stopPropagation(); if(favs.includes(sym)) favs=favs.filter(x=>x!==sym); else favs.push(sym); localStorage.setItem('otel_fav',JSON.stringify(favs)); filtreler(); ciz(); }
 function ciz(){
@@ -219,10 +207,10 @@ function ciz(){
   <td>${sirali.indexOf(o)+1}</td>
   <td><span class="coin">${o.sym[0]}</span><span class="name">${o.ad}</span> <span class="sym">${o.sym}</span>
   <div class="desc">${o.yer} • ${seviye(o.sira)[0].split(",")[0]} ${o.hiring?'<span class="hire">İŞ VAR</span>':''}</div></td>
-  <td class="${o.flash}"><b>₺${tip.toFixed(0)}</b><div style="font-size:10px;color:#808a9d">${deptName[dept]}</div></td>
-  <td class="${o.d>=0?"up":"down"}">${o.d>=0?"▲":"▼"} ${Math.abs(o.d).toFixed(2)}%</td>
+  <td><b>₺${tip.toFixed(0)}</b><div style="font-size:10px;color:#808a9d">${deptName[dept]}</div></td>
+  <td class="hide-m ${o.d>=0?"up":"down"}">${o.d>=0?"▲":"▼"} ${Math.abs(o.d).toFixed(2)}%</td>
   <td class="hide-m ${o.w>=0?"up":"down"}">${o.w>=0?"▲":"▼"} ${Math.abs(o.w).toFixed(2)}%</td>
-  <td class="hide-m">₺${o.cap.toFixed(2)} Mr</td><td>${lojman(o.sira)}</td><td>⭐ ${vote}%</td>
+  <td class="hide-m">₺${o.cap.toFixed(2)} Mr</td><td class="hide-m">${lojman(o.sira)}</td><td class="hide-m">⭐ ${vote}%</td>
  </tr>`}).join("");
 }
 function doVote(sym,type,e){ if(e) e.stopPropagation(); if(!votes[sym]) votes[sym]={yes:0,no:0}; votes[sym][type]++; localStorage.setItem('otel_vote',JSON.stringify(votes)); ac(sym); }
