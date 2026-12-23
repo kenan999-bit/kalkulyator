@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ONE MILLION IDEA - İşçiler İçin Otel Platformu</title>
+</head>
+<body style="margin:0;background:#0b1220;color:#fff;font-family:Arial">
+<div style="max-width:600px;margin:0 auto;padding:12px">
+
+<div style="text-align:center;padding:10px">
+<div style="font-size:28px;font-weight:900">💡 ONE MILLION IDEA</div>
+<div style="color:#FFD700">🌍 1 KLİKLE DÜNYANI GEZ ✈️</div>
+<div style="color:#aaa;font-size:13px;margin-top:5px">İşçiler İçin Gerçek Otel Puanları • Lojman • Bahşiş • Yemek • Servis</div>
+</div>
+
+<div style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap">
+<button onclick="sirala('genel',this)" style="background:#2b5cff;color:#fff;border:0;padding:10px 16px;border-radius:20px">⭐ Genel Puan</button>
+<button onclick="sirala('bahsis',this)" style="background:#1a2338;color:#fff;border:0;padding:10px 16px;border-radius:20px">💰 Bahşiş</button>
+<button onclick="sirala('lojman',this)" style="background:#1a2338;color:#fff;border:0;padding:10px 16px;border-radius:20px">🏠 Lojman</button>
+<button onclick="sirala('yemek',this)" style="background:#1a2338;color:#fff;border:0;padding:10px 16px;border-radius:20px">🍽️ Yemek</button>
+<button onclick="sirala('servis',this)" style="background:#1a2338;color:#fff;border:0;padding:10px 16px;border-radius:20px">🚌 Servis</button>
+<button onclick="sirala('yerlesme',this)" style="background:#1a2338;color:#fff;border:0;padding:10px 16px;border-radius:20px">📍 Yerleşme</button>
+</div>
+
+<input id="search" oninput="ciz()" placeholder="🔍 Otel ara... Örn: Antedon, Alinda" style="width:100%;padding:14px;border-radius:12px;background:#1a2338;color:#fff;border:0;box-sizing:border-box">
+
+<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+<button onclick="filtre('All',this)" style="background:#2b5cff;color:#fff;border:0;padding:9px 16px;border-radius:20px">All</button>
+<button onclick="filtre('Belek',this)" style="background:#1a2338;color:#fff;border:0;padding:9px 16px;border-radius:20px">Belek</button>
+<button onclick="filtre('Lara',this)" style="background:#1a2338;color:#fff;border:0;padding:9px 16px;border-radius:20px">Lara</button>
+<button onclick="filtre('Kemer',this)" style="background:#1a2338;color:#fff;border:0;padding:9px 16px;border-radius:20px">Kemer</button>
+<button onclick="filtre('Side',this)" style="background:#1a2338;color:#fff;border:0;padding:9px 16px;border-radius:20px">Side</button>
+<button onclick="filtre('Hiring',this)" style="background:#1a2338;color:#fff;border:0;padding:9px 16px;border-radius:20px">📣 İşe Alıyor</button>
+</div>
+
+<div id="liste" style="margin-top:14px"></div>
+<p style="text-align:center;color:#555;font-size:11px">© 2026 ONE MILLION IDEA • İşçiler tarafından puanlanır</p>
+</div>
+
+<script>
+let oteller=[
+{name:"Maxx Royal Kemer",bolge:"Kemer",bahsis:1550,lojman:9.2,yemek:9.0,servis:9.1,yerlesme:9.5,hiring:false,yorum:"Lojman tek kişilik, yemek çok iyi"},
+{name:"Cullinan Belek",bolge:"Belek",bahsis:1475,lojman:9.0,yemek:8.8,servis:8.7,yerlesme:9.0,hiring:true,yorum:"Yeni otel, lojman temiz"},
+{name:"Rixos Premium Belek",bolge:"Belek",bahsis:1465,lojman:8.8,yemek:9.1,servis:8.5,yerlesme:9.2,hiring:true,yorum:"Bahşiş kral, ama iş yoğun"},
+{name:"Cornelia Diamond",bolge:"Belek",bahsis:1431,lojman:8.5,yemek:8.7,servis:8.8,yerlesme:8.9,hiring:false,yorum:"Servis düzenli"},
+{name:"Maxx Royal Belek",bolge:"Belek",bahsis:1428,lojman:9.1,yemek:9.0,servis:9.0,yerlesme:9.1,hiring:true,yorum:"En iyilerden"},
+{name:"Titanic Mardan Palace",bolge:"Lara",bahsis:1410,lojman:8.2,yemek:8.5,servis:7.8,yerlesme:8.8,hiring:false,yorum:"Lojman biraz eski"},
+{name:"Regnum Carya",bolge:"Belek",bahsis:1409,lojman:9.3,yemek:9.2,servis:9.0,yerlesme:9.3,hiring:false,yorum:"Lojman süper, yemek süper"},
+{name:"Selectum Luxury",bolge:"Belek",bahsis:1380,lojman:8.6,yemek:8.4,servis:8.9,yerlesme:8.7,hiring:true,yorum:"Servis iyi"},
+{name:"Royal Seginus",bolge:"Lara",bahsis:1320,lojman:8.0,yemek:8.2,servis:8.0,yerlesme:8.5,hiring:false,yorum:"Normal, idare eder"},
+{name:"Voyage Belek",bolge:"Belek",bahsis:1310,lojman:8.3,yemek:8.0,servis:8.4,yerlesme:8.6,hiring:true,yorum:"Genç ekip var"},
+{name:"Rixos Sungate",bolge:"Kemer",bahsis:1305,lojman:7.9,yemek:8.1,servis:7.5,yerlesme:8.2,hiring:true,yorum:"Büyük otel, çok yorulursun"},
+{name:"Delphin Imperial",bolge:"Lara",bahsis:1290,lojman:8.1,yemek:8.3,servis:8.2,yerlesme:8.4,hiring:true,yorum:"Yemek güzel"},
+{name:"Papillon Ayscha",bolge:"Belek",bahsis:1280,lojman:7.8,yemek:8.0,servis:8.1,yerlesme:8.0,hiring:false,yorum:"Sakin otel"},
+{name:"Sueno Deluxe Belek",bolge:"Belek",bahsis:1275,lojman:7.7,yemek:7.9,servis:8.0,yerlesme:8.1,hiring:true,yorum:"Bahşiş orta üstü"},
+{name:"Concorde De Luxe",bolge:"Lara",bahsis:1260,lojman:7.6,yemek:7.8,servis:7.9,yerlesme:7.8,hiring:false,yorum:"Lojman 2 kişilik"},
+{name:"Barut Hemera",bolge:"Side",bahsis:1250,lojman:8.4,yemek:8.6,servis:7.7,yerlesme:7.9,hiring:false,yorum:"Yemek çok iyi, bahşiş orta"},
+{name:"Mirage Park Resort",bolge:"Kemer",bahsis:1245,lojman:7.5,yemek:7.7,servis:7.6,yerlesme:8.0,hiring:false,yorum:"Denize yakın"},
+{name:"Liberty Lara",bolge:"Lara",bahsis:1240,lojman:7.9,yemek:8.0,servis:8.3,yerlesme:8.2,hiring:true,yorum:"Servis çok iyi"},
+{name:"Akka Antedon",bolge:"Beldibi",bahsis:1240,lojman:8.7,yemek:8.9,servis:8.2,yerlesme:7.5,hiring:true,yorum:"Lojman + Yemek süper, Bahşiş 12-15 arası"},
+{name:"Amara Dolce Vita",bolge:"Kemer",bahsis:1220,lojman:7.4,yemek:7.6,servis:7.8,yerlesme:8.3,hiring:false,yorum:"Manzara güzel"},
+{name:"Kaya Palazzo",bolge:"Belek",bahsis:1190,lojman:8.0,yemek:8.2,servis:7.9,yerlesme:8.7,hiring:false,yorum:"Lojman iyi ama bahşiş düştü"},
+{name:"Akka Alinda",bolge:"Kemer",bahsis:1020,lojman:7.2,yemek:7.5,servis:7.0,yerlesme:7.8,hiring:true,yorum:"Bahşiş zayıf, 17-22 arası, Lojman idare eder"},
+{name:"Sherwood Exclusive Lara",bolge:"Lara",bahsis:980,lojman:7.0,yemek:7.2,servis:7.4,yerlesme:7.6,hiring:false,yorum:"Sessiz, az bahşiş"},
+{name:"Trendy Lara",bolge:"Lara",bahsis:950,lojman:6.8,yemek:7.0,servis:7.2,yerlesme:7.5,hiring:false,yorum:"Gençler için iyi"},
+{name:"Crystal Waterworld",bolge:"Belek",bahsis:890,lojman:6.5,yemek:6.8,servis:6.9,yerlesme:7.0,hiring:false,yorum:"Bahşiş en düşük"},
+];
+let aktifFiltre='All'; let aktifSiralama='genel';
+function genelPuan(o){ return ((o.bahsis/1550*10 + o.lojman + o.yemek + o.servis + o.yerlesme)/5).toFixed(1); }
+function filtre(f,btn){ aktifFiltre=f; btn.parentElement.querySelectorAll('button').forEach(b=>b.style.background='#1a2338'); btn.style.background='#2b5cff'; ciz(); }
+function sirala(t,btn){ aktifSiralama=t; btn.parentElement.querySelectorAll('button').forEach(b=>b.style.background='#1a2338'); btn.style.background='#2b5cff'; ciz(); }
+function yildiz(p){ let y=''; for(let i=1;i<=5;i++) y+= i<=Math.round(p/2) ? '⭐' : '☆'; return y; }
+function bar(p){ return '<div style="background:#222;height:6px;border-radius:5px;margin:3px 0"><div style="width:'+(p*10)+'%;height:6px;background:'+(p>=8.5?'#25D366':p>=7.5?'#FFD700':'#ff4d4d')+';border-radius:5px"></div></div>'; }
+function ciz(){
+ let q=document.getElementById('search').value.toLowerCase();
+ let liste=[...oteller];
+ if(aktifSiralama=='genel') liste.sort((a,b)=>genelPuan(b)-genelPuan(a));
+ if(aktifSiralama=='bahsis') liste.sort((a,b)=>b.bahsis-a.bahsis);
+ if(aktifSiralama=='lojman') liste.sort((a,b)=>b.lojman-a.lojman);
+ if(aktifSiralama=='yemek') liste.sort((a,b)=>b.yemek-a.yemek);
+ if(aktifSiralama=='servis') liste.sort((a,b)=>b.servis-a.servis);
+ if(aktifSiralama=='yerlesme') liste.sort((a,b)=>b.yerlesme-a.yerlesme);
+ let html=''; let i=0;
+ liste.forEach(o=>{
+  if(aktifFiltre!='All'){ if(aktifFiltre=='Hiring' && !o.hiring) return; if(aktifFiltre!='Hiring' && o.bolge!=aktifFiltre) return; }
+  if(!o.name.toLowerCase().includes(q)) return; i++;
+  let g=genelPuan(o);
+  html+='<div style="background:#111a2e;padding:14px;border-radius:14px;margin-bottom:10px">'
+  +'<div style="display:flex;justify-content:space-between;align-items:center"><div><span style="color:#aaa">'+i+'.</span> <b style="font-size:16px">'+o.name+'</b> <span style="color:#888">'+o.bolge+'</span></div><div style="background:'+(g>=8.5?'#25D366':g>=7.5?'#FFD700':'#ff4d4d')+';color:#000;padding:5px 10px;border-radius:20px;font-weight:900">'+g+'/10</div></div>'
+  +'<div style="font-size:13px;color:#FFD700;margin:6px 0">'+yildiz(g)+' • '+o.yorum+'</div>'
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 14px;font-size:13px">'
+  +'<div>💰 Bahşiş ₺'+o.bahsis+' <b>'+(o.bahsis/1550*10).toFixed(1)+'</b>'+bar(o.bahsis/1550*10)+'</div>'
+  +'<div>🏠 Lojman '+o.lojman+bar(o.lojman)+'</div>'
+  +'<div>🍽️ Yemek '+o.yemek+bar(o.yemek)+'</div>'
+  +'<div>🚌 Servis '+o.servis+bar(o.servis)+'</div>'
+  +'<div>📍 Yerleşme '+o.yerlesme+bar(o.yerlesme)+'</div>'
+  +'<div>'+(o.hiring?'<span style="background:#25D366;padding:3px 10px;border-radius:10px;font-size:12px">📣 İŞE ALIYOR</span>':'<span style="color:#888">• Şu an alım yok</span>')+'</div>'
+  +'</div></div>';
+ });
+ document.getElementById('liste').innerHTML=html;
+}
+ciz();
+</script>
+</body>
+</html>
