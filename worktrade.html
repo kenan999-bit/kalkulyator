@@ -59,7 +59,7 @@ let oteller=[
 {name:"Regnum Carya",kod:"REG",bolge:"Belek",tip:"Çok yüksek",base:1409,hiring:false,deg:0},
 {name:"Cornelia Diamond",kod:"CORN",bolge:"Belek",tip:"Yüksek",base:1431,hiring:false,deg:0},
 {name:"Akka Antedon",kod:"ANT",bolge:"Beldibi",tip:"Çok yüksek",base:1350,hiring:true,deg:0},
-{name:"Alinda Hotel",kod:"ALIN",bolge:"Kemer",tip:"Yüksek",base:1180,hiring:true,deg:0},
+{name:"Alinda Hotel",kod:"ALIN",bolge:"Kemer",tip:"Orta",base:1020,hiring:true,deg:-1.5},
 {name:"Selectum Luxury",kod:"SEL",bolge:"Belek",tip:"Yüksek",base:1380,hiring:true,deg:0},
 {name:"Barut Hemera",kod:"BAR",bolge:"Side",tip:"Yüksek",base:1250,hiring:false,deg:0},
 {name:"Kaya Palazzo",kod:"KAY",bolge:"Belek",tip:"Yüksek",base:1190,hiring:false,deg:0},
@@ -74,7 +74,7 @@ let oteller=[
 {name:"Papillon Ayscha",kod:"PAP",bolge:"Belek",tip:"Yüksek",base:1280,hiring:false,deg:0},
 {name:"Sueno Deluxe Belek",kod:"SUE",bolge:"Belek",tip:"Yüksek",base:1275,hiring:true,deg:0},
 {name:"Trendy Lara",kod:"TRE",bolge:"Lara",tip:"Orta",base:950,hiring:false,deg:0},
-{name:"Akka Alinda",kod:"AKA",bolge:"Kemer",tip:"Yüksek",base:1210,hiring:true,deg:0},
+{name:"Mirage Park Resort",kod:"MIR",bolge:"Kemer",tip:"Yüksek",base:1245,hiring:false,deg:0},
 {name:"Amara Dolce Vita",kod:"AMA",bolge:"Kemer",tip:"Yüksek",base:1220,hiring:false,deg:0},
 {name:"Rixos Sungate",kod:"SUN",bolge:"Kemer",tip:"Yüksek",base:1305,hiring:true,deg:0},
 {name:"Crystal Waterworld",kod:"CRY",bolge:"Belek",tip:"Orta",base:890,hiring:false,deg:0},
@@ -90,13 +90,11 @@ function seansBul(){
  if(h>=23 || h<6) return {ad:"🌃 GECE • 23:00-06:00",carpi:0.85,acik:true};
  return {ad:"⏸️ SERVİS KAPALI • Sıradaki Seans Bekleniyor",carpi:1.0,acik:false};
 }
-
 function filtre(f,btn){
  aktifFiltre=f;
  btn.parentElement.querySelectorAll('button').forEach(b=>b.style.background='#1a2338');
  btn.style.background='#2b5cff'; ciz();
 }
-
 function ciz(){
  let q=document.getElementById('search').value.toLowerCase();
  let d=document.getElementById('dept').value;
@@ -105,13 +103,11 @@ function ciz(){
  document.getElementById('baslik').innerText='Bahşiş '+deptName[d];
  let html=''; let i=0;
  let sirali=[...oteller].sort((a,b)=>b.deg-a.deg);
- // artan / düşen
  let artanHtml='', dusenHtml='';
  sirali.slice(0,3).forEach(o=>{artanHtml+='<div style="display:flex;justify-content:space-between;margin-top:8px"><span>'+o.name.slice(0,12)+'...</span><b style="color:#25D366">▲ '+Math.abs(o.deg).toFixed(2)+'%</b></div>'});
  sirali.slice(-3).reverse().forEach(o=>{dusenHtml+='<div style="display:flex;justify-content:space-between;margin-top:8px"><span>'+o.name.slice(0,12)+'...</span><b style="color:#ff4d4d">▼ '+Math.abs(o.deg).toFixed(2)+'%</b></div>'});
  document.getElementById('artan').innerHTML=artanHtml;
  document.getElementById('dusen').innerHTML=dusenHtml;
-
  oteller.forEach(o=>{
    if(aktifFiltre!='All' && aktifFiltre!='Fav'){
      if(aktifFiltre=='Hiring' && !o.hiring) return;
@@ -126,12 +122,11 @@ function ciz(){
  });
  document.getElementById('liste').innerHTML=html;
 }
-
-// Hər 3 saniyə rəqəmlər oynasın - Amerika bazarı kimi
 setInterval(()=>{
  let s=seansBul();
  oteller.forEach(o=>{
    let oynama = s.acik ? (Math.random()*1.6-0.8) : (Math.random()*0.4-0.2);
+   if(o.name=="Alinda Hotel") oynama = Math.random()*0.8-0.5;
    o.deg = Math.max(-12, Math.min(18, o.deg + oynama));
  });
  ciz();
