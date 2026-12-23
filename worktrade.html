@@ -54,7 +54,7 @@
 <div style="display:flex;justify-content:space-between;color:#888;margin:18px 5px 5px"><span>❤️ &nbsp; # &nbsp; Otel</span><span id="baslik">Bahşiş F&B</span></div>
 <div id="liste"></div>
 
-<p style="text-align:center;color:#555;font-size:11px;margin-top:15px">© 2026 Hotels • Tüm hakları saklıdır</p>
+<p style="text-align:center;color:#555;font-size:11px;margin-top:15px">© 2026 Hotels • 25 Otel • Tüm hakları saklıdır</p>
 </div>
 
 <script>
@@ -64,16 +64,33 @@ let oteller=[
 {name:"Maxx Royal Belek",kod:"MAXX",bolge:"Belek",tip:"Çok yüksek",bahsis:1428,hiring:true},
 {name:"Regnum Carya",kod:"REG",bolge:"Belek",tip:"Çok yüksek",bahsis:1409,hiring:false},
 {name:"Cornelia Diamond",kod:"CORN",bolge:"Belek",tip:"Yüksek",bahsis:1431,hiring:false},
+{name:"Akka Antedon",kod:"ANT",bolge:"Beldibi",tip:"Çok yüksek",bahsis:1350,hiring:true},
+{name:"Alinda Hotel",kod:"ALIN",bolge:"Kemer",tip:"Yüksek",bahsis:1180,hiring:true},
 {name:"Selectum Luxury",kod:"SEL",bolge:"Belek",tip:"Yüksek",bahsis:1380,hiring:true},
 {name:"Barut Hemera",kod:"BAR",bolge:"Side",tip:"Yüksek",bahsis:1250,hiring:false},
 {name:"Kaya Palazzo",kod:"KAY",bolge:"Belek",tip:"Yüksek",bahsis:1190,hiring:false},
+{name:"Cullinan Belek",kod:"CUL",bolge:"Belek",tip:"Çok yüksek",bahsis:1475,hiring:true},
+{name:"Royal Seginus",kod:"ROY",bolge:"Lara",tip:"Yüksek",bahsis:1320,hiring:false},
+{name:"Titanic Mardan Palace",kod:"TIT",bolge:"Lara",tip:"Çok yüksek",bahsis:1410,hiring:false},
+{name:"Delphin Imperial",kod:"DEL",bolge:"Lara",tip:"Yüksek",bahsis:1290,hiring:true},
+{name:"Concorde De Luxe",kod:"CON",bolge:"Lara",tip:"Yüksek",bahsis:1260,hiring:false},
+{name:"Liberty Lara",kod:"LIB",bolge:"Lara",tip:"Yüksek",bahsis:1240,hiring:true},
+{name:"Sherwood Exclusive Lara",kod:"SHER",bolge:"Lara",tip:"Orta",bahsis:980,hiring:false},
+{name:"Voyage Belek",kod:"VOY",bolge:"Belek",tip:"Yüksek",bahsis:1310,hiring:true},
+{name:"Papillon Ayscha",kod:"PAP",bolge:"Belek",tip:"Yüksek",bahsis:1280,hiring:false},
+{name:"Sueno Deluxe Belek",kod:"SUE",bolge:"Belek",tip:"Yüksek",bahsis:1275,hiring:true},
+{name:"Trendy Lara",kod:"TRE",bolge:"Lara",tip:"Orta",bahsis:950,hiring:false},
+{name:"Akka Alinda",kod:"AKA",bolge:"Kemer",tip:"Yüksek",bahsis:1210,hiring:true},
+{name:"Amara Dolce Vita",kod:"AMA",bolge:"Kemer",tip:"Yüksek",bahsis:1220,hiring:false},
+{name:"Rixos Sungate",kod:"SUN",bolge:"Kemer",tip:"Yüksek",bahsis:1305,hiring:true},
+{name:"Crystal Waterworld",kod:"CRY",bolge:"Belek",tip:"Orta",bahsis:890,hiring:false},
 ];
 let aktifFiltre='All';
 let deptName={FB:"Garson (F&B)",Garson:"Garson",Barmen:"Barmen",Housekeeping:"Housekeeping",Resepsiyon:"Resepsiyon",Mutfak:"Mutfak"};
 
 function filtre(f,btn){
  aktifFiltre=f;
- document.querySelectorAll('button').forEach(b=>{if(b.parentElement.style.flexWrap!==undefined) b.style.background='#1a2338'});
+ btn.parentElement.querySelectorAll('button').forEach(b=>b.style.background='#1a2338');
  btn.style.background='#2b5cff';
  ciz();
 }
