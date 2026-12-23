@@ -48,7 +48,7 @@
 
 <div style="display:flex;justify-content:space-between;color:#888;margin:18px 5px 5px"><span>❤️ &nbsp; # &nbsp; Otel</span><span id="baslik">Bahşiş</span></div>
 <div id="liste"></div>
-<p style="text-align:center;color:#555;font-size:11px;margin-top:15px">© 2026 Hotels • Canlı Bahşiş Borsası • 25 Otel</p>
+<p style="text-align:center;color:#555;font-size:11px;margin-top:15px">© 2026 Hotels • Canlı Bahşiş Borsası • 25 Otel • Sıralama Bahşişe Göre</p>
 </div>
 
 <script>
@@ -81,7 +81,6 @@ let oteller=[
 ];
 let aktifFiltre='All';
 let deptName={FB:"Garson (F&B)",Garson:"Garson",Barmen:"Barmen",Housekeeping:"Housekeeping",Resepsiyon:"Resepsiyon",Mutfak:"Mutfak"};
-
 function seansBul(){
  let h=new Date().getHours()+new Date().getMinutes()/60;
  if(h>=7 && h<11) return {ad:"🍳 KAHVALTI • 07:00-11:00",carpi:1.15,acik:true};
@@ -95,27 +94,31 @@ function filtre(f,btn){
  btn.parentElement.querySelectorAll('button').forEach(b=>b.style.background='#1a2338');
  btn.style.background='#2b5cff'; ciz();
 }
+function canliHesapla(o,s){ return Math.round(o.base*(1+o.deg/100)*s.carpi); }
 function ciz(){
  let q=document.getElementById('search').value.toLowerCase();
  let d=document.getElementById('dept').value;
  let s=seansBul();
  document.getElementById('seans').innerHTML='<b style="color:'+(s.acik?'#25D366':'#FFD700')+'">● '+s.ad+'</b><br><span style="font-size:12px;color:#aaa">Bahşişler şu an CANLI oynuyor • Her 3 saniyede güncelleniyor</span>';
  document.getElementById('baslik').innerText='Bahşiş '+deptName[d];
- let html=''; let i=0;
  let sirali=[...oteller].sort((a,b)=>b.deg-a.deg);
  let artanHtml='', dusenHtml='';
  sirali.slice(0,3).forEach(o=>{artanHtml+='<div style="display:flex;justify-content:space-between;margin-top:8px"><span>'+o.name.slice(0,12)+'...</span><b style="color:#25D366">▲ '+Math.abs(o.deg).toFixed(2)+'%</b></div>'});
  sirali.slice(-3).reverse().forEach(o=>{dusenHtml+='<div style="display:flex;justify-content:space-between;margin-top:8px"><span>'+o.name.slice(0,12)+'...</span><b style="color:#ff4d4d">▼ '+Math.abs(o.deg).toFixed(2)+'%</b></div>'});
  document.getElementById('artan').innerHTML=artanHtml;
  document.getElementById('dusen').innerHTML=dusenHtml;
- oteller.forEach(o=>{
+
+ // ƏSAS DÜZƏLİŞ: Siyahını canlı bahşişə görə böyükdən kiçiyə sırala
+ let siraliListe=[...oteller].sort((a,b)=>canliHesapla(b,s)-canliHesapla(a,s));
+ let html=''; let i=0;
+ siraliListe.forEach(o=>{
    if(aktifFiltre!='All' && aktifFiltre!='Fav'){
      if(aktifFiltre=='Hiring' && !o.hiring) return;
      if(aktifFiltre!='Hiring' && o.bolge!=aktifFiltre) return;
    }
    if(!o.name.toLowerCase().includes(q)) return;
    i++;
-   let canli=Math.round(o.base*(1+o.deg/100)*s.carpi);
+   let canli=canliHesapla(o,s);
    let renk=o.deg>=0?'#25D366':'#ff4d4d';
    let ok=o.deg>=0?'▲':'▼';
    html+='<div style="display:flex;align-items:center;gap:10px;background:#111a2e;padding:12px;border-radius:12px;margin-bottom:8px"><span>🤍</span><span style="color:#aaa">'+i+'</span><span style="background:#2b5cff;min-width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">'+o.name[0]+'</span><div style="flex:1;min-width:0"><b>'+o.name+' <span style="color:#888;font-weight:400">'+o.kod+'</span></b><br><span style="color:#aaa;font-size:13px">'+o.bolge+' • '+o.tip+'</span> '+(o.hiring?'<span style="background:#25D366;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px;white-space:nowrap">İŞE ALIYOR</span>':'')+'</div><div style="text-align:right;min-width:85px"><b>Bahşiş<br>₺'+canli+'</b><br><span style="color:'+renk+';font-size:12px">'+ok+' '+Math.abs(o.deg).toFixed(2)+'%</span></div></div>';
