@@ -1,407 +1,267 @@
 <!DOCTYPE html>
-<html lang="az">
-<head>
-<meta charset="UTF-8">
+<html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HOTELS BİRJA - Canlı Bahşiş Borsası</title>
+<title>HOTELS BİRJA</title>
 <style>
-@keyframes ax{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-@keyframes parla{0%,100%{box-shadow:0 0 14px rgba(168,85,247,.35)}50%{box-shadow:0 0 30px rgba(236,72,153,.75)}}
-body{margin:0;color:#fff;font-family:Arial;font-size:14px;background:radial-gradient(circle at top,#2a0a4a,#0d021f 62%);min-height:100vh;padding-bottom:82px}
+@keyframes ax{to{transform:translateX(-50%)}}
+@keyframes parla{50%{box-shadow:0 0 28px rgba(236,72,153,.7)}}
+body{margin:0;color:#fff;font-family:Arial;font-size:14px;background:radial-gradient(circle at top,#2a0a4a,#0d021f 62%);padding-bottom:82px}
 .glass{background:rgba(30,8,60,.72);border:1px solid rgba(168,85,247,.35)}
-.tab{flex:1;text-align:center;padding:12px 5px;font-weight:900;color:#ddd;cursor:pointer;font-size:13px;border-radius:12px}
-.aktif{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;box-shadow:0 0 18px rgba(236,72,153,.55)}
-select{width:100%;padding:11px;border-radius:12px;color:#fff;background:#1b0736;border:1px solid rgba(168,85,247,.4)}
-button{font-size:13px;cursor:pointer}
-input{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(168,85,247,.5);background:#16042e;color:#fff;box-sizing:border-box;font-size:15px;margin-top:9px}
-.bar{height:9px;background:rgba(255,255,255,.12);border-radius:10px;overflow:hidden;margin:5px 0 13px}
-.bar div{height:100%;background:linear-gradient(90deg,#7c3aed,#ec4899)}
-.ticker{overflow:hidden;white-space:nowrap;padding:8px 0}
-.ticker div{display:inline-block;animation:ax 38s linear infinite;font-size:12px}
-.hotkart{animation:parla 2s ease infinite;border:1px solid #ec4899!important}
-.bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(13,2,31,.97);border-top:1px solid rgba(168,85,247,.35);display:flex;justify-content:space-around;align-items:flex-end;padding:9px 0 12px;font-size:11px;color:#bbb;z-index:9;text-align:center}
-.bottom b{color:#ec4899}
-.centerbtn{width:56px;height:56px;margin-top:-28px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ec4899);border:2px solid #ec4899;display:flex;align-items:center;justify-content:center;font-size:25px;box-shadow:0 0 24px rgba(236,72,153,.8)}
-.pink{color:#ec4899}
-.al{background:#16a34a;color:#fff;border:0;padding:13px;border-radius:12px;font-weight:900;flex:1}
+.tab{flex:1;text-align:center;padding:12px 5px;font-weight:900;color:#ddd;cursor:pointer;border-radius:12px;font-size:13px}
+.aktif{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff}
+select,input{padding:12px;border-radius:12px;color:#fff;background:#16042e;border:1px solid rgba(168,85,247,.5);box-sizing:border-box;font-size:15px}
+button{cursor:pointer;font-size:13px}
+.ticker{overflow:hidden;white-space:nowrap;padding:8px 0}.ticker div{display:inline-block;animation:ax 38s linear infinite;font-size:12px}
+.hot{animation:parla 2s infinite;border:1px solid #ec4899!important}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(13,2,31,.97);border-top:1px solid rgba(168,85,247,.35);display:flex;justify-content:space-around;align-items:flex-end;padding:9px 0 12px;font-size:11px;color:#bbb;text-align:center;z-index:9}
+.center{width:56px;height:56px;margin-top:-28px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ec4899);display:flex;align-items:center;justify-content:center;font-size:25px}
+.pink{color:#ec4899}.al{background:#16a34a;color:#fff;border:0;padding:13px;border-radius:12px;font-weight:900;flex:1}
 .sat{background:#dc2626;color:#fff;border:0;padding:13px;border-radius:12px;font-weight:900;flex:1}
-.demoBtn{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:900}
-.demoBtn:disabled{background:#444;color:#999;cursor:not-allowed}
+.demo{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:900}
+.demo:disabled{background:#444;color:#999}
 .tf{flex:1;padding:9px 2px;border-radius:10px;background:rgba(30,8,60,.72);border:1px solid rgba(168,85,247,.35);color:#ddd;font-weight:bold;font-size:12px}
 .tf.aktif{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff}
-</style>
-</head>
-<body>
-<div style="max-width:560px;margin:0 auto;padding:12px">
+.bar{height:9px;background:rgba(255,255,255,.12);border-radius:10px;overflow:hidden;margin:5px 0 13px}
+.bar div{height:100%;background:linear-gradient(90deg,#7c3aed,#ec4899)}
+</style></head><body>
+<div style="max-width:560px;margin:auto;padding:12px">
 <div style="display:flex;align-items:center;gap:10px">
 <span style="background:linear-gradient(135deg,#7c3aed,#ec4899);width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px">📈</span>
-<div style="flex:1"><b style="font-size:22px">HOTELS <span class="pink">BİRJA</span></b><br><span style="color:#c4b5fd;font-size:11px;letter-spacing:2px">CANLI BAHŞİŞ BORSASI</span></div>
-<span style="font-size:19px">🔔</span>
-<img onclick="sayfa('hesab')" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #ec4899;cursor:pointer">
+<div style="flex:1"><b style="font-size:22px">HOTELS <span class="pink">BİRJA</span></b><br><span style="color:#c4b5fd;font-size:11px;letter-spacing:2px">SPOT • CANLI BAHŞİŞ</span></div>
+<img onclick="sayfa('hesab')" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #ec4899">
 </div>
-
-<div class="glass" onclick="sayfa('hesab')" style="margin-top:12px;border-radius:16px;padding:14px;cursor:pointer">
+<div class="glass" onclick="sayfa('hesab')" style="margin-top:12px;border-radius:16px;padding:14px">
 <div style="display:flex;justify-content:space-between;align-items:center">
-<div><span id="hesabAd" style="color:#bbb;font-size:12px">👤 Hesab yarat</span><br><b id="balans" style="font-size:26px">₺0</b><br><span id="portfelDeger" style="color:#4ade80;font-size:12px">Portfel: ₺0</span></div>
-<button class="demoBtn" onclick="event.stopPropagation();demoYatir()">+ Demo Yatır</button>
-</div>
-</div>
-
+<div><span id="hesabAd" style="color:#bbb;font-size:12px">👤 Hesab yarat</span><br><b id="balans" style="font-size:26px">₺0</b><br><span id="portfelDeger" style="color:#4ade80;font-size:12px"></span></div>
+<button class="demo" onclick="event.stopPropagation();demoYatir()">+ Demo Yatır</button></div></div>
+<div id="son" style="color:#4ade80;font-size:12px;text-align:center;margin-top:7px;min-height:16px"></div>
 <div class="ticker"><div id="ticker"></div></div>
 <div class="glass" style="display:flex;gap:6px;padding:6px;border-radius:16px">
-<div id="tabHotels" class="tab aktif" onclick="sayfa('hotels')">🏨 HOTELS</div>
+<div id="tabHotels" class="tab aktif" onclick="sayfa('hotels')">🏨 BAZAR</div>
 <div id="tabCompare" class="tab" onclick="sayfa('compare')">📊 COMPARE</div>
-<div id="tabGL" class="tab" onclick="sayfa('gl')">🏆 GAINERS</div>
-</div>
+<div id="tabGL" class="tab" onclick="sayfa('gl')">🏆 GAINERS</div></div>
 
 <div id="mainPage">
-<div style="display:flex;justify-content:space-between;align-items:center;margin:14px 2px 9px">
-<span>Bu gün</span>
-<span id="bazar" style="background:rgba(20,83,45,.7);color:#4ade80;padding:5px 11px;border-radius:20px;font-size:12px">● Birja: Açıq</span>
-</div>
+<div style="display:flex;justify-content:space-between;margin:14px 2px 9px"><span>Spot Bazar</span>
+<span id="bazar" style="background:rgba(20,83,45,.7);color:#4ade80;padding:5px 11px;border-radius:20px;font-size:12px"></span></div>
 <div style="display:flex;gap:10px">
-<div style="flex:1;padding:12px;border-radius:16px;background:rgba(20,40,30,.55);border:1px solid #22c55e">
-<b>📈 En Çox Bahşişi Artanlar</b><br><span style="color:#4ade80;font-size:11px">TOP 3 ARTAN</span><div id="artan"></div>
-</div>
-<div style="flex:1;padding:12px;border-radius:16px;background:rgba(50,10,25,.55);border:1px solid #e11d48">
-<b>📉 Azalanlar</b><br><span style="color:#fb7185;font-size:11px">TOP 3 AZALAN</span><div id="dusen"></div>
-</div>
-</div>
+<div style="flex:1;padding:12px;border-radius:16px;background:rgba(20,40,30,.55);border:1px solid #22c55e"><b>📈 Artanlar</b><div id="artan"></div></div>
+<div style="flex:1;padding:12px;border-radius:16px;background:rgba(50,10,25,.55);border:1px solid #e11d48"><b>📉 Azalanlar</b><div id="dusen"></div></div></div>
 <div id="seans" class="glass" style="padding:10px;border-radius:12px;margin-top:10px;text-align:center"></div>
-<div style="display:flex;justify-content:space-between;align-items:center;margin:16px 2px 9px">
-<b style="font-size:18px">📊 OTELLƏR</b><span class="pink" style="font-size:13px">Spot ›</span>
-</div>
-<input id="search" oninput="ciz()" placeholder="🔍 Otel axtar..." style="margin-top:0">
-<div style="display:flex;gap:7px;margin:10px 0;flex-wrap:wrap">
-<button onclick="filtre('All',this)" style="background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;border:0;padding:7px 14px;border-radius:20px;font-weight:bold">Hamısı</button>
-<button onclick="filtre('Belek',this)" class="glass" style="color:#fff;padding:7px 14px;border-radius:20px">Belek</button>
-<button onclick="filtre('Lara',this)" class="glass" style="color:#fff;padding:7px 14px;border-radius:20px">Lara</button>
-<button onclick="filtre('Kemer',this)" class="glass" style="color:#fff;padding:7px 14px;border-radius:20px">Kemer</button>
-<button onclick="filtre('Side',this)" class="glass" style="color:#fff;padding:7px 14px;border-radius:20px">Side</button>
-<button onclick="filtre('Antalya',this)" class="glass" style="color:#fff;padding:7px 14px;border-radius:20px">Antalya</button>
-</div>
-<div style="display:flex;justify-content:space-between;color:#999;font-size:11px;margin:4px 4px 7px"><span>Ad</span><span>Market Cap</span><span>Bahşiş</span><span>24s %</span></div>
-<div id="liste"></div>
-</div>
+<div style="display:flex;justify-content:space-between;margin:16px 2px 9px"><b style="font-size:18px">📊 CÜTLÜKLƏR</b><span class="pink">/TRY Spot ›</span></div>
+<div style="display:flex;gap:8px"><input id="search" oninput="ciz()" placeholder="🔍 Cütlük axtar..." style="flex:1">
+<select id="siralama" onchange="ciz()" style="width:130px"><option value="v">Sıralama</option><option value="q">Qiymət ↓</option><option value="f">24s % ↓</option><option value="m">Market Cap ↓</option><option value="h">Həcm ↓</option></select></div>
+<div id="filtreler" style="display:flex;gap:7px;margin:10px 0;flex-wrap:wrap"></div>
+<div style="display:flex;justify-content:space-between;color:#999;font-size:11px;margin:4px"><span>Cütlük</span><span>Market Cap</span><span>Qiymət</span><span>24s %</span></div>
+<div id="liste"></div></div>
 
 <div id="hesabPage" style="display:none;margin-top:12px">
-<div id="hesabYarat" class="glass hotkart" style="border-radius:18px;padding:18px">
-<div style="text-align:center">
-<span style="background:linear-gradient(135deg,#7c3aed,#ec4899);width:70px;height:70px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:34px">👤</span>
-<h2 style="margin:10px 0 2px">Hesab Yarat</h2>
-<span style="color:#bbb;font-size:12px">Hesab aç, demo ₺10.000 cəmi 1 dəfə verilir</span>
-</div>
-<input id="ad" placeholder="Adın">
-<input id="email" type="email" placeholder="E-poçt">
-<input id="sifre" type="password" placeholder="Şifrə">
-<button onclick="hesabYarat()" style="width:100%;margin-top:13px;padding:14px;border:0;border-radius:13px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900;font-size:15px">Hesab Yarat + Demo ₺10.000 Al</button>
-</div>
+<div id="hesabYarat" class="glass hot" style="border-radius:18px;padding:18px;text-align:center">
+<div style="font-size:44px">👤</div><h2>Hesab Yarat</h2>
+<p style="color:#bbb;font-size:12px">Demo ₺10.000 cəmi 1 dəfə verilir</p>
+<input id="ad" placeholder="Adın" style="width:100%;margin-top:9px">
+<input id="email" placeholder="E-poçt" style="width:100%;margin-top:9px">
+<input id="sifre" type="password" placeholder="Şifrə" style="width:100%;margin-top:9px">
+<button onclick="hesabYarat()" style="width:100%;margin-top:13px;padding:14px;border:0;border-radius:13px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900">Hesab Yarat + Demo Al</button></div>
 <div id="hesabInfo" style="display:none">
-<div class="glass hotkart" style="border-radius:18px;padding:18px;text-align:center">
-<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=300" style="width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid #ec4899">
-<h2 id="hAd" style="margin:9px 0 2px">Hesabım</h2>
-<span id="hEmail" style="color:#bbb;font-size:12px">Demo hesab • Spot</span>
+<div class="glass hot" style="border-radius:18px;padding:18px;text-align:center">
+<div style="font-size:44px">👤</div><h2 id="hAd" style="margin:5px"></h2><span id="hEmail" style="color:#bbb;font-size:12px"></span>
 <div style="display:flex;gap:10px;margin-top:15px;text-align:left">
-<div class="glass" style="flex:1;border-radius:13px;padding:12px"><span style="color:#bbb;font-size:11px">Demo Balans</span><br><b id="hBalans" style="font-size:19px">₺0</b></div>
-<div class="glass" style="flex:1;border-radius:13px;padding:12px"><span style="color:#bbb;font-size:11px">Spot Portfel</span><br><b id="hPortfel" style="font-size:19px;color:#4ade80">₺0</b></div>
-<div class="glass" style="flex:1;border-radius:13px;padding:12px"><span style="color:#bbb;font-size:11px">Ümumi</span><br><b id="hToplam" style="font-size:19px" class="pink">₺0</b></div>
-</div>
-<button class="demoBtn" onclick="demoYatir()" style="width:100%;margin-top:13px;padding:13px">+ Demo Yatır ₺10.000</button>
+<div class="glass" style="flex:1;border-radius:13px;padding:12px"><span style="color:#bbb;font-size:11px">TRY Balans</span><br><b id="hBalans"></b></div>
+<div class="glass" style="flex:1;border-radius:13px;padding:12px"><span style="color:#bbb;font-size:11px">Spot</span><br><b id="hPortfel" style="color:#4ade80"></b></div>
+<div class="glass" style="flex:1;border-radius:13px;padding:12px"><span style="color:#bbb;font-size:11px">Ümumi</span><br><b id="hToplam" class="pink"></b></div></div>
+<button class="demo" onclick="demoYatir()" style="width:100%;margin-top:13px;padding:13px">+ Demo Yatır</button>
 <div id="demoQeyd" style="color:#999;font-size:11px;margin-top:7px"></div>
-<button onclick="cixis()" style="background:transparent;border:0;color:#fb7185;margin-top:11px;font-weight:bold">Hesabdan çıx</button>
-</div>
-<h3 style="margin:17px 2px 9px">📦 Aldığım Spot Mallar</h3>
-<div id="hesabPortfel"></div>
-</div>
-<button onclick="sayfa('hotels')" style="width:100%;padding:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900;margin-top:10px">⬅️ Birjaya Dön</button>
-</div>
+<button onclick="cixis()" style="background:none;border:0;color:#fb7185;margin-top:10px;font-weight:bold">Hesabdan çıx</button></div>
+<h3>📦 Spot Aktivlərim</h3><div id="hesabPortfel"></div>
+<h3>⏳ Açıq Əmrlər</h3><div id="acikEmirler"></div>
+<h3>🧾 Əməliyyat Tarixçəsi</h3><div id="islemler"></div></div>
+<button onclick="sayfa('hotels')" style="width:100%;padding:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900;margin-top:10px">⬅️ Birjaya Dön</button></div>
 
 <div id="detayPage" style="display:none;margin-top:12px"><div id="detay"></div>
-<button onclick="sayfa('hotels')" style="width:100%;padding:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900;margin-top:10px">⬅️ Otellere Dön</button></div>
+<button onclick="sayfa('hotels')" style="width:100%;padding:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900;margin-top:10px">⬅️ Bazara Dön</button></div>
+<div id="qrafikPage" style="display:none;margin-top:12px"><div id="qrafikEkran"></div>
+<button onclick="sayfa('detay')" style="width:100%;padding:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900;margin-top:10px">⬅️ Cütlüyə Qayıt</button></div>
+<div id="comparePage" style="display:none;margin-top:12px"><h2 class="pink">⚖️ Karşılaştır</h2>
+<select id="otel1" onchange="ciz()" style="width:100%"></select><div style="text-align:center" class="pink"><b>VS</b></div>
+<select id="otel2" onchange="ciz()" style="width:100%"></select><div id="compareSonuc" style="margin-top:13px"></div></div>
+<div id="glPage" style="display:none;margin-top:12px"><h2 style="color:#4ade80">Gainers</h2><div id="gainers"></div>
+<h2 style="color:#ff4d4d">Losers</h2><div id="losers"></div></div>
+<p style="text-align:center;color:#888;font-size:11px">© 2026 HOTELS BİRJA • Demo • Komissiya 0.1%</p></div>
 
-<div id="qrafikPage" style="display:none;margin-top:12px">
-<div id="qrafikEkran"></div>
-<button onclick="sayfa('detay')" style="width:100%;padding:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900;margin-top:10px">⬅️ Otelə Qayıt</button>
-</div>
-
-<div id="comparePage" style="display:none;margin-top:12px">
-<h2 class="pink">⚖️ Otel Karşılaştır</h2>
-<select id="otel1" onchange="ciz()"></select>
-<div style="text-align:center;font-weight:900;font-size:19px;margin:8px" class="pink">VS</div>
-<select id="otel2" onchange="ciz()"></select>
-<div id="compareSonuc" style="margin-top:13px"></div>
-<button onclick="sayfa('hotels')" style="width:100%;padding:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900;margin-top:10px">⬅️ Otellere Dön</button></div>
-
-<div id="glPage" style="display:none;margin-top:12px">
-<h2 style="color:#4ade80">Gainers - İlk 5</h2><div id="gainers"></div>
-<h2 style="color:#ff4d4d">📉 Losers - İlk 5</h2><div id="losers"></div>
-<button onclick="sayfa('hotels')" style="width:100%;padding:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900;margin-top:10px">⬅️ Otellere Dön</button></div>
-
-<p style="text-align:center;color:#888;font-size:11px;margin-top:13px">© 2026 HOTELS BİRJA • Demo Spot • 50 Otel</p>
-</div>
-
-<div class="bottom">
-<span onclick="sayfa('hotels')"><b>🏠<br>Əsas</b></span>
-<span onclick="sayfa('gl')">📊<br>Borsa</span>
-<span class="centerbtn" onclick="sayfa('hotels')">📈</span>
-<span onclick="sayfa('hotels')">🏨<br>Otellər</span>
-<span onclick="sayfa('hesab')">👤<br>Hesab</span>
-</div>
+<div class="bottom"><span onclick="sayfa('hotels')"><b style="color:#ec4899">🏠<br>Əsas</b></span>
+<span onclick="sayfa('gl')">📊<br>Bazar</span><span class="center" onclick="sayfa('hotels')">📈</span>
+<span onclick="sayfa('hesab')">👛<br>Portfel</span><span onclick="sayfa('hesab')">👤<br>Hesab</span></div>
 
 <script>
-let sekiller=['1566073771259-6a8506099945','1582719508461-905c673771fd','1571896349842-33c89424de2d','1520250497591-112f2f40a3f4','1540541338287-41700207dee6','1551882547-ff40c63fe5fa','1445019980597-93fa8acb246c','1571003123894-1f0594d2b5d9','1568084680786-a84f91d1153c','1519449556851-5720b33024e7'].map(x=>'https://images.unsplash.com/photo-'+x+'?w=900');
-let data=[
-["Maxx Royal Kemer","MAXX","Kemer",1550],["Rixos Premium Belek","RIXOS","Belek",1465],["Regnum Carya","REGNUM","Belek",1409],["Maxx Royal Belek","MAXXB","Belek",1428],["Cornelia Diamond","CORN","Belek",1431],
-["Akka Antedon","ANT","Beldibi",1350],["Selectum Luxury","SEL","Belek",1380],["Barut Hemera","BAR","Side",1250],["Kaya Palazzo","KAY","Belek",1190],["Cullinan Belek","CUL","Belek",1475],
-["Royal Seginus","ROY","Lara",1320],["Titanic Mardan Palace","TIT","Lara",1410],["Delphin Imperial","DEL","Lara",1290],["Concorde De Luxe","CON","Lara",1260],["Liberty Lara","LIB","Lara",1240],
-["Sherwood Exclusive Lara","SHER","Lara",980],["Voyage Belek","VOYAGE","Belek",1310],["Papillon Ayscha","PAP","Belek",1280],["Sueno Deluxe Belek","SUE","Belek",1275],["Trendy Lara","TRE","Lara",950],
-["Akka Alinda","AKA","Kemer",1210],["Amara Dolce Vita","AMA","Kemer",1220],["Rixos Sungate","SUN","Kemer",1305],["Von Resort","VON","Side",1030],["Dobedan Exclusive Belek","DOBE","Belek",1230],
-["Dobedan World Palace","DOBW","Kemer",1200],["Dobedan Beach Resort","DOBB","Side",1020],["Sailors Beach Club","SAIL","Kemer",960],["NG Phaselis Bay","NG PHASELIS","Kemer",1390],["Gloria Serenity","GLOR","Belek",1360],
-["Calista Luxury","CAL","Belek",1300],["Susesi Luxury","SUS","Belek",1270],["Ela Excellence","ELA","Belek",1285],["Sirene Belek","SIR","Belek",1050],["Papillon Zeugma","PAPZ","Belek",1245],
-["Kempinski The Dome","KEMP","Belek",1265],["Barut Lara","BARL","Lara",1255],["Royal Wings","ROYW","Lara",1215],["Royal Holiday Palace","ROYH","Lara",1205],["Adalya Elite Lara","ADA","Lara",1080],
-["Nirvana Cosmopolitan","NIR","Lara",1235],["Swandor Topkapi Palace","SWAN","Lara",990],["Kremlin Palace","KREM","Lara",970],["Miracle Resort","MIR","Lara",1000],["Baia Lara","BAIA","Lara",1010],
-["Fame Residence Lara","FAME","Lara",940],["Grand Park Lara","GRAND","Lara",920],["Akra Hotel","AKRA","Antalya",1150],["Royal Dragon","ROYD","Side",1180],["Royal Taj Mahal","ROYT","Side",1170]];
-let oteller=data.map((d,i)=>({name:d[0],kod:d[1],bolge:d[2],base:d[3],deg:0,img:sekiller[i%10]}));
-let aktifFiltre='All',saatAcik=false,detayOtel=null,aktifTF=1440;
-let TFler=[[5,'5d'],[15,'15d'],[30,'30d'],[60,'1s'],[240,'4s'],[1440,'1g'],[10080,'1həftə'],[43200,'1ay']];
+let img=['1566073771259-6a8506099945','1582719508461-905c673771fd','1571896349842-33c89424de2d','1520250497591-112f2f40a3f4','1540541338287-41700207dee6','1551882547-ff40c63fe5fa','1445019980597-93fa8acb246c','1571003123894-1f0594d2b5d9','1568084680786-a84f91d1153c','1519449556851-5720b33024e7'].map(x=>'https://images.unsplash.com/photo-'+x+'?w=900');
+let data=[["Maxx Royal Kemer","MAXX","Kemer",1550],["Rixos Premium Belek","RIXOS","Belek",1465],["Regnum Carya","REGNUM","Belek",1409],["Maxx Royal Belek","MAXXB","Belek",1428],["Cornelia Diamond","CORN","Belek",1431],["Akka Antedon","ANT","Beldibi",1350],["Selectum Luxury","SEL","Belek",1380],["Barut Hemera","BAR","Side",1250],["Kaya Palazzo","KAY","Belek",1190],["Cullinan Belek","CUL","Belek",1475],["Royal Seginus","ROY","Lara",1320],["Titanic Mardan Palace","TIT","Lara",1410],["Delphin Imperial","DEL","Lara",1290],["Concorde De Luxe","CON","Lara",1260],["Liberty Lara","LIB","Lara",1240],["Sherwood Exclusive Lara","SHER","Lara",980],["Voyage Belek","VOYAGE","Belek",1310],["Papillon Ayscha","PAP","Belek",1280],["Sueno Deluxe Belek","SUE","Belek",1275],["Trendy Lara","TRE","Lara",950],["Akka Alinda","AKA","Kemer",1210],["Amara Dolce Vita","AMA","Kemer",1220],["Rixos Sungate","SUN","Kemer",1305],["Von Resort","VON","Side",1030],["Dobedan Exclusive Belek","DOBE","Belek",1230],["Dobedan World Palace","DOBW","Kemer",1200],["Dobedan Beach Resort","DOBB","Side",1020],["Sailors Beach Club","SAIL","Kemer",960],["NG Phaselis Bay","NG","Kemer",1390],["Gloria Serenity","GLOR","Belek",1360],["Calista Luxury","CAL","Belek",1300],["Susesi Luxury","SUS","Belek",1270],["Ela Excellence","ELA","Belek",1285],["Sirene Belek","SIR","Belek",1050],["Papillon Zeugma","PAPZ","Belek",1245],["Kempinski The Dome","KEMP","Belek",1265],["Barut Lara","BARL","Lara",1255],["Royal Wings","ROYW","Lara",1215],["Royal Holiday Palace","ROYH","Lara",1205],["Adalya Elite Lara","ADA","Lara",1080],["Nirvana Cosmopolitan","NIR","Lara",1235],["Swandor Topkapi Palace","SWAN","Lara",990],["Kremlin Palace","KREM","Lara",970],["Miracle Resort","MIR","Lara",1000],["Baia Lara","BAIA","Lara",1010],["Fame Residence Lara","FAME","Lara",940],["Grand Park Lara","GRAND","Lara",920],["Akra Hotel","AKRA","Antalya",1150],["Royal Dragon","ROYD","Side",1180],["Royal Taj Mahal","ROYT","Side",1170]];
+let O=data.map((d,i)=>({name:d[0],kod:d[1],bolge:d[2],base:d[3],deg:0,img:img[i%10]}));
+let filtreAktif='All',detayOtel=null,aktifTF=1440,son='';
+let TF=[[5,'5d'],[15,'15d'],[30,'30d'],[60,'1s'],[240,'4s'],[1440,'1g'],[10080,'1həftə'],[43200,'1ay']];
 let hesab=JSON.parse(localStorage.getItem('birjaHesab')||'null');
 let demoVerildi=localStorage.getItem('demoVerildi')=='1';
-let balans=parseFloat(localStorage.getItem('demoBalans')||0);
+let balans=+localStorage.getItem('demoBalans')||0;
 let portfel=JSON.parse(localStorage.getItem('demoPortfel2')||'{}');
-let hefte=Math.floor(Date.now()/604800000);
+let etki=JSON.parse(localStorage.getItem('yatirimEtki')||'{}');
+let emirler=JSON.parse(localStorage.getItem('acikEmirler')||'[]');
+let islemler=JSON.parse(localStorage.getItem('islemler')||'[]');
+let fav=JSON.parse(localStorage.getItem('favoriler')||'[]');
 function rnd(s){let x=Math.sin(s)*10000;return x-Math.floor(x)}
-let secilen=oteller[Math.floor(rnd(hefte)*oteller.length)];
-let yer5=1+Math.floor(rnd(hefte+1)*4);
-let gun=Math.floor((Date.now()-hefte*604800000)/86400000);
-secilen.deg=8+(gun+(Date.now()%86400000)/86400000)*9+rnd(hefte+2)*8;
-function kaydet(){
- localStorage.setItem('demoBalans',balans);
- localStorage.setItem('demoPortfel2',JSON.stringify(portfel));
- localStorage.setItem('demoVerildi',demoVerildi?'1':'0');
- if(hesab)localStorage.setItem('birjaHesab',JSON.stringify(hesab));
-}
-function hesabYarat(){
- let ad=document.getElementById('ad').value.trim(),email=document.getElementById('email').value.trim(),sifre=document.getElementById('sifre').value;
- if(ad.length<2)return alert('Adını yaz qaqam');
- if(!email.includes('@'))return alert('Düzgün e-poçt yaz');
- if(sifre.length<4)return alert('Şifrə ən az 4 simvol olsun');
- hesab={ad:ad,email:email};
- if(!demoVerildi){balans+=10000;demoVerildi=true;alert('✅ Hesab yarandı: '+ad+'\nDemo ₺10.000 yatırıldı (1 dəfə)')}
- else alert('✅ Hesab yarandı: '+ad+'\nDemo əvvəl yatırılıb, bir də verilmir');
- kaydet();ciz();
-}
-function cixis(){if(!confirm('Hesabdan çıxırsan? Demo bir də verilməyəcək'))return;hesab=null;localStorage.removeItem('birjaHesab');ciz()}
-function demoYatir(){
- if(!hesab){sayfa('hesab');return alert('Əvvəl hesab yarat qaqam')}
- if(demoVerildi)return alert('❌ Demo cəmi 1 dəfə yatırılır, artıq almısan');
- balans+=10000;demoVerildi=true;kaydet();ciz();alert('✅ Demo ₺10.000 yatırıldı (1 dəfə)');
-}
+let hefte=Math.floor(Date.now()/604800000);
+let secilen=O[Math.floor(rnd(hefte)*O.length)],yer5=1+Math.floor(rnd(hefte+1)*4);
+secilen.deg=8+(Math.floor((Date.now()-hefte*604800000)/86400000))*9+rnd(hefte+2)*8;
+let $=id=>document.getElementById(id);
+function kaydet(){localStorage.setItem('demoBalans',balans);localStorage.setItem('demoPortfel2',JSON.stringify(portfel));localStorage.setItem('yatirimEtki',JSON.stringify(etki));localStorage.setItem('acikEmirler',JSON.stringify(emirler));localStorage.setItem('islemler',JSON.stringify(islemler.slice(0,30)));localStorage.setItem('favoriler',JSON.stringify(fav));localStorage.setItem('demoVerildi',demoVerildi?1:0);if(hesab)localStorage.setItem('birjaHesab',JSON.stringify(hesab))}
 function para(x){return '₺'+x.toLocaleString('tr-TR',{maximumFractionDigits:2})}
-function saatToggle(){saatAcik=!saatAcik;ciz()}
-function sayfa(p){
- ['hotels','detay','compare','gl','hesab','qrafik'].forEach(x=>document.getElementById(x=='hotels'?'mainPage':x+'Page').style.display=p==x?'block':'none');
- document.getElementById('tabHotels').className='tab '+(p=='hotels'||p=='detay'||p=='qrafik'?'aktif':'');
- document.getElementById('tabCompare').className='tab '+(p=='compare'?'aktif':'');
- document.getElementById('tabGL').className='tab '+(p=='gl'?'aktif':'');
- ciz();window.scrollTo(0,0);
-}
-function otelAc(i){detayOtel=oteller[i];sayfa('detay')}
-function acQrafik(){sayfa('qrafik')}
-function tfSec(tf){aktifTF=tf;ciz()}
-function seansBul(){
- let h=new Date().getHours()+new Date().getMinutes()/60;
- if(h>=6&&h<11) return{ad:"🍳 KAHVALTI • 06:00-11:00",carpi:1.15,acik:true,hiz:1};
- if(h>=12.5&&h<15) return{ad:"🍽️ ÖĞLE YEMEĞİ • 12:30-15:00",carpi:1.35,acik:true,hiz:2.2};
- if(h>=18.5&&h<21) return{ad:"🌙 AKŞAM YEMEĞİ • 18:30-21:00",carpi:1.55,acik:true,hiz:3};
- if(h>=23||h<1) return{ad:"🌃 GECE • 23:00-01:00",carpi:0.9,acik:true,hiz:0.8};
- if(h>=1&&h<6) return{ad:"😴 SERVİS KAPALI • 01:00-06:00",carpi:0.85,acik:false,hiz:0.08};
- return{ad:"⏸️ SERVİS KAPALI • Sıradaki Seans Bekleniyor",carpi:1,acik:false,hiz:0.25};
-}
-function filtre(f,btn){aktifFiltre=f;btn.parentElement.querySelectorAll('button').forEach(b=>{b.style.background='rgba(30,8,60,.72)';b.style.color='#fff'});btn.style.background='linear-gradient(135deg,#7c3aed,#ec4899)';ciz()}
-function fiyatNum(o,s){return o.base*(1+o.deg/100)*s.carpi/6.2}
-function fiyat(o,s){return fiyatNum(o,s).toFixed(2)}
-function mcap(o){return (o.base*0.011*(1+o.deg/100)).toFixed(1)}
-function puan(o,ek){return Math.max(4.5,Math.min(9.8,(o.base-850)/75+ek)).toFixed(1)}
-function satir(ad,p){return '<div style="display:flex;justify-content:space-between"><span>'+ad+'</span><b class="pink">'+p+' / 10</b></div><div class="bar"><div style="width:'+(p*10)+'%"></div></div>'}
-// MUM: secilen vaxt araligi, 01.01.2026-dan hesablanir, son mum canli
-function mumlarTF(o,tf){
- let idx=oteller.indexOf(o),sayi=60;
- let simdiBucket=Math.floor(Date.now()/(tf*60000));
- let baslangicBucket=simdiBucket-sayi+1;
- // 1g ve boyukde baslangic 01.01.2026-dan evvel olmasin
- let proqramBucket=Math.floor(new Date('2026-01-01T00:00:00').getTime()/(tf*60000));
- if(tf>=1440&&baslangicBucket<proqramBucket)baslangicBucket=proqramBucket;
- let volatil=tf<=30?0.008:tf<=240?0.018:tf<=1440?0.035:tf<=10080?0.08:0.16;
- let qiymet=100,mum=[];
- for(let b=baslangicBucket;b<=simdiBucket;b++){
-  let r1=rnd(idx*100000+tf*13+b*7+1),r2=rnd(idx*100000+tf*13+b*7+2),r3=rnd(idx*100000+tf*13+b*7+3);
-  let acilis=qiymet,baglanis=acilis*(1+(r1-0.465)*volatil*2+(o==secilen?volatil*0.04:0));
-  mum.push({t:new Date(b*tf*60000),a:acilis,b:baglanis,y:Math.max(acilis,baglanis)*(1+r2*volatil*0.7),s:Math.min(acilis,baglanis)*(1-r3*volatil*0.7)});
-  qiymet=baglanis;
- }
- // son baglanisi canli qiymete getir, hamisini nisbetle
- let canli=fiyatNum(o,seansBul()),oran=canli/mum[mum.length-1].b;
- mum.forEach(m=>{m.a*=oran;m.b*=oran;m.y*=oran;m.s*=oran});
- return mum;
-}
-function mumSVG(mum,w,h){
- let mx=Math.max(...mum.map(m=>m.y)),mn=Math.min(...mum.map(m=>m.s)),rg=(mx-mn)||1;
- let cw=w/mum.length,bw=Math.max(3,cw*0.62),svg='';
- for(let g=1;g<5;g++){let y=h*g/5;svg+='<line x1="0" y1="'+y+'" x2="'+w+'" y2="'+y+'" stroke="rgba(168,85,247,.18)"/>'}
- mum.forEach((m,i)=>{
-  let x=i*cw+cw/2,renk=m.b>=m.a?'#22ff88':'#ff3355';
-  let yY=10+(mx-m.y)/rg*(h-20),yS=10+(mx-m.s)/rg*(h-20);
-  let yA=10+(mx-m.a)/rg*(h-20),yB=10+(mx-m.b)/rg*(h-20);
-  svg+='<line x1="'+x+'" y1="'+yY+'" x2="'+x+'" y2="'+yS+'" stroke="'+renk+'" stroke-width="1.4"/>'
-      +'<rect x="'+(x-bw/2)+'" y="'+Math.min(yA,yB)+'" width="'+bw+'" height="'+Math.max(2,Math.abs(yB-yA))+'" fill="'+renk+'" rx="1"/>';
- });
- return '<svg width="100%" viewBox="0 0 '+w+' '+h+'" style="background:rgba(0,0,0,.35);border-radius:12px;display:block">'+svg+'</svg>';
-}
-function tfYazi(tf){return TFler.find(x=>x[0]==tf)[1]}
-function tarixYazi(d,tf){
- if(tf<1440)return d.toLocaleString('az-AZ',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
- return d.toLocaleDateString('az-AZ',{day:'2-digit',month:'2-digit',year:'2-digit'});
-}
-function mumQrafik(o,w,h){
- let mum=mumlarTF(o,1440);
- return '<div onclick="acQrafik()" style="cursor:pointer">'+mumSVG(mum,w,h)
- +'<div style="display:flex;justify-content:space-between;font-size:10px;color:#999;margin-top:4px"><span>'+tarixYazi(mum[0].t,1440)+'</span><span class="pink">🕯️ Böyütmək üçün vur ›</span><span>'+tarixYazi(mum[mum.length-1].t,1440)+'</span></div></div>';
-}
-function al(){
- if(!hesab){sayfa('hesab');return alert('Əvvəl hesab yarat qaqam')}
- let o=detayOtel,s=seansBul(),m=parseFloat(document.getElementById('miktar').value);
- if(!m||m<=0)return alert('Məbləğ yaz qaqam');
- if(m>balans)return alert('❌ Balans çatmır');
- balans-=m;
- if(!portfel[o.kod])portfel[o.kod]={adet:0,xerc:0};
- portfel[o.kod].adet+=m/fiyatNum(o,s);portfel[o.kod].xerc+=m;
- kaydet();ciz();alert('✅ ALINDI: '+o.name+'\n'+para(m)+'\nHesabında görünür');
-}
-function sat(){
- if(!hesab){sayfa('hesab');return alert('Əvvəl hesab yarat qaqam')}
- let o=detayOtel,s=seansBul(),m=parseFloat(document.getElementById('miktar').value);
- let p=portfel[o.kod]||{adet:0,xerc:0},deger=p.adet*fiyatNum(o,s);
- if(!m||m<=0)return alert('Məbləğ yaz qaqam');
- if(m>deger)return alert('❌ Səndə bu qədər yoxdur\nVarın: '+para(deger));
- let oran=m/deger;
- balans+=m;p.adet-=m/fiyatNum(o,s);p.xerc-=p.xerc*oran;
- if(p.adet<0.0001)delete portfel[o.kod];else portfel[o.kod]=p;
- kaydet();ciz();alert('✅ SATILDI: '+o.name+'\n'+para(m));
-}
-function kart(o,i,s){
- let sahip=portfel[o.kod]?' <span style="color:#4ade80;font-size:11px">● Hesabda</span>':'';
- return '<div onclick="otelAc('+oteller.indexOf(o)+')" class="glass '+(o==secilen?'hotkart':'')+'" style="display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:14px;margin-bottom:7px;cursor:pointer">'
- +'<span style="color:#999;font-size:12px;min-width:18px">'+i+'</span>'
+function seans(){let h=new Date().getHours()+new Date().getMinutes()/60;
+ if(h>=6&&h<11)return{ad:'🍳 KAHVALTI 06:00-11:00',c:1.15,acik:1,hiz:1};
+ if(h>=12.5&&h<15)return{ad:'🍽️ ÖĞLE 12:30-15:00',c:1.35,acik:1,hiz:2.2};
+ if(h>=18.5&&h<21)return{ad:'🌙 AKŞAM 18:30-21:00',c:1.55,acik:1,hiz:3};
+ if(h>=23||h<1)return{ad:'🌃 GECE 23:00-01:00',c:.9,acik:1,hiz:.8};
+ return{ad:'⏸️ SERVİS KAPALI',c:1,acik:0,hiz:.2}}
+function fiyat(o,s){return o.base*(1+o.deg/100)*(1+(etki[o.kod]||0)/100)*s.c/6.2}
+function mcap(o){return o.base*.011*(1+o.deg/100)*(1+(etki[o.kod]||0)/100)}
+function hecim(o){return mcap(o)*(.4+rnd(O.indexOf(o)*31+Math.floor(Date.now()/36e5))*1.4)}
+function yatirim(o,m,yon){let a=m/1000*1.5*yon;etki[o.kod]=Math.max(-30,Math.min(200,(etki[o.kod]||0)+a));o.deg+=a;kaydet();return a}
+function sayfa(p){['hotels','detay','compare','gl','hesab','qrafik'].forEach(x=>$(x=='hotels'?'mainPage':x+'Page').style.display=p==x?'block':'none');
+ $('tabHotels').className='tab '+(['hotels','detay','qrafik'].includes(p)?'aktif':'');
+ $('tabCompare').className='tab '+(p=='compare'?'aktif':'');$('tabGL').className='tab '+(p=='gl'?'aktif':'');ciz();scrollTo(0,0)}
+function otelAc(i){detayOtel=O[i];sayfa('detay')}
+function hesabYarat(){let ad=$('ad').value.trim(),e=$('email').value.trim();
+ if(ad.length<2||!e.includes('@')||$('sifre').value.length<4)return alert('Ad, e-poçt, şifrə (4+) yaz');
+ hesab={ad,email:e};if(!demoVerildi){balans+=10000;demoVerildi=true;alert('✅ Hesab yarandı, demo ₺10.000 verildi (1 dəfə)')}else alert('✅ Hesab yarandı, demo əvvəl verilib');kaydet();ciz()}
+function cixis(){if(confirm('Çıxırsan? Demo bir də verilmir')){hesab=null;localStorage.removeItem('birjaHesab');ciz()}}
+function demoYatir(){if(!hesab){sayfa('hesab');return alert('Əvvəl hesab yarat')}if(demoVerildi)return alert('❌ Demo cəmi 1 dəfə');balans+=10000;demoVerildi=true;kaydet();ciz()}
+function filtre(f,btn){filtreAktif=f;[...btn.parentElement.children].forEach(b=>b.style.background='rgba(30,8,60,.72)');btn.style.background='linear-gradient(135deg,#7c3aed,#ec4899)';ciz()}
+function favToggle(k,e){e.stopPropagation();fav=fav.includes(k)?fav.filter(x=>x!=k):[...fav,k];kaydet();ciz()}
+function mumlar(o,tf){let idx=O.indexOf(o),sonB=Math.floor(Date.now()/(tf*6e4)),bas=sonB-59;
+ let prog=Math.floor(new Date('2026-01-01').getTime()/(tf*6e4));if(tf>=1440&&bas<prog)bas=prog;
+ let v=tf<=30?.008:tf<=240?.018:tf<=1440?.035:tf<=10080?.08:.16,q=100,m=[];
+ for(let b=bas;b<=sonB;b++){let a=q,bb=a*(1+(rnd(idx*1e5+tf*13+b*7+1)-.465)*v*2+(o==secilen?v*.04:0));
+  m.push({t:new Date(b*tf*6e4),a,b:bb,y:Math.max(a,bb)*(1+rnd(idx*1e5+tf*13+b*7+2)*v*.7),s:Math.min(a,bb)*(1-rnd(idx*1e5+tf*13+b*7+3)*v*.7)});q=bb}
+ let oran=fiyat(o,seans())/m[m.length-1].b;m.forEach(x=>{x.a*=oran;x.b*=oran;x.y*=oran;x.s*=oran});return m}
+function mumSVG(m,w,h){let mx=Math.max(...m.map(x=>x.y)),mn=Math.min(...m.map(x=>x.s)),rg=mx-mn||1,cw=w/m.length,svg='';
+ for(let g=1;g<5;g++)svg+='<line x1="0" y1="'+h*g/5+'" x2="'+w+'" y2="'+h*g/5+'" stroke="rgba(168,85,247,.18)"/>';
+ m.forEach((x,i)=>{let cx=i*cw+cw/2,r=x.b>=x.a?'#22ff88':'#ff3355',Y=v=>10+(mx-v)/rg*(h-20);
+  svg+='<line x1="'+cx+'" y1="'+Y(x.y)+'" x2="'+cx+'" y2="'+Y(x.s)+'" stroke="'+r+'"/><rect x="'+(cx-cw*.31)+'" y="'+Math.min(Y(x.a),Y(x.b))+'" width="'+cw*.62+'" height="'+Math.max(2,Math.abs(Y(x.b)-Y(x.a)))+'" fill="'+r+'"/>'});
+ return '<svg width="100%" viewBox="0 0 '+w+' '+h+'" style="background:rgba(0,0,0,.35);border-radius:12px;display:block">'+svg+'</svg>'}
+function tarix(d,tf){return tf<1440?d.toLocaleString('az-AZ',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('az-AZ')}
+function tahta(o,s){let b=Math.floor(Date.now()/2e4),idx=O.indexOf(o),f=fiyat(o,s);
+ let bas='<b>📋 Tahta</b> <span style="float:right;color:#999;font-size:11px">'+o.kod+'/TRY</span>';
+ if(rnd(idx*999+b)<.22)return '<div class="glass" style="border-radius:14px;padding:13px;margin-top:13px">'+bas+'<div style="text-align:center;color:#999;padding:18px">Tahta boşdur<br><span style="font-size:11px">Əmr yoxdur, yatırım olanda dolacaq</span></div></div>';
+ let h='';let satir=(q,m,r)=>'<div style="position:relative;display:flex;justify-content:space-between;font-size:12px;margin-top:4px;padding:2px 4px"><span style="position:absolute;right:0;top:0;bottom:0;width:'+Math.min(100,m/50)+'%;background:'+r+'22"></span><span style="color:'+r+';position:relative">₺'+q.toFixed(2)+'</span><span style="position:relative;color:#bbb">'+para(m)+'</span></div>';
+ for(let i=5;i>=1;i--)h+=satir(f*(1+i*.004+rnd(idx+b+i)*.003),Math.round(200+rnd(idx*7+b+i*3)*4800),'#fb7185');
+ h+='<div style="text-align:center;font-weight:900;margin:8px;color:'+(o.deg>=0?'#4ade80':'#fb7185')+'">₺'+f.toFixed(2)+' <span style="color:#999;font-size:10px">Spread ₺'+(f*.008).toFixed(2)+'</span></div>';
+ for(let i=1;i<=5;i++)h+=satir(f*(1-i*.004-rnd(idx+b+i+20)*.003),Math.round(200+rnd(idx*7+b+i*5)*4800),'#4ade80');
+ return '<div class="glass" style="border-radius:14px;padding:13px;margin-top:13px">'+bas+h+'</div>'}
+function icra(o,yon,m,q,tip){let kom=m*.001;
+ if(yon=='AL'){if(!portfel[o.kod])portfel[o.kod]={adet:0,xerc:0};portfel[o.kod].adet+=(m-kom)/q;portfel[o.kod].xerc+=m;yatirim(o,m,1)}
+ else{let p=portfel[o.kod];if(!p)return;p.xerc-=p.xerc*Math.min(1,m/(p.adet*q));p.adet-=m/q;if(p.adet<1e-4)delete portfel[o.kod];yatirim(o,m,-1)}
+ islemler.unshift({yon,kod:o.kod,miktar:m,qiymet:q,tip,tarix:new Date().toLocaleString('az-AZ',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})});kaydet()}
+function alSat(yon){if(!hesab){sayfa('hesab');return alert('Əvvəl hesab yarat')}
+ let o=detayOtel,s=seans(),m=+$('miktar').value,tip=$('emirTip').value,limit=+$('limitQiymet').value,f=fiyat(o,s);
+ if(!m||m<=0)return alert('Məbləğ yaz');
+ if(yon=='AL'&&m>balans)return alert('❌ Balans çatmır');
+ if(yon=='SAT'&&m>((portfel[o.kod]||{adet:0}).adet*f))return alert('❌ Səndə bu qədər yoxdur');
+ if(tip=='limit'){if(!limit)return alert('Limit qiyməti yaz');if(yon=='AL')balans-=m;
+  emirler.unshift({id:Date.now(),yon,kod:o.kod,miktar:m,limit});kaydet();ciz();return alert('⏳ Limit əmr qoyuldu @ ₺'+limit)}
+ if(yon=='AL')balans-=m;else balans+=m*.999;
+ icra(o,yon,m,f,'Market');son=(yon=='AL'?'📈 ':'📉 ')+o.name+' '+para(m)+(yon=='AL'?' yatırdın, dəyəri artdı':' satdın, dəyəri düşdü');
+ kaydet();ciz();alert('✅ '+yon+' '+o.kod+'/TRY '+para(m)+' @ ₺'+f.toFixed(2))}
+function emirLegv(id){let e=emirler.find(x=>x.id==id);if(e&&e.yon=='AL')balans+=e.miktar;emirler=emirler.filter(x=>x.id!=id);kaydet();ciz()}
+function emirYoxla(){let s=seans();emirler=emirler.filter(e=>{let o=O.find(x=>x.kod==e.kod),f=fiyat(o,s);
+ if(e.yon=='AL'?f>e.limit:f<e.limit)return true;
+ if(e.yon=='SAT'){if(e.miktar>(portfel[o.kod]||{adet:0}).adet*f)return true;balans+=e.miktar*.999}
+ icra(o,e.yon,e.miktar,f,'Limit');son='✅ Limit icra olundu: '+e.yon+' '+e.kod+' '+para(e.miktar);return false});kaydet()}
+function kart(o,i,s){let e=etki[o.kod]||0;
+ return '<div onclick="otelAc('+O.indexOf(o)+')" class="glass '+(o==secilen?'hot':'')+'" style="display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:14px;margin-bottom:7px">'
+ +'<span onclick="favToggle(\''+o.kod+'\',event)" style="color:'+(fav.includes(o.kod)?'#FFD700':'#666')+'">★</span>'
  +'<img src="'+o.img+'" style="width:42px;height:42px;border-radius:50%;object-fit:cover">'
- +'<div style="flex:1;min-width:0"><b style="font-size:14px">'+o.name+'</b>'+sahip+'<br><span style="color:#aaa;font-size:11px">'+o.kod+' • '+o.bolge+'</span></div>'
- +'<div style="text-align:right;min-width:76px"><span style="color:#999;font-size:10px">Market Cap</span><br><b style="font-size:13px">₺'+mcap(o)+'M</b></div>'
- +'<div style="text-align:right;min-width:76px"><span style="color:#999;font-size:10px">Bahşiş</span><br><b>₺'+fiyat(o,s)+'</b></div>'
- +'<span style="background:'+(o.deg>=0?'#16a34a':'#dc2626')+';padding:7px 0;width:72px;text-align:center;border-radius:8px;font-weight:bold;font-size:12px">'+(o.deg>=0?'+':'')+o.deg.toFixed(2)+'%</span>'
- +'</div>';
-}
-function compareKart(o,s,galip){
- return '<div class="glass" style="flex:1;border-radius:16px;overflow:hidden;text-align:center;'+(galip?'border:2px solid #ec4899':'')+'"><img src="'+o.img+'" style="width:100%;height:90px;object-fit:cover"><div style="padding:11px"><div style="font-size:24px">'+(galip?'🏆':'🏨')+'</div><b>'+o.name+'</b><br><span style="color:#aaa;font-size:12px">'+o.kod+' • '+o.bolge+'</span><hr style="border-color:#4c1d95">💰 Bahşiş<br><b style="font-size:20px">₺ '+fiyat(o,s)+'</b><br><span style="color:'+(o.deg>=0?'#4ade80':'#fb7185')+'">'+(o.deg>=0?'▲':'▼')+' '+Math.abs(o.deg).toFixed(2)+'%</span><br><b class="pink" style="font-size:17px">₺ '+mcap(o)+'M</b><br><span style="color:#aaa;font-size:12px">Market Cap</span></div></div>';
-}
-function topSatir(o,renk){
- return '<div onclick="otelAc('+oteller.indexOf(o)+')" style="display:flex;align-items:center;gap:8px;margin-top:11px;cursor:pointer"><img src="'+o.img+'" style="width:42px;height:42px;border-radius:50%;object-fit:cover"><div style="flex:1;min-width:0"><b style="font-size:12px">'+o.name.toUpperCase()+'</b><br><span style="color:#bbb;font-size:11px">'+o.bolge+'</span></div><b style="color:'+renk+';font-size:13px">'+(o.deg>=0?'+':'')+o.deg.toFixed(2)+'%</b></div>';
-}
-function ciz(){
- let q=document.getElementById('search').value.toLowerCase(),s=seansBul();
+ +'<div style="flex:1;min-width:0"><b>'+o.kod+'<span style="color:#999;font-size:11px">/TRY</span></b>'+(portfel[o.kod]?' <span style="color:#4ade80;font-size:11px">● Hesabda</span>':'')
+ +'<br><span style="color:#aaa;font-size:11px">'+o.name+' • Həcm ₺'+hecim(o).toFixed(1)+'M'+(e>.1?' • <span style="color:#4ade80">Yatırım +'+e.toFixed(1)+'%</span>':'')+'</span></div>'
+ +'<div style="text-align:right;min-width:70px"><span style="color:#999;font-size:10px">Market Cap</span><br><b style="font-size:13px">₺'+mcap(o).toFixed(1)+'M</b></div>'
+ +'<div style="text-align:right;min-width:72px"><b>₺'+fiyat(o,s).toFixed(2)+'</b><br><span style="color:#999;font-size:10px">'+o.bolge+'</span></div>'
+ +'<span style="background:'+(o.deg>=0?'#16a34a':'#dc2626')+';padding:7px 0;width:72px;text-align:center;border-radius:8px;font-weight:bold;font-size:12px">'+(o.deg>=0?'+':'')+o.deg.toFixed(2)+'%</span></div>'}
+function topSatir(o,r){return '<div onclick="otelAc('+O.indexOf(o)+')" style="display:flex;align-items:center;gap:8px;margin-top:11px"><img src="'+o.img+'" style="width:42px;height:42px;border-radius:50%;object-fit:cover"><div style="flex:1"><b style="font-size:12px">'+o.kod+'/TRY</b><br><span style="color:#bbb;font-size:11px">'+o.name+'</span></div><b style="color:'+r+'">'+(o.deg>=0?'+':'')+o.deg.toFixed(2)+'%</b></div>'}
+function puan(o,e){return Math.max(4.5,Math.min(9.8,(o.base-850)/75+e)).toFixed(1)}
+function satir(ad,p){return '<div style="display:flex;justify-content:space-between"><span>'+ad+'</span><b class="pink">'+p+' / 10</b></div><div class="bar"><div style="width:'+p*10+'%"></div></div>'}
+function ciz(){let s=seans(),q=$('search').value.toLowerCase();$('son').innerText=son;
  let pDeger=0,pHtml='';
- Object.keys(portfel).forEach(k=>{
-  let o=oteller.find(x=>x.kod==k);if(!o)return;
-  let p=portfel[k],d=p.adet*fiyatNum(o,s),qazanc=d-p.xerc;pDeger+=d;
-  let renk=qazanc>=0?'#4ade80':'#fb7185';
-  pHtml+='<div onclick="otelAc('+oteller.indexOf(o)+')" class="glass" style="display:flex;align-items:center;gap:10px;padding:11px;border-radius:14px;margin-bottom:8px;cursor:pointer">'
-  +'<img src="'+o.img+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover">'
-  +'<div style="flex:1;min-width:0"><b>'+o.name+'</b><br><span style="color:#aaa;font-size:11px">'+o.kod+' • Aldığın: '+para(p.xerc)+'</span></div>'
-  +'<div style="text-align:right"><b>'+para(d)+'</b><br><span style="color:'+renk+';font-size:12px">'+(qazanc>=0?'+':'')+para(qazanc)+'</span></div></div>';
- });
- if(!pHtml)pHtml='<div class="glass" style="padding:16px;border-radius:14px;text-align:center;color:#bbb">Hələ spot mal almamısan<br><span style="font-size:12px">Otelə vur, AL bas, burda görünəcək</span></div>';
- document.getElementById('hesabYarat').style.display=hesab?'none':'block';
- document.getElementById('hesabInfo').style.display=hesab?'block':'none';
- document.getElementById('hesabAd').innerText=hesab?'👤 '+hesab.ad+' • Demo Balans':'👤 Hesab yarat';
- if(hesab){document.getElementById('hAd').innerText=hesab.ad;document.getElementById('hEmail').innerText=hesab.email}
- document.querySelectorAll('.demoBtn').forEach(b=>{
-  b.disabled=demoVerildi;
-  b.innerHTML=demoVerildi?'✅ Demo yatırılıb<br><span style="font-size:11px">1 dəfə verildi</span>':'+ Demo Yatır<br><span style="font-size:11px">₺10.000 • 1 dəfə</span>';
- });
- document.getElementById('demoQeyd').innerText=demoVerildi?'Demo cəmi 1 dəfə verilir, artıq almısan':'Demo hələ verilməyib';
- document.getElementById('balans').innerText=para(balans);
- document.getElementById('portfelDeger').innerText='Portfel: '+para(pDeger)+' • Ümumi: '+para(balans+pDeger);
- document.getElementById('hBalans').innerText=para(balans);
- document.getElementById('hPortfel').innerText=para(pDeger);
- document.getElementById('hToplam').innerText=para(balans+pDeger);
- document.getElementById('hesabPortfel').innerHTML=pHtml;
- document.getElementById('bazar').innerHTML=s.acik?'● Birja: Açıq':'● Birja: Bağlı';
- document.getElementById('bazar').style.color=s.acik?'#4ade80':'#fb7185';
- let tick='<span style="background:rgba(236,72,153,.18);color:#f9a8d4;padding:4px 10px;border-radius:8px;font-weight:bold">● CANLI</span> &nbsp; '+oteller.slice(0,14).map(o=>'<b>'+o.kod+'</b> <span style="color:'+(o.deg>=0?'#4ade80':'#fb7185')+'">'+(o.deg>=0?'+':'')+o.deg.toFixed(2)+'%</span> &nbsp;&nbsp; ').join('');
- document.getElementById('ticker').innerHTML=tick+tick;
- document.getElementById('seans').innerHTML='<b style="color:'+(s.acik?'#4ade80':'#e879f9')+'">● '+s.ad+'</b><br><span style="font-size:11px;color:#aaa">Bahşişler CANLI oynuyor • Her 3 saniyede güncelleniyor</span><br><button onclick="saatToggle()" style="background:transparent;border:1.5px solid #ec4899;color:#ec4899;padding:6px 14px;border-radius:30px;font-weight:bold;cursor:pointer;margin-top:7px">Servis Saatları ›</button>'+(saatAcik?'<div style="text-align:left;margin-top:10px;line-height:1.8;font-size:13px">🍳 Kahvaltı <b style="float:right">06:00-11:00</b><br>🍽️ Öğle <b style="float:right">12:30-15:00</b><br>🌙 Akşam <b style="float:right">18:30-21:00</b><br>🌃 Gece <b style="float:right">23:00-01:00</b></div>':'');
- if(detayOtel){
-  let o=detayOtel,i=oteller.indexOf(o);
-  let p=portfel[o.kod]||{adet:0,xerc:0},deger=p.adet*fiyatNum(o,s);
-  let eskiMiktar=document.getElementById('miktar')?document.getElementById('miktar').value:'1000';
-  document.getElementById('detay').innerHTML='<div class="glass hotkart" style="border-radius:18px;overflow:hidden"><img src="'+o.img+'" style="width:100%;height:210px;object-fit:cover"><div style="padding:16px">'
-  +'<div style="display:flex;justify-content:space-between;align-items:center"><div><h2 style="margin:0" class="pink">'+o.name+'</h2><span style="color:#aaa">📍 '+o.bolge+', Antalya • '+o.kod+'/TRY</span><br><span style="color:#FFD700">★★★★★</span></div>'
-  +'<span style="background:rgba(20,83,45,.75);color:'+(o.deg>=0?'#4ade80':'#fb7185')+';padding:7px 13px;border-radius:12px;font-weight:bold">'+(o.deg>=0?'+':'')+o.deg.toFixed(2)+'% ↗</span></div>'
-  +'<div style="text-align:center;margin-top:12px"><span style="color:#bbb;font-size:12px">Bahşiş Qiyməti</span><br><b style="font-size:30px">₺ '+fiyat(o,s)+'</b><br><span class="pink" style="font-weight:bold">₺ '+mcap(o)+'M</span> <span style="color:#aaa;font-size:12px">Market Cap</span><br><br>'+mumQrafik(o,340,150)+'</div>'
-  +'<div class="glass" style="border-radius:14px;padding:13px;margin-top:13px"><b>📊 Spot</b> <span style="color:#aaa;font-size:12px">Demo</span>'
-  +'<div style="display:flex;justify-content:space-between;margin-top:9px;font-size:13px"><span>Balansın</span><b>'+para(balans)+'</b></div>'
-  +'<div style="display:flex;justify-content:space-between;margin-top:5px;font-size:13px"><span>Hesabında var</span><b style="color:#4ade80">'+para(deger)+'</b></div>'
-  +'<input id="miktar" type="number" value="'+eskiMiktar+'" placeholder="Məbləğ ₺">'
-  +'<div style="display:flex;gap:7px;margin-top:8px">'
-  +[500,1000,2500,5000].map(x=>'<button onclick="document.getElementById(\'miktar\').value='+x+'" class="glass" style="flex:1;color:#fff;padding:8px;border-radius:10px">₺'+x+'</button>').join('')
-  +'</div><div style="display:flex;gap:10px;margin-top:11px"><button class="al" onclick="al()">AL</button><button class="sat" onclick="sat()">SAT</button></div></div>'
-  +'<hr style="border-color:#4c1d95;margin:15px 0">'
-  +satir('🏠 Lojman',puan(o,0.4+rnd(i+11)*0.8))+satir('💰 Bahşiş',puan(o,0.8))+satir('👥 Misafir Kalitesi',puan(o,0.6+rnd(i+22)*0.7))+satir('🍽️ Kantin',puan(o,0.1+rnd(i+33)*0.9))+satir('🛎️ Servis',puan(o,0.5+rnd(i+44)*0.7))
-  +'<p style="color:#888;font-size:11px;text-align:center">* Demo puldur, real deyil • Puanlar tahminidir</p></div></div>';
-
-  // BOYUK QRAFIK EKRANI
-  let mum=mumlarTF(o,aktifTF),son=mum[mum.length-1];
-  let deyisim=(son.b-mum[0].a)/mum[0].a*100;
-  document.getElementById('qrafikEkran').innerHTML='<div class="glass hotkart" style="border-radius:18px;padding:15px">'
-  +'<div style="display:flex;align-items:center;gap:10px"><img src="'+o.img+'" style="width:46px;height:46px;border-radius:50%;object-fit:cover">'
-  +'<div style="flex:1"><b style="font-size:17px">'+o.kod+'/TRY</b><br><span style="color:#aaa;font-size:12px">'+o.name+'</span></div>'
-  +'<div style="text-align:right"><b style="font-size:20px">₺'+fiyat(o,s)+'</b><br><span style="color:'+(deyisim>=0?'#4ade80':'#fb7185')+';font-size:12px">'+(deyisim>=0?'+':'')+deyisim.toFixed(2)+'% ('+tfYazi(aktifTF)+')</span></div></div>'
-  +'<div style="display:flex;gap:5px;margin:13px 0">'
-  +TFler.map(t=>'<button class="tf '+(t[0]==aktifTF?'aktif':'')+'" onclick="tfSec('+t[0]+')">'+t[1]+'</button>').join('')
-  +'</div>'
-  +mumSVG(mum,360,380)
-  +'<div style="display:flex;justify-content:space-between;font-size:10px;color:#999;margin-top:5px"><span>'+tarixYazi(mum[0].t,aktifTF)+'</span><span>🕯️ '+tfYazi(aktifTF)+' mumları</span><span>'+tarixYazi(son.t,aktifTF)+'</span></div>'
-  +'<div style="display:flex;justify-content:space-between;margin-top:13px;font-size:12px;color:#bbb;text-align:center">'
-  +'<span>Açılış<br><b style="color:#fff">₺'+son.a.toFixed(2)+'</b></span>'
-  +'<span>Ən yüksək<br><b style="color:#4ade80">₺'+son.y.toFixed(2)+'</b></span>'
-  +'<span>Ən aşağı<br><b style="color:#fb7185">₺'+son.s.toFixed(2)+'</b></span>'
-  +'<span>Bağlanış<br><b style="color:#fff">₺'+son.b.toFixed(2)+'</b></span></div>'
-  +'<div style="display:flex;gap:10px;margin-top:14px"><button class="al" onclick="sayfa(\'detay\')">AL</button><button class="sat" onclick="sayfa(\'detay\')">SAT</button></div>'
-  +'</div>';
- }
- let sirali=[...oteller].sort((a,b)=>b.deg-a.deg);
- document.getElementById('artan').innerHTML=sirali.slice(0,3).map(o=>topSatir(o,'#22ff88')).join('');
- document.getElementById('dusen').innerHTML=sirali.slice(-3).reverse().map(o=>topSatir(o,'#ff3355')).join('');
- document.getElementById('gainers').innerHTML=sirali.slice(0,5).map((o,i)=>kart(o,i+1,s)).join('');
- document.getElementById('losers').innerHTML=sirali.slice(-5).reverse().map((o,i)=>kart(o,i+1,s)).join('');
- let o1=oteller[document.getElementById('otel1').value||0],o2=oteller[document.getElementById('otel2').value||1];
- document.getElementById('compareSonuc').innerHTML='<div style="display:flex;gap:10px">'+compareKart(o1,s,fiyatNum(o1,s)>fiyatNum(o2,s))+compareKart(o2,s,fiyatNum(o2,s)>fiyatNum(o1,s))+'</div>';
- let liste=[...oteller];liste.splice(liste.indexOf(secilen),1);liste.splice(yer5,0,secilen);
+ Object.keys(portfel).forEach(k=>{let o=O.find(x=>x.kod==k);if(!o)return;let p=portfel[k],d=p.adet*fiyat(o,s),qz=d-p.xerc;pDeger+=d;
+  pHtml+='<div onclick="otelAc('+O.indexOf(o)+')" class="glass" style="display:flex;gap:10px;align-items:center;padding:11px;border-radius:14px;margin-bottom:8px"><img src="'+o.img+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover"><div style="flex:1"><b>'+o.kod+'/TRY</b><br><span style="color:#aaa;font-size:11px">'+o.name+' • Aldığın '+para(p.xerc)+'</span></div><div style="text-align:right"><b>'+para(d)+'</b><br><span style="color:'+(qz>=0?'#4ade80':'#fb7185')+'">'+(qz>=0?'+':'')+para(qz)+'</span></div></div>'});
+ $('hesabPortfel').innerHTML=pHtml||'<div class="glass" style="padding:14px;border-radius:14px;text-align:center;color:#bbb">Spot aktivin yoxdur</div>';
+ $('acikEmirler').innerHTML=emirler.map(e=>'<div class="glass" style="display:flex;gap:10px;align-items:center;padding:11px;border-radius:14px;margin-bottom:8px"><span style="background:'+(e.yon=='AL'?'#16a34a':'#dc2626')+';padding:5px 10px;border-radius:8px;font-weight:bold">'+e.yon+'</span><div style="flex:1"><b>'+e.kod+'/TRY</b> Limit<br><span style="color:#aaa;font-size:11px">'+para(e.miktar)+' @ ₺'+e.limit+'</span></div><button onclick="emirLegv('+e.id+')" style="background:none;border:1px solid #fb7185;color:#fb7185;padding:7px 12px;border-radius:10px">Ləğv et</button></div>').join('')||'<div class="glass" style="padding:14px;border-radius:14px;text-align:center;color:#bbb">Açıq əmr yoxdur</div>';
+ $('islemler').innerHTML=islemler.slice(0,10).map(x=>'<div class="glass" style="display:flex;gap:10px;padding:10px;border-radius:14px;margin-bottom:7px"><b style="color:'+(x.yon=='AL'?'#4ade80':'#fb7185')+'">'+x.yon+'</b><div style="flex:1"><b>'+x.kod+'/TRY</b> <span style="color:#aaa;font-size:11px">'+x.tip+' • '+x.tarix+'</span></div><div style="text-align:right"><b>'+para(x.miktar)+'</b><br><span style="color:#aaa;font-size:11px">@ ₺'+(+x.qiymet).toFixed(2)+'</span></div></div>').join('')||'<div class="glass" style="padding:14px;border-radius:14px;text-align:center;color:#bbb">Əməliyyat yoxdur</div>';
+ $('hesabYarat').style.display=hesab?'none':'block';$('hesabInfo').style.display=hesab?'block':'none';
+ $('hesabAd').innerText=hesab?'👤 '+hesab.ad+' • Demo Balans':'👤 Hesab yarat';
+ if(hesab){$('hAd').innerText=hesab.ad;$('hEmail').innerText=hesab.email}
+ document.querySelectorAll('.demo').forEach(b=>{b.disabled=demoVerildi;b.innerHTML=demoVerildi?'✅ Demo yatırılıb<br><span style="font-size:11px">1 dəfə verildi</span>':'+ Demo Yatır<br><span style="font-size:11px">₺10.000 • 1 dəfə</span>'});
+ $('demoQeyd').innerText=demoVerildi?'Demo cəmi 1 dəfə verilir':'Demo hələ verilməyib';
+ $('balans').innerText=para(balans);$('portfelDeger').innerText='Portfel '+para(pDeger)+' • Ümumi '+para(balans+pDeger);
+ $('hBalans').innerText=para(balans);$('hPortfel').innerText=para(pDeger);$('hToplam').innerText=para(balans+pDeger);
+ $('bazar').innerText=s.acik?'● Birja: Açıq':'● Birja: Bağlı';$('bazar').style.color=s.acik?'#4ade80':'#fb7185';
+ let tick='<b class="pink">● CANLI</b> &nbsp;'+O.slice(0,14).map(o=>'<b>'+o.kod+'/TRY</b> ₺'+fiyat(o,s).toFixed(2)+' <span style="color:'+(o.deg>=0?'#4ade80':'#fb7185')+'">'+(o.deg>=0?'+':'')+o.deg.toFixed(2)+'%</span> &nbsp;&nbsp;').join('');
+ $('ticker').innerHTML=tick+tick;
+ $('seans').innerHTML='<b style="color:'+(s.acik?'#4ade80':'#e879f9')+'">● '+s.ad+'</b><br><span style="font-size:11px;color:#aaa">Qiymətlər canlı oynayır</span>';
+ if(detayOtel){let o=detayOtel,i=O.indexOf(o),mum24=mumlar(o,60).slice(-24);
+  let yuk=Math.max(...mum24.map(m=>m.y)),asa=Math.min(...mum24.map(m=>m.s));
+  let deger=(portfel[o.kod]||{adet:0}).adet*fiyat(o,s);
+  let eskiM=$('miktar')?$('miktar').value:1000,eskiT=$('emirTip')?$('emirTip').value:'market',eskiL=$('limitQiymet')?$('limitQiymet').value:fiyat(o,s).toFixed(2);
+  let mum=mumlar(o,1440);
+  $('detay').innerHTML='<div class="glass hot" style="border-radius:18px;overflow:hidden"><img src="'+o.img+'" style="width:100%;height:210px;object-fit:cover"><div style="padding:16px">'
+  +'<div style="display:flex;justify-content:space-between"><div><h2 style="margin:0" class="pink">'+o.kod+'/TRY</h2><span style="color:#aaa">'+o.name+' • 📍 '+o.bolge+'</span><br><span style="color:#FFD700">★★★★★</span></div>'
+  +'<span style="background:rgba(20,83,45,.75);color:'+(o.deg>=0?'#4ade80':'#fb7185')+';padding:7px 13px;border-radius:12px;font-weight:bold;height:fit-content">'+(o.deg>=0?'+':'')+o.deg.toFixed(2)+'%</span></div>'
+  +'<div style="text-align:center;margin-top:12px"><span style="color:#bbb;font-size:12px">Son Qiymət</span><br><b style="font-size:30px">₺'+fiyat(o,s).toFixed(2)+'</b><br><span class="pink"><b>₺'+mcap(o).toFixed(1)+'M</b></span> <span style="color:#aaa;font-size:12px">Market Cap</span>'
+  +((etki[o.kod]||0)>.1?'<br><span style="color:#4ade80;font-size:12px">📈 Yatırımla +'+etki[o.kod].toFixed(2)+'% artıb</span>':'')
+  +'<div style="display:flex;justify-content:space-between;margin-top:12px;font-size:11px;color:#bbb"><span>24s Yüksək<br><b style="color:#4ade80">₺'+yuk.toFixed(2)+'</b></span><span>24s Aşağı<br><b style="color:#fb7185">₺'+asa.toFixed(2)+'</b></span><span>24s Həcm<br><b style="color:#fff">₺'+hecim(o).toFixed(1)+'M</b></span></div><br>'
+  +'<div onclick="sayfa(\'qrafik\')" style="cursor:pointer">'+mumSVG(mum,340,150)+'<div style="display:flex;justify-content:space-between;font-size:10px;color:#999"><span>'+tarix(mum[0].t,1440)+'</span><span class="pink">🕯️ Böyütmək üçün vur ›</span><span>'+tarix(mum[mum.length-1].t,1440)+'</span></div></div></div>'
+  +'<div class="glass" style="border-radius:14px;padding:13px;margin-top:13px"><b>📊 Spot</b> <span style="color:#aaa;font-size:12px">Komissiya 0.1%</span>'
+  +'<div style="display:flex;justify-content:space-between;margin-top:9px"><span>TRY Balans</span><b>'+para(balans)+'</b></div>'
+  +'<div style="display:flex;justify-content:space-between;margin-top:5px"><span>'+o.kod+' Aktivin</span><b style="color:#4ade80">'+para(deger)+'</b></div>'
+  +'<div style="display:flex;gap:8px;margin-top:10px"><select id="emirTip" onchange="ciz()" style="flex:1"><option value="market" '+(eskiT=='market'?'selected':'')+'>Market</option><option value="limit" '+(eskiT=='limit'?'selected':'')+'>Limit</option></select>'
+  +'<input id="limitQiymet" type="number" value="'+eskiL+'" style="flex:1;'+(eskiT=='limit'?'':'opacity:.4')+'"></div>'
+  +'<input id="miktar" type="number" value="'+eskiM+'" style="width:100%;margin-top:9px">'
+  +'<div style="display:flex;gap:7px;margin-top:8px">'+[25,50,75,100].map(x=>'<button onclick="document.getElementById(\'miktar\').value=Math.floor('+balans+'*'+x+'/100)" class="glass" style="flex:1;color:#fff;padding:8px;border-radius:10px">'+x+'%</button>').join('')+'</div>'
+  +'<div style="display:flex;gap:10px;margin-top:11px"><button class="al" onclick="alSat(\'AL\')">AL</button><button class="sat" onclick="alSat(\'SAT\')">SAT</button></div></div>'
+  +tahta(o,s)+'<hr style="border-color:#4c1d95;margin:15px 0">'
+  +satir('🏠 Lojman',puan(o,.4+rnd(i+11)*.8))+satir('💰 Bahşiş',puan(o,.8))+satir('👥 Misafir',puan(o,.6+rnd(i+22)*.7))+satir('🍽️ Kantin',puan(o,.1+rnd(i+33)*.9))+satir('🛎️ Servis',puan(o,.5+rnd(i+44)*.7))
+  +'</div></div>';
+  let m2=mumlar(o,aktifTF),sonM=m2[m2.length-1],dey=(sonM.b-m2[0].a)/m2[0].a*100;
+  $('qrafikEkran').innerHTML='<div class="glass hot" style="border-radius:18px;padding:15px">'
+  +'<div style="display:flex;gap:10px;align-items:center"><img src="'+o.img+'" style="width:46px;height:46px;border-radius:50%;object-fit:cover"><div style="flex:1"><b>'+o.kod+'/TRY</b><br><span style="color:#aaa;font-size:12px">'+o.name+'</span></div>'
+  +'<div style="text-align:right"><b style="font-size:20px">₺'+fiyat(o,s).toFixed(2)+'</b><br><span style="color:'+(dey>=0?'#4ade80':'#fb7185')+'">'+(dey>=0?'+':'')+dey.toFixed(2)+'%</span></div></div>'
+  +'<div style="display:flex;gap:5px;margin:13px 0">'+TF.map(t=>'<button class="tf '+(t[0]==aktifTF?'aktif':'')+'" onclick="aktifTF='+t[0]+';ciz()">'+t[1]+'</button>').join('')+'</div>'
+  +mumSVG(m2,360,380)
+  +'<div style="display:flex;justify-content:space-between;font-size:10px;color:#999"><span>'+tarix(m2[0].t,aktifTF)+'</span><span>🕯️ Mumlar</span><span>'+tarix(sonM.t,aktifTF)+'</span></div>'
+  +'<div style="display:flex;justify-content:space-between;margin-top:13px;font-size:12px;color:#bbb;text-align:center"><span>Açılış<br><b style="color:#fff">₺'+sonM.a.toFixed(2)+'</b></span><span>Yüksək<br><b style="color:#4ade80">₺'+sonM.y.toFixed(2)+'</b></span><span>Aşağı<br><b style="color:#fb7185">₺'+sonM.s.toFixed(2)+'</b></span><span>Bağlanış<br><b style="color:#fff">₺'+sonM.b.toFixed(2)+'</b></span></div>'
+  +tahta(o,s)+'<div style="display:flex;gap:10px;margin-top:14px"><button class="al" onclick="sayfa(\'detay\')">AL</button><button class="sat" onclick="sayfa(\'detay\')">SAT</button></div></div>'}
+ let sirali=[...O].sort((a,b)=>b.deg-a.deg);
+ $('artan').innerHTML=sirali.slice(0,3).map(o=>topSatir(o,'#22ff88')).join('');
+ $('dusen').innerHTML=sirali.slice(-3).reverse().map(o=>topSatir(o,'#ff3355')).join('');
+ $('gainers').innerHTML=sirali.slice(0,5).map((o,i)=>kart(o,i+1,s)).join('');
+ $('losers').innerHTML=sirali.slice(-5).reverse().map((o,i)=>kart(o,i+1,s)).join('');
+ let o1=O[$('otel1').value||0],o2=O[$('otel2').value||1];
+ let comp=o=>'<div class="glass" style="flex:1;border-radius:16px;overflow:hidden;text-align:center"><img src="'+o.img+'" style="width:100%;height:90px;object-fit:cover"><div style="padding:11px"><b>'+o.kod+'/TRY</b><br><span style="color:#aaa;font-size:12px">'+o.name+'</span><br><br><b style="font-size:20px">₺'+fiyat(o,s).toFixed(2)+'</b><br><span style="color:'+(o.deg>=0?'#4ade80':'#fb7185')+'">'+o.deg.toFixed(2)+'%</span><br><b class="pink">₺'+mcap(o).toFixed(1)+'M</b></div></div>';
+ $('compareSonuc').innerHTML='<div style="display:flex;gap:10px">'+comp(o1)+comp(o2)+'</div>';
+ let liste=[...O];liste.splice(liste.indexOf(secilen),1);liste.splice(yer5,0,secilen);
+ let sir=$('siralama').value;
+ if(sir=='q')liste.sort((a,b)=>fiyat(b,s)-fiyat(a,s));
+ if(sir=='f')liste.sort((a,b)=>b.deg-a.deg);
+ if(sir=='m')liste.sort((a,b)=>mcap(b)-mcap(a));
+ if(sir=='h')liste.sort((a,b)=>hecim(b)-hecim(a));
  let html='',i=0;
- liste.forEach(o=>{
-  if(aktifFiltre!='All'&&o.bolge!=aktifFiltre)return;
-  if(!o.name.toLowerCase().includes(q))return;i++;
-  html+=kart(o,i,s);
- });
- document.getElementById('liste').innerHTML=html;
-}
-let secenek=oteller.map((o,i)=>'<option value="'+i+'">'+o.name+'</option>').join('');
-document.getElementById('otel1').innerHTML=secenek;
-document.getElementById('otel2').innerHTML=secenek;
-document.getElementById('otel2').value=1;
-setInterval(()=>{let s=seansBul();oteller.forEach(o=>{
- if(o==secilen)o.deg=Math.min(85,o.deg+Math.random()*0.25*s.hiz);
- else o.deg=Math.max(-12,Math.min(18,o.deg+(Math.random()*1.6-0.8)*s.hiz));
-});ciz()},3000);
+ liste.forEach(o=>{if(filtreAktif=='Fav'&&!fav.includes(o.kod))return;
+  if(filtreAktif!='All'&&filtreAktif!='Fav'&&o.bolge!=filtreAktif)return;
+  if(!(o.name+' '+o.kod).toLowerCase().includes(q))return;html+=kart(o,++i,s)});
+ $('liste').innerHTML=html||'<div class="glass" style="padding:16px;border-radius:14px;text-align:center;color:#bbb">Heç nə tapılmadı</div>'}
+$('filtreler').innerHTML=['All','Fav','Belek','Lara','Kemer','Side','Antalya'].map((f,i)=>'<button onclick="filtre(\''+f+'\',this)" class="glass" style="color:#fff;padding:7px 14px;border-radius:20px;'+(i==0?'background:linear-gradient(135deg,#7c3aed,#ec4899);font-weight:bold':'')+'">'+(f=='All'?'Hamısı':f=='Fav'?'⭐ Favorit':f)+'</button>').join('');
+let sec=O.map((o,i)=>'<option value="'+i+'">'+o.name+'</option>').join('');
+$('otel1').innerHTML=sec;$('otel2').innerHTML=sec;$('otel2').value=1;
+setInterval(()=>{let s=seans();
+ O.forEach(o=>o.deg=o==secilen?Math.min(85,o.deg+Math.random()*.25*s.hiz):Math.max(-12,Math.min(18,o.deg+(Math.random()*1.6-.8)*s.hiz)));
+ if(Math.random()<.35){let o=O[Math.floor(Math.random()*O.length)],m=Math.round(500+Math.random()*4500),a=yatirim(o,m,Math.random()<.8?1:-1);
+  son=(a>=0?'📈 Birisi ':'📉 Birisi ')+o.name+' '+para(m)+(a>=0?' yatırdı +':' satdı ')+a.toFixed(2)+'%'}
+ emirYoxla();ciz()},3000);
 ciz();
-</script>
-</body>
-</html>
+</script></body></html>
