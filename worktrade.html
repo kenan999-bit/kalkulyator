@@ -3,138 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hotels - Canlı Bahşiş Borsası</title>
+<title>ONE MILLION IDEA GROUP</title>
+<style>
+body{background:#fff;color:#111;font-family:Arial;margin:0;padding:15px;text-align:center}
+h1{color:#0b1e3a} .gold{color:#b8860b}
+#servisBox{border:2px solid #16a34a;border-radius:20px;padding:20px;max-width:420px;margin:15px auto}
+#servisBox button{background:#fff;border:1.5px solid #16a34a;color:#16a34a;padding:8px 18px;border-radius:30px;font-weight:bold;cursor:pointer}
+#saatlar{display:none;margin-top:15px;text-align:left;line-height:1.9}
+#saatlar b{float:right}
+.otel{border:1px solid #ddd;border-radius:15px;padding:15px;margin:10px auto;max-width:420px;text-align:left}
+.otel b{font-size:18px}.yeni{color:#16a34a;font-weight:bold}
+</style>
 </head>
-<body style="margin:0;background:#0b1220;color:#fff;font-family:Arial">
-<div style="max-width:560px;margin:0 auto;padding:12px">
+<body>
 
-<div style="display:flex;gap:10px">
-<div style="flex:1;background:#2b5cff;text-align:center;padding:14px;border-radius:14px;font-weight:900">🏨 HOTELS</div>
-<div style="flex:1;background:#1a2338;text-align:center;padding:14px;border-radius:14px;font-weight:900;color:#ccc">⚖️ COMPARE</div>
+<h1>ONE MILLION <span class="gold">IDEA</span></h1>
+<p>GROUP</p>
+
+<div id="servisBox">
+<div style="font-size:28px">🌙</div>
+<h3 style="color:#16a34a">SERVİS KAPALI</h3>
+<p style="color:#666">Şu an kapalıyız. Mesajınızı bırakın, açılışta ilk size dönüş yapalım.</p>
+<p>🕐 Açılış <b>09:00</b> • Kapanış <b>18:00</b></p>
+<button onclick="let s=document.getElementById('saatlar');s.style.display=s.style.display=='block'?'none':'block'">Servis Saatları ›</button>
+<div id="saatlar">
+Pazartesi - Cuma <b>09:00 - 18:00</b><br>
+Cumartesi <b>10:00 - 16:00</b><br>
+Pazar <b style="color:red">Kapalı</b>
+</div>
 </div>
 
-<div id="seans" style="background:#111a2e;border:1px solid #25D366;padding:12px;border-radius:12px;margin-top:12px;text-align:center"></div>
-
-<div style="display:flex;gap:10px;margin-top:12px">
-<div style="flex:1;background:#1a2338;padding:14px;border-radius:14px">
-<b>🚀 En Çok Artanlar</b><br><br><div id="artan"></div>
-</div>
-<div style="flex:1;background:#1a2338;padding:14px;border-radius:14px">
-<b>📉 En Çok Düşenler</b><br><br><div id="dusen"></div>
-</div>
-</div>
-
-<select id="dept" onchange="ciz()" style="width:100%;padding:14px;border-radius:12px;background:#1a2338;color:#fff;border:0;margin-top:14px;font-size:15px">
-<option value="FB">💼 Departman: Garson (F&B - Genel)</option>
-<option value="Garson">💼 Departman: Garson / Servis</option>
-<option value="Barmen">🍹 Departman: Barmen</option>
-<option value="Housekeeping">🧹 Departman: Housekeeping</option>
-<option value="Resepsiyon">🛎️ Departman: Resepsiyon</option>
-<option value="Mutfak">👨‍🍳 Departman: Mutfak</option>
-</select>
-
-<input id="search" oninput="ciz()" placeholder="🔍 Otel ara..." style="width:100%;padding:14px;border-radius:12px;background:#1a2338;color:#fff;border:0;margin-top:12px;box-sizing:border-box">
-
-<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-<button onclick="filtre('All',this)" style="background:#2b5cff;color:#fff;border:0;padding:9px 16px;border-radius:20px">All</button>
-<button onclick="filtre('Fav',this)" style="background:#1a2338;color:#fff;border:0;padding:9px 16px;border-radius:20px">❤️ Favoriler</button>
-<button onclick="filtre('Hiring',this)" style="background:#1a2338;color:#fff;border:0;padding:9px 16px;border-radius:20px">📣 İşe Alıyor</button>
-<button onclick="filtre('Belek',this)" style="background:#1a2338;color:#fff;border:0;padding:9px 16px;border-radius:20px">Belek</button>
-<button onclick="filtre('Lara',this)" style="background:#1a2338;color:#fff;border:0;padding:9px 16px;border-radius:20px">Lara</button>
-<button onclick="filtre('Kemer',this)" style="background:#1a2338;color:#fff;border:0;padding:9px 16px;border-radius:20px">Kemer</button>
-<button onclick="filtre('Side',this)" style="background:#1a2338;color:#fff;border:0;padding:9px 16px;border-radius:20px">Side</button>
-<button onclick="filtre('Antalya',this)" style="background:#1a2338;color:#fff;border:0;padding:9px 16px;border-radius:20px">Antalya</button>
-</div>
-
-<div style="display:flex;justify-content:space-between;color:#888;margin:18px 5px 5px"><span>❤️ &nbsp; # &nbsp; Otel</span><span id="baslik">Bahşiş</span></div>
+<h2>🏨 Oteller</h2>
 <div id="liste"></div>
-<p style="text-align:center;color:#555;font-size:11px;margin-top:15px">© 2026 Hotels • Canlı Bahşiş Borsası • 25 Otel • Sıralama Bahşişe Göre</p>
-</div>
 
 <script>
+// OTEL ADLARINI BURDA DEYIS
 let oteller=[
-{name:"Maxx Royal Kemer",kod:"MAXXK",bolge:"Kemer",tip:"Çok yüksek",base:1550,hiring:false,deg:0},
-{name:"Rixos Premium Belek",kod:"RIX",bolge:"Belek",tip:"Çok yüksek",base:1465,hiring:true,deg:0},
-{name:"Maxx Royal Belek",kod:"MAXX",bolge:"Belek",tip:"Çok yüksek",base:1428,hiring:true,deg:0},
-{name:"Regnum Carya",kod:"REG",bolge:"Belek",tip:"Çok yüksek",base:1409,hiring:false,deg:0},
-{name:"Cornelia Diamond",kod:"CORN",bolge:"Belek",tip:"Yüksek",base:1431,hiring:false,deg:0},
-{name:"Akka Antedon",kod:"ANT",bolge:"Beldibi",tip:"Çok yüksek",base:1250,hiring:true,deg:0},
-{name:"Akka Alinda ",kod:"ALIN",bolge:"Kemer",tip:"Orta",base:1020,hiring:true,deg:-1.5},
-{name:"Selectum Luxury",kod:"SEL",bolge:"Belek",tip:"Yüksek",base:1380,hiring:true,deg:0},
-{name:"Barut Hemera",kod:"BAR",bolge:"Side",tip:"Yüksek",base:1240,hiring:false,deg:0},
-{name:"Kaya Palazzo",kod:"KAY",bolge:"Belek",tip:"Yüksek",base:1190,hiring:false,deg:0},
-{name:"Cullinan Belek",kod:"CUL",bolge:"Belek",tip:"Çok yüksek",base:1475,hiring:true,deg:0},
-{name:"Royal Seginus",kod:"ROY",bolge:"Lara",tip:"Yüksek",base:1320,hiring:false,deg:0},
-{name:"Titanic Mardan Palace",kod:"TIT",bolge:"Lara",tip:"Çok yüksek",base:1410,hiring:false,deg:0},
-{name:"Delphin Imperial",kod:"DEL",bolge:"Lara",tip:"Yüksek",base:1290,hiring:true,deg:0},
-{name:"Concorde De Luxe",kod:"CON",bolge:"Lara",tip:"Yüksek",base:1260,hiring:false,deg:0},
-{name:"Liberty Lara",kod:"LIB",bolge:"Lara",tip:"Yüksek",base:1240,hiring:true,deg:0},
-{name:"Sherwood Exclusive Lara",kod:"SHER",bolge:"Lara",tip:"Orta",base:980,hiring:false,deg:0},
-{name:"Voyage Belek",kod:"VOY",bolge:"Belek",tip:"Yüksek",base:1310,hiring:true,deg:0},
-{name:"Papillon Ayscha",kod:"PAP",bolge:"Belek",tip:"Yüksek",base:1280,hiring:false,deg:0},
-{name:"Sueno Deluxe Belek",kod:"SUE",bolge:"Belek",tip:"Yüksek",base:1275,hiring:true,deg:0},
-{name:"Trendy Lara",kod:"TRE",bolge:"Lara",tip:"Orta",base:950,hiring:false,deg:0},
-{name:"Mirage Park Resort",kod:"MIR",bolge:"Kemer",tip:"Yüksek",base:1245,hiring:false,deg:0},
-{name:"Amara Dolce Vita",kod:"AMA",bolge:"Kemer",tip:"Yüksek",base:1220,hiring:false,deg:0},
-{name:"Rixos Sungate",kod:"SUN",bolge:"Kemer",tip:"Yüksek",base:1305,hiring:true,deg:0},
-{name:"Crystal Waterworld",kod:"CRY",bolge:"Belek",tip:"Orta",base:890,hiring:false,deg:0},
+"Otel 1","Otel 2","Otel 3","Otel 4","Otel 5",
+"Otel 6","Otel 7","Otel 8","Otel 9","Otel 10",
+"Otel 11","Otel 12","Otel 13","Otel 14","Otel 15"
 ];
-let aktifFiltre='All';
-let deptName={FB:"Garson (F&B)",Garson:"Garson",Barmen:"Barmen",Housekeeping:"Housekeeping",Resepsiyon:"Resepsiyon",Mutfak:"Mutfak"};
-function seansBul(){
- let h=new Date().getHours()+new Date().getMinutes()/60;
- if(h>=7 && h<11) return {ad:"🍳 KAHVALTI • 07:00-11:00",carpi:1.15,acik:true};
- if(h>=12.5 && h<15) return {ad:"🍽️ ÖĞLE YEMEĞİ • 12:30-15:00",carpi:1.25,acik:true};
- if(h>=18.5 && h<21) return {ad:"🌙 AKŞAM YEMEĞİ • 18:30-21:00",carpi:1.45,acik:true};
- if(h>=23 || h<6) return {ad:"🌃 GECE • 23:00-06:00",carpi:0.85,acik:true};
- return {ad:"⏸️ SERVİS KAPALI • Sıradaki Seans Bekleniyor",carpi:1.0,acik:false};
-}
-function filtre(f,btn){
- aktifFiltre=f;
- btn.parentElement.querySelectorAll('button').forEach(b=>b.style.background='#1a2338');
- btn.style.background='#2b5cff'; ciz();
-}
-function canliHesapla(o,s){ return Math.round(o.base*(1+o.deg/100)*s.carpi); }
-function ciz(){
- let q=document.getElementById('search').value.toLowerCase();
- let d=document.getElementById('dept').value;
- let s=seansBul();
- document.getElementById('seans').innerHTML='<b style="color:'+(s.acik?'#25D366':'#FFD700')+'">● '+s.ad+'</b><br><span style="font-size:12px;color:#aaa">Bahşişler şu an CANLI oynuyor • Her 3 saniyede güncelleniyor</span>';
- document.getElementById('baslik').innerText='Bahşiş '+deptName[d];
- let sirali=[...oteller].sort((a,b)=>b.deg-a.deg);
- let artanHtml='', dusenHtml='';
- sirali.slice(0,3).forEach(o=>{artanHtml+='<div style="display:flex;justify-content:space-between;margin-top:8px"><span>'+o.name.slice(0,12)+'...</span><b style="color:#25D366">▲ '+Math.abs(o.deg).toFixed(2)+'%</b></div>'});
- sirali.slice(-3).reverse().forEach(o=>{dusenHtml+='<div style="display:flex;justify-content:space-between;margin-top:8px"><span>'+o.name.slice(0,12)+'...</span><b style="color:#ff4d4d">▼ '+Math.abs(o.deg).toFixed(2)+'%</b></div>'});
- document.getElementById('artan').innerHTML=artanHtml;
- document.getElementById('dusen').innerHTML=dusenHtml;
 
- // ƏSAS DÜZƏLİŞ: Siyahını canlı bahşişə görə böyükdən kiçiyə sırala
- let siraliListe=[...oteller].sort((a,b)=>canliHesapla(b,s)-canliHesapla(a,s));
- let html=''; let i=0;
- siraliListe.forEach(o=>{
-   if(aktifFiltre!='All' && aktifFiltre!='Fav'){
-     if(aktifFiltre=='Hiring' && !o.hiring) return;
-     if(aktifFiltre!='Hiring' && o.bolge!=aktifFiltre) return;
-   }
-   if(!o.name.toLowerCase().includes(q)) return;
-   i++;
-   let canli=canliHesapla(o,s);
-   let renk=o.deg>=0?'#25D366':'#ff4d4d';
-   let ok=o.deg>=0?'▲':'▼';
-   html+='<div style="display:flex;align-items:center;gap:10px;background:#111a2e;padding:12px;border-radius:12px;margin-bottom:8px"><span>🤍</span><span style="color:#aaa">'+i+'</span><span style="background:#2b5cff;min-width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">'+o.name[0]+'</span><div style="flex:1;min-width:0"><b>'+o.name+' <span style="color:#888;font-weight:400">'+o.kod+'</span></b><br><span style="color:#aaa;font-size:13px">'+o.bolge+' • '+o.tip+'</span> '+(o.hiring?'<span style="background:#25D366;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px;white-space:nowrap">İŞE ALIYOR</span>':'')+'</div><div style="text-align:right;min-width:85px"><b>Bahşiş<br>₺'+canli+'</b><br><span style="color:'+renk+';font-size:12px">'+ok+' '+Math.abs(o.deg).toFixed(2)+'%</span></div></div>';
- });
- document.getElementById('liste').innerHTML=html;
-}
-setInterval(()=>{
- let s=seansBul();
- oteller.forEach(o=>{
-   let oynama = s.acik ? (Math.random()*1.6-0.8) : (Math.random()*0.4-0.2);
-   if(o.name=="Alinda Hotel") oynama = Math.random()*0.8-0.5;
-   o.deg = Math.max(-12, Math.min(18, o.deg + oynama));
- });
- ciz();
-},3000);
-ciz();
+// Heftenin nomresi - her hefte deyisir
+let d=new Date(), heftə=Math.floor(d/604800000);
+
+// Heftəyə gore random secim, her girende eyni qalir
+function random(seed){let x=Math.sin(seed)*10000;return x-Math.floor(x)}
+
+// Random 1 otel sec
+let secilen=Math.floor(random(heftə)*oteller.length);
+let otel=oteller.splice(secilen,1)[0];
+
+// Ilk 5-in icinde random yere qoy (0-4)
+let yer=Math.floor(random(heftə+1)*5);
+oteller.splice(yer,0,otel);
+
+// Ekrana yaz
+document.getElementById('liste').innerHTML=oteller.map((o,i)=>
+`<div class="otel"><b>${i+1}. ${o}</b> ${o==otel?'<span class="yeni">⭐ Bu hafta öne çıkan</span>':''}</div>`
+).join('');
 </script>
 </body>
 </html>
