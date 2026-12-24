@@ -23,7 +23,7 @@ button{cursor:pointer;font-size:13px}
 .sat{background:#dc2626;color:#fff;border:0;padding:13px;border-radius:12px;font-weight:900;flex:1}
 .demo{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:900}
 .demo:disabled{background:#444;color:#999}
-.tf{flex:1;padding:9px 2px;border-radius:10px;background:rgba(30,8,60,.72);border:1px solid rgba(168,85,247,.35);color:#ddd;font-weight:bold;font-size:12px}
+.tf{flex:1;padding:9px 2px;border-radius:10px;background:rgba(30,8,60,.72);border:1px solid rgba(168,85,247,.35);color:#ddd;font-weight:bold;font-size:11px}
 .tf.aktif{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff}
 .bar{height:9px;background:rgba(255,255,255,.12);border-radius:10px;overflow:hidden;margin:5px 0 13px}
 .bar div{height:100%;background:linear-gradient(90deg,#7c3aed,#ec4899)}
@@ -99,9 +99,9 @@ button{cursor:pointer;font-size:13px}
 let img=['1566073771259-6a8506099945','1582719508461-905c673771fd','1571896349842-33c89424de2d','1520250497591-112f2f40a3f4','1540541338287-41700207dee6','1551882547-ff40c63fe5fa','1445019980597-93fa8acb246c','1571003123894-1f0594d2b5d9','1568084680786-a84f91d1153c','1519449556851-5720b33024e7'].map(x=>'https://images.unsplash.com/photo-'+x+'?w=900');
 let data=[["Maxx Royal Kemer","MAXX","Kemer",1550],["Rixos Premium Belek","RIXOS","Belek",1465],["Regnum Carya","REGNUM","Belek",1409],["Maxx Royal Belek","MAXXB","Belek",1428],["Cornelia Diamond","CORN","Belek",1431],["Akka Antedon","ANT","Beldibi",1350],["Selectum Luxury","SEL","Belek",1380],["Barut Hemera","BAR","Side",1250],["Kaya Palazzo","KAY","Belek",1190],["Cullinan Belek","CUL","Belek",1475],["Royal Seginus","ROY","Lara",1320],["Titanic Mardan Palace","TIT","Lara",1410],["Delphin Imperial","DEL","Lara",1290],["Concorde De Luxe","CON","Lara",1260],["Liberty Lara","LIB","Lara",1240],["Sherwood Exclusive Lara","SHER","Lara",980],["Voyage Belek","VOYAGE","Belek",1310],["Papillon Ayscha","PAP","Belek",1280],["Sueno Deluxe Belek","SUE","Belek",1275],["Trendy Lara","TRE","Lara",950],["Akka Alinda","AKA","Kemer",1210],["Amara Dolce Vita","AMA","Kemer",1220],["Rixos Sungate","SUN","Kemer",1305],["Von Resort","VON","Side",1030],["Dobedan Exclusive Belek","DOBE","Belek",1230],["Dobedan World Palace","DOBW","Kemer",1200],["Dobedan Beach Resort","DOBB","Side",1020],["Sailors Beach Club","SAIL","Kemer",960],["NG Phaselis Bay","NG","Kemer",1390],["Gloria Serenity","GLOR","Belek",1360],["Calista Luxury","CAL","Belek",1300],["Susesi Luxury","SUS","Belek",1270],["Ela Excellence","ELA","Belek",1285],["Sirene Belek","SIR","Belek",1050],["Papillon Zeugma","PAPZ","Belek",1245],["Kempinski The Dome","KEMP","Belek",1265],["Barut Lara","BARL","Lara",1255],["Royal Wings","ROYW","Lara",1215],["Royal Holiday Palace","ROYH","Lara",1205],["Adalya Elite Lara","ADA","Lara",1080],["Nirvana Cosmopolitan","NIR","Lara",1235],["Swandor Topkapi Palace","SWAN","Lara",990],["Kremlin Palace","KREM","Lara",970],["Miracle Resort","MIR","Lara",1000],["Baia Lara","BAIA","Lara",1010],["Fame Residence Lara","FAME","Lara",940],["Grand Park Lara","GRAND","Lara",920],["Akra Hotel","AKRA","Antalya",1150],["Royal Dragon","ROYD","Side",1180],["Royal Taj Mahal","ROYT","Side",1170]];
 let O=data.map((d,i)=>({name:d[0],kod:d[1],bolge:d[2],base:d[3],deg:0,img:img[i%10],spread:0.8,splash:0,splashBitis:0,canliMum:{}}));
-let filtreAktif='All',detayOtel=null,aktifTF=1440,son='',servisAcik=false;
+let filtreAktif='All',detayOtel=null,aktifTF=+localStorage.getItem('aktifTF')||1440,son='',servisAcik=false;
 function servisToggle(){servisAcik=!servisAcik;ciz()}
-let TF=[[5,'5d'],[15,'15d'],[30,'30d'],[60,'1s'],[240,'4s'],[1440,'1g'],[10080,'1həftə'],[43200,'1ay']];
+let TF=[[1,'1d'],[5,'5d'],[15,'15d'],[30,'30d'],[60,'1s'],[240,'4s'],[1440,'1g'],[10080,'1həftə'],[43200,'1ay']];
 let hesab=JSON.parse(localStorage.getItem('birjaHesab')||'null');
 let demoVerildi=localStorage.getItem('demoVerildi')=='1';
 let balans=+localStorage.getItem('demoBalans')||0;
@@ -216,7 +216,7 @@ function ciz(){let s=seans(),q=$('search').value.toLowerCase();$('son').innerTex
   $('qrafikEkran').innerHTML='<div class="glass hot" style="border-radius:18px;padding:15px">'
   +'<div style="display:flex;gap:10px;align-items:center"><img src="'+o.img+'" style="width:46px;height:46px;border-radius:50%;object-fit:cover;flex-shrink:0"><div style="flex:1;min-width:0"><b>'+o.kod+'/TRY</b><br><span style="color:#aaa;font-size:12px">'+o.name+'</span></div>'
   +'<div style="text-align:right;flex-shrink:0"><b style="font-size:20px">₺'+fiyat(o,s).toFixed(2)+'</b><br><span style="color:'+(dey>=0?'#4ade80':'#fb7185')+'">'+(dey>=0?'+':'')+dey.toFixed(2)+'%</span></div></div>'
-  +'<div style="display:flex;gap:5px;margin:13px 0">'+TF.map(x=>'<button class="tf '+(x[0]==aktifTF?'aktif':'')+'" onclick="aktifTF='+x[0]+';ciz()">'+x[1]+'</button>').join('')+'</div>'
+  +'<div style="display:flex;gap:4px;margin:13px 0">'+TF.map(x=>'<button class="tf '+(x[0]==aktifTF?'aktif':'')+'" onclick="aktifTF='+x[0]+';localStorage.setItem(\'aktifTF\',aktifTF);ciz()">'+x[1]+'</button>').join('')+'</div>'
   +mumSVG(m2,360,380)
   +'<div style="display:flex;justify-content:space-between;font-size:10px;color:#999"><span>'+tarix(m2[0].t,aktifTF)+'</span><span>🕯️ Canlı mum</span><span>'+tarix(sonM.t,aktifTF)+'</span></div>'
   +'<div style="display:flex;justify-content:space-between;margin-top:13px;font-size:12px;color:#bbb;text-align:center"><span>Açılış<br><b style="color:#fff">₺'+sonM.a.toFixed(2)+'</b></span><span>Yüksək<br><b style="color:#4ade80">₺'+sonM.y.toFixed(2)+'</b></span><span>Aşağı<br><b style="color:#fb7185">₺'+sonM.s.toFixed(2)+'</b></span><span>Bağlanış<br><b style="color:#fff">₺'+sonM.b.toFixed(2)+'</b></span></div>'
