@@ -13,6 +13,7 @@ body{margin:0;color:#fff;font-family:Arial;font-size:14px;background:radial-grad
 .aktif{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;box-shadow:0 0 18px rgba(236,72,153,.55)}
 select{width:100%;padding:11px;border-radius:12px;color:#fff;background:#1b0736;border:1px solid rgba(168,85,247,.4)}
 button{font-size:13px;cursor:pointer}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(168,85,247,.5);background:#16042e;color:#fff;box-sizing:border-box;font-size:15px;margin-top:9px}
 .bar{height:9px;background:rgba(255,255,255,.12);border-radius:10px;overflow:hidden;margin:5px 0 13px}
 .bar div{height:100%;background:linear-gradient(90deg,#7c3aed,#ec4899)}
 .ticker{overflow:hidden;white-space:nowrap;padding:8px 0}
@@ -24,6 +25,10 @@ button{font-size:13px;cursor:pointer}
 .pink{color:#ec4899}
 .al{background:#16a34a;color:#fff;border:0;padding:13px;border-radius:12px;font-weight:900;flex:1}
 .sat{background:#dc2626;color:#fff;border:0;padding:13px;border-radius:12px;font-weight:900;flex:1}
+.demoBtn{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:900}
+.demoBtn:disabled{background:#444;color:#999;cursor:not-allowed}
+.tf{flex:1;padding:9px 2px;border-radius:10px;background:rgba(30,8,60,.72);border:1px solid rgba(168,85,247,.35);color:#ddd;font-weight:bold;font-size:12px}
+.tf.aktif{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff}
 </style>
 </head>
 <body>
@@ -37,8 +42,8 @@ button{font-size:13px;cursor:pointer}
 
 <div class="glass" onclick="sayfa('hesab')" style="margin-top:12px;border-radius:16px;padding:14px;cursor:pointer">
 <div style="display:flex;justify-content:space-between;align-items:center">
-<div><span style="color:#bbb;font-size:12px">👤 Hesabım • Demo Balans</span><br><b id="balans" style="font-size:26px">₺10.000</b><br><span id="portfelDeger" style="color:#4ade80;font-size:12px">Portfel: ₺0</span></div>
-<button onclick="event.stopPropagation();demoYatir()" style="background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:900">+ Demo Yatır<br><span style="font-size:11px">₺10.000</span></button>
+<div><span id="hesabAd" style="color:#bbb;font-size:12px">👤 Hesab yarat</span><br><b id="balans" style="font-size:26px">₺0</b><br><span id="portfelDeger" style="color:#4ade80;font-size:12px">Portfel: ₺0</span></div>
+<button class="demoBtn" onclick="event.stopPropagation();demoYatir()">+ Demo Yatır</button>
 </div>
 </div>
 
@@ -66,7 +71,7 @@ button{font-size:13px;cursor:pointer}
 <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 2px 9px">
 <b style="font-size:18px">📊 OTELLƏR</b><span class="pink" style="font-size:13px">Spot ›</span>
 </div>
-<input id="search" oninput="ciz()" placeholder="🔍 Otel axtar..." class="glass" style="width:100%;padding:11px;border-radius:12px;color:#fff;box-sizing:border-box;font-size:14px">
+<input id="search" oninput="ciz()" placeholder="🔍 Otel axtar..." style="margin-top:0">
 <div style="display:flex;gap:7px;margin:10px 0;flex-wrap:wrap">
 <button onclick="filtre('All',this)" style="background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;border:0;padding:7px 14px;border-radius:20px;font-weight:bold">Hamısı</button>
 <button onclick="filtre('Belek',this)" class="glass" style="color:#fff;padding:7px 14px;border-radius:20px">Belek</button>
@@ -80,24 +85,44 @@ button{font-size:13px;cursor:pointer}
 </div>
 
 <div id="hesabPage" style="display:none;margin-top:12px">
+<div id="hesabYarat" class="glass hotkart" style="border-radius:18px;padding:18px">
+<div style="text-align:center">
+<span style="background:linear-gradient(135deg,#7c3aed,#ec4899);width:70px;height:70px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:34px">👤</span>
+<h2 style="margin:10px 0 2px">Hesab Yarat</h2>
+<span style="color:#bbb;font-size:12px">Hesab aç, demo ₺10.000 cəmi 1 dəfə verilir</span>
+</div>
+<input id="ad" placeholder="Adın">
+<input id="email" type="email" placeholder="E-poçt">
+<input id="sifre" type="password" placeholder="Şifrə">
+<button onclick="hesabYarat()" style="width:100%;margin-top:13px;padding:14px;border:0;border-radius:13px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900;font-size:15px">Hesab Yarat + Demo ₺10.000 Al</button>
+</div>
+<div id="hesabInfo" style="display:none">
 <div class="glass hotkart" style="border-radius:18px;padding:18px;text-align:center">
 <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=300" style="width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid #ec4899">
-<h2 style="margin:9px 0 2px">Hesabım</h2>
-<span style="color:#bbb;font-size:12px">Demo hesab • Spot</span>
+<h2 id="hAd" style="margin:9px 0 2px">Hesabım</h2>
+<span id="hEmail" style="color:#bbb;font-size:12px">Demo hesab • Spot</span>
 <div style="display:flex;gap:10px;margin-top:15px;text-align:left">
 <div class="glass" style="flex:1;border-radius:13px;padding:12px"><span style="color:#bbb;font-size:11px">Demo Balans</span><br><b id="hBalans" style="font-size:19px">₺0</b></div>
 <div class="glass" style="flex:1;border-radius:13px;padding:12px"><span style="color:#bbb;font-size:11px">Spot Portfel</span><br><b id="hPortfel" style="font-size:19px;color:#4ade80">₺0</b></div>
 <div class="glass" style="flex:1;border-radius:13px;padding:12px"><span style="color:#bbb;font-size:11px">Ümumi</span><br><b id="hToplam" style="font-size:19px" class="pink">₺0</b></div>
 </div>
-<button onclick="demoYatir()" style="width:100%;margin-top:13px;padding:13px;border:0;border-radius:13px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900">+ Demo Yatır ₺10.000</button>
+<button class="demoBtn" onclick="demoYatir()" style="width:100%;margin-top:13px;padding:13px">+ Demo Yatır ₺10.000</button>
+<div id="demoQeyd" style="color:#999;font-size:11px;margin-top:7px"></div>
+<button onclick="cixis()" style="background:transparent;border:0;color:#fb7185;margin-top:11px;font-weight:bold">Hesabdan çıx</button>
 </div>
 <h3 style="margin:17px 2px 9px">📦 Aldığım Spot Mallar</h3>
 <div id="hesabPortfel"></div>
+</div>
 <button onclick="sayfa('hotels')" style="width:100%;padding:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900;margin-top:10px">⬅️ Birjaya Dön</button>
 </div>
 
 <div id="detayPage" style="display:none;margin-top:12px"><div id="detay"></div>
 <button onclick="sayfa('hotels')" style="width:100%;padding:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900;margin-top:10px">⬅️ Otellere Dön</button></div>
+
+<div id="qrafikPage" style="display:none;margin-top:12px">
+<div id="qrafikEkran"></div>
+<button onclick="sayfa('detay')" style="width:100%;padding:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900;margin-top:10px">⬅️ Otelə Qayıt</button>
+</div>
 
 <div id="comparePage" style="display:none;margin-top:12px">
 <h2 class="pink">⚖️ Otel Karşılaştır</h2>
@@ -137,30 +162,52 @@ let data=[
 ["Nirvana Cosmopolitan","NIR","Lara",1235],["Swandor Topkapi Palace","SWAN","Lara",990],["Kremlin Palace","KREM","Lara",970],["Miracle Resort","MIR","Lara",1000],["Baia Lara","BAIA","Lara",1010],
 ["Fame Residence Lara","FAME","Lara",940],["Grand Park Lara","GRAND","Lara",920],["Akra Hotel","AKRA","Antalya",1150],["Royal Dragon","ROYD","Side",1180],["Royal Taj Mahal","ROYT","Side",1170]];
 let oteller=data.map((d,i)=>({name:d[0],kod:d[1],bolge:d[2],base:d[3],deg:0,img:sekiller[i%10]}));
-let aktifFiltre='All',saatAcik=false,detayOtel=null;
-let balans=parseFloat(localStorage.getItem('demoBalans')||10000);
+let aktifFiltre='All',saatAcik=false,detayOtel=null,aktifTF=1440;
+let TFler=[[5,'5d'],[15,'15d'],[30,'30d'],[60,'1s'],[240,'4s'],[1440,'1g'],[10080,'1həftə'],[43200,'1ay']];
+let hesab=JSON.parse(localStorage.getItem('birjaHesab')||'null');
+let demoVerildi=localStorage.getItem('demoVerildi')=='1';
+let balans=parseFloat(localStorage.getItem('demoBalans')||0);
 let portfel=JSON.parse(localStorage.getItem('demoPortfel2')||'{}');
-// köhnə formatı çevir
-let kohne=JSON.parse(localStorage.getItem('demoPortfel')||'{}');
-Object.keys(kohne).forEach(k=>{if(!portfel[k]&&typeof kohne[k]=='number')portfel[k]={adet:kohne[k],xerc:0}});
 let hefte=Math.floor(Date.now()/604800000);
 function rnd(s){let x=Math.sin(s)*10000;return x-Math.floor(x)}
 let secilen=oteller[Math.floor(rnd(hefte)*oteller.length)];
 let yer5=1+Math.floor(rnd(hefte+1)*4);
 let gun=Math.floor((Date.now()-hefte*604800000)/86400000);
 secilen.deg=8+(gun+(Date.now()%86400000)/86400000)*9+rnd(hefte+2)*8;
-function kaydet(){localStorage.setItem('demoBalans',balans);localStorage.setItem('demoPortfel2',JSON.stringify(portfel))}
-function demoYatir(){balans+=10000;kaydet();ciz();alert('✅ Demo ₺10.000 yatırıldı')}
+function kaydet(){
+ localStorage.setItem('demoBalans',balans);
+ localStorage.setItem('demoPortfel2',JSON.stringify(portfel));
+ localStorage.setItem('demoVerildi',demoVerildi?'1':'0');
+ if(hesab)localStorage.setItem('birjaHesab',JSON.stringify(hesab));
+}
+function hesabYarat(){
+ let ad=document.getElementById('ad').value.trim(),email=document.getElementById('email').value.trim(),sifre=document.getElementById('sifre').value;
+ if(ad.length<2)return alert('Adını yaz qaqam');
+ if(!email.includes('@'))return alert('Düzgün e-poçt yaz');
+ if(sifre.length<4)return alert('Şifrə ən az 4 simvol olsun');
+ hesab={ad:ad,email:email};
+ if(!demoVerildi){balans+=10000;demoVerildi=true;alert('✅ Hesab yarandı: '+ad+'\nDemo ₺10.000 yatırıldı (1 dəfə)')}
+ else alert('✅ Hesab yarandı: '+ad+'\nDemo əvvəl yatırılıb, bir də verilmir');
+ kaydet();ciz();
+}
+function cixis(){if(!confirm('Hesabdan çıxırsan? Demo bir də verilməyəcək'))return;hesab=null;localStorage.removeItem('birjaHesab');ciz()}
+function demoYatir(){
+ if(!hesab){sayfa('hesab');return alert('Əvvəl hesab yarat qaqam')}
+ if(demoVerildi)return alert('❌ Demo cəmi 1 dəfə yatırılır, artıq almısan');
+ balans+=10000;demoVerildi=true;kaydet();ciz();alert('✅ Demo ₺10.000 yatırıldı (1 dəfə)');
+}
 function para(x){return '₺'+x.toLocaleString('tr-TR',{maximumFractionDigits:2})}
 function saatToggle(){saatAcik=!saatAcik;ciz()}
 function sayfa(p){
- ['hotels','detay','compare','gl','hesab'].forEach(x=>document.getElementById(x=='hotels'?'mainPage':x+'Page').style.display=p==x?'block':'none');
- document.getElementById('tabHotels').className='tab '+(p=='hotels'||p=='detay'?'aktif':'');
+ ['hotels','detay','compare','gl','hesab','qrafik'].forEach(x=>document.getElementById(x=='hotels'?'mainPage':x+'Page').style.display=p==x?'block':'none');
+ document.getElementById('tabHotels').className='tab '+(p=='hotels'||p=='detay'||p=='qrafik'?'aktif':'');
  document.getElementById('tabCompare').className='tab '+(p=='compare'?'aktif':'');
  document.getElementById('tabGL').className='tab '+(p=='gl'?'aktif':'');
  ciz();window.scrollTo(0,0);
 }
 function otelAc(i){detayOtel=oteller[i];sayfa('detay')}
+function acQrafik(){sayfa('qrafik')}
+function tfSec(tf){aktifTF=tf;ciz()}
 function seansBul(){
  let h=new Date().getHours()+new Date().getMinutes()/60;
  if(h>=6&&h<11) return{ad:"🍳 KAHVALTI • 06:00-11:00",carpi:1.15,acik:true,hiz:1};
@@ -176,53 +223,62 @@ function fiyat(o,s){return fiyatNum(o,s).toFixed(2)}
 function mcap(o){return (o.base*0.011*(1+o.deg/100)).toFixed(1)}
 function puan(o,ek){return Math.max(4.5,Math.min(9.8,(o.base-850)/75+ek)).toFixed(1)}
 function satir(ad,p){return '<div style="display:flex;justify-content:space-between"><span>'+ad+'</span><b class="pink">'+p+' / 10</b></div><div class="bar"><div style="width:'+(p*10)+'%"></div></div>'}
-// MUM QRAFIKI: 01.01.2026-dan bu gune
-function mumlar(o){
- let baslangic=new Date('2026-01-01T00:00:00');
- let gunSayi=Math.max(1,Math.floor((Date.now()-baslangic)/86400000));
- let idx=oteller.indexOf(o),qiymet=o.base/6.2*0.55,mum=[];
- for(let d=0;d<=gunSayi;d++){
-  let r1=rnd(idx*10000+d*7+1),r2=rnd(idx*10000+d*7+2),r3=rnd(idx*10000+d*7+3);
-  let acilis=qiymet;
-  let deyisim=(r1-0.46)*0.06+(o==secilen?0.0015:0);
-  let baglanis=acilis*(1+deyisim);
-  let yuksek=Math.max(acilis,baglanis)*(1+r2*0.025);
-  let asagi=Math.min(acilis,baglanis)*(1-r3*0.025);
-  mum.push({t:new Date(baslangic.getTime()+d*86400000),a:acilis,b:baglanis,y:yuksek,s:asagi});
+// MUM: secilen vaxt araligi, 01.01.2026-dan hesablanir, son mum canli
+function mumlarTF(o,tf){
+ let idx=oteller.indexOf(o),sayi=60;
+ let simdiBucket=Math.floor(Date.now()/(tf*60000));
+ let baslangicBucket=simdiBucket-sayi+1;
+ // 1g ve boyukde baslangic 01.01.2026-dan evvel olmasin
+ let proqramBucket=Math.floor(new Date('2026-01-01T00:00:00').getTime()/(tf*60000));
+ if(tf>=1440&&baslangicBucket<proqramBucket)baslangicBucket=proqramBucket;
+ let volatil=tf<=30?0.008:tf<=240?0.018:tf<=1440?0.035:tf<=10080?0.08:0.16;
+ let qiymet=100,mum=[];
+ for(let b=baslangicBucket;b<=simdiBucket;b++){
+  let r1=rnd(idx*100000+tf*13+b*7+1),r2=rnd(idx*100000+tf*13+b*7+2),r3=rnd(idx*100000+tf*13+b*7+3);
+  let acilis=qiymet,baglanis=acilis*(1+(r1-0.465)*volatil*2+(o==secilen?volatil*0.04:0));
+  mum.push({t:new Date(b*tf*60000),a:acilis,b:baglanis,y:Math.max(acilis,baglanis)*(1+r2*volatil*0.7),s:Math.min(acilis,baglanis)*(1-r3*volatil*0.7)});
   qiymet=baglanis;
  }
- // son mumu canli qiymete bagla
- let s=seansBul(),canli=fiyatNum(o,s),son=mum[mum.length-1];
- son.b=canli;son.y=Math.max(son.y,canli);son.s=Math.min(son.s,canli);
+ // son baglanisi canli qiymete getir, hamisini nisbetle
+ let canli=fiyatNum(o,seansBul()),oran=canli/mum[mum.length-1].b;
+ mum.forEach(m=>{m.a*=oran;m.b*=oran;m.y*=oran;m.s*=oran});
  return mum;
 }
-function mumQrafik(o,w,h){
- let mum=mumlar(o).slice(-60);
+function mumSVG(mum,w,h){
  let mx=Math.max(...mum.map(m=>m.y)),mn=Math.min(...mum.map(m=>m.s)),rg=(mx-mn)||1;
  let cw=w/mum.length,bw=Math.max(3,cw*0.62),svg='';
+ for(let g=1;g<5;g++){let y=h*g/5;svg+='<line x1="0" y1="'+y+'" x2="'+w+'" y2="'+y+'" stroke="rgba(168,85,247,.18)"/>'}
  mum.forEach((m,i)=>{
   let x=i*cw+cw/2,renk=m.b>=m.a?'#22ff88':'#ff3355';
-  let yY=8+(mx-m.y)/rg*(h-16),yS=8+(mx-m.s)/rg*(h-16);
-  let yA=8+(mx-m.a)/rg*(h-16),yB=8+(mx-m.b)/rg*(h-16);
-  let ust=Math.min(yA,yB),alt=Math.max(yA,yB);
+  let yY=10+(mx-m.y)/rg*(h-20),yS=10+(mx-m.s)/rg*(h-20);
+  let yA=10+(mx-m.a)/rg*(h-20),yB=10+(mx-m.b)/rg*(h-20);
   svg+='<line x1="'+x+'" y1="'+yY+'" x2="'+x+'" y2="'+yS+'" stroke="'+renk+'" stroke-width="1.4"/>'
-      +'<rect x="'+(x-bw/2)+'" y="'+ust+'" width="'+bw+'" height="'+Math.max(2,alt-ust)+'" fill="'+renk+'" rx="1"/>';
+      +'<rect x="'+(x-bw/2)+'" y="'+Math.min(yA,yB)+'" width="'+bw+'" height="'+Math.max(2,Math.abs(yB-yA))+'" fill="'+renk+'" rx="1"/>';
  });
- let ilk=mum[0].t,son=mum[mum.length-1].t;
- let fmt=d=>d.toLocaleDateString('az-AZ',{day:'2-digit',month:'2-digit',year:'2-digit'});
- return '<svg width="'+w+'" height="'+h+'" style="background:rgba(0,0,0,.3);border-radius:12px">'+svg+'</svg>'
- +'<div style="display:flex;justify-content:space-between;font-size:10px;color:#999;margin-top:4px"><span>'+fmt(ilk)+'</span><span>🕯️ Günlük mum • 01.01.2026-dan</span><span>'+fmt(son)+'</span></div>';
+ return '<svg width="100%" viewBox="0 0 '+w+' '+h+'" style="background:rgba(0,0,0,.35);border-radius:12px;display:block">'+svg+'</svg>';
+}
+function tfYazi(tf){return TFler.find(x=>x[0]==tf)[1]}
+function tarixYazi(d,tf){
+ if(tf<1440)return d.toLocaleString('az-AZ',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+ return d.toLocaleDateString('az-AZ',{day:'2-digit',month:'2-digit',year:'2-digit'});
+}
+function mumQrafik(o,w,h){
+ let mum=mumlarTF(o,1440);
+ return '<div onclick="acQrafik()" style="cursor:pointer">'+mumSVG(mum,w,h)
+ +'<div style="display:flex;justify-content:space-between;font-size:10px;color:#999;margin-top:4px"><span>'+tarixYazi(mum[0].t,1440)+'</span><span class="pink">🕯️ Böyütmək üçün vur ›</span><span>'+tarixYazi(mum[mum.length-1].t,1440)+'</span></div></div>';
 }
 function al(){
+ if(!hesab){sayfa('hesab');return alert('Əvvəl hesab yarat qaqam')}
  let o=detayOtel,s=seansBul(),m=parseFloat(document.getElementById('miktar').value);
  if(!m||m<=0)return alert('Məbləğ yaz qaqam');
- if(m>balans)return alert('❌ Balans çatmır, Demo Yatır vur');
+ if(m>balans)return alert('❌ Balans çatmır');
  balans-=m;
  if(!portfel[o.kod])portfel[o.kod]={adet:0,xerc:0};
  portfel[o.kod].adet+=m/fiyatNum(o,s);portfel[o.kod].xerc+=m;
  kaydet();ciz();alert('✅ ALINDI: '+o.name+'\n'+para(m)+'\nHesabında görünür');
 }
 function sat(){
+ if(!hesab){sayfa('hesab');return alert('Əvvəl hesab yarat qaqam')}
  let o=detayOtel,s=seansBul(),m=parseFloat(document.getElementById('miktar').value);
  let p=portfel[o.kod]||{adet:0,xerc:0},deger=p.adet*fiyatNum(o,s);
  if(!m||m<=0)return alert('Məbləğ yaz qaqam');
@@ -233,7 +289,6 @@ function sat(){
  kaydet();ciz();alert('✅ SATILDI: '+o.name+'\n'+para(m));
 }
 function kart(o,i,s){
- let renk=o.deg>=0?'#4ade80':'#fb7185';
  let sahip=portfel[o.kod]?' <span style="color:#4ade80;font-size:11px">● Hesabda</span>':'';
  return '<div onclick="otelAc('+oteller.indexOf(o)+')" class="glass '+(o==secilen?'hotkart':'')+'" style="display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:14px;margin-bottom:7px;cursor:pointer">'
  +'<span style="color:#999;font-size:12px;min-width:18px">'+i+'</span>'
@@ -263,6 +318,15 @@ function ciz(){
   +'<div style="text-align:right"><b>'+para(d)+'</b><br><span style="color:'+renk+';font-size:12px">'+(qazanc>=0?'+':'')+para(qazanc)+'</span></div></div>';
  });
  if(!pHtml)pHtml='<div class="glass" style="padding:16px;border-radius:14px;text-align:center;color:#bbb">Hələ spot mal almamısan<br><span style="font-size:12px">Otelə vur, AL bas, burda görünəcək</span></div>';
+ document.getElementById('hesabYarat').style.display=hesab?'none':'block';
+ document.getElementById('hesabInfo').style.display=hesab?'block':'none';
+ document.getElementById('hesabAd').innerText=hesab?'👤 '+hesab.ad+' • Demo Balans':'👤 Hesab yarat';
+ if(hesab){document.getElementById('hAd').innerText=hesab.ad;document.getElementById('hEmail').innerText=hesab.email}
+ document.querySelectorAll('.demoBtn').forEach(b=>{
+  b.disabled=demoVerildi;
+  b.innerHTML=demoVerildi?'✅ Demo yatırılıb<br><span style="font-size:11px">1 dəfə verildi</span>':'+ Demo Yatır<br><span style="font-size:11px">₺10.000 • 1 dəfə</span>';
+ });
+ document.getElementById('demoQeyd').innerText=demoVerildi?'Demo cəmi 1 dəfə verilir, artıq almısan':'Demo hələ verilməyib';
  document.getElementById('balans').innerText=para(balans);
  document.getElementById('portfelDeger').innerText='Portfel: '+para(pDeger)+' • Ümumi: '+para(balans+pDeger);
  document.getElementById('hBalans').innerText=para(balans);
@@ -281,17 +345,37 @@ function ciz(){
   document.getElementById('detay').innerHTML='<div class="glass hotkart" style="border-radius:18px;overflow:hidden"><img src="'+o.img+'" style="width:100%;height:210px;object-fit:cover"><div style="padding:16px">'
   +'<div style="display:flex;justify-content:space-between;align-items:center"><div><h2 style="margin:0" class="pink">'+o.name+'</h2><span style="color:#aaa">📍 '+o.bolge+', Antalya • '+o.kod+'/TRY</span><br><span style="color:#FFD700">★★★★★</span></div>'
   +'<span style="background:rgba(20,83,45,.75);color:'+(o.deg>=0?'#4ade80':'#fb7185')+';padding:7px 13px;border-radius:12px;font-weight:bold">'+(o.deg>=0?'+':'')+o.deg.toFixed(2)+'% ↗</span></div>'
-  +'<div style="text-align:center;margin-top:12px"><span style="color:#bbb;font-size:12px">Bahşiş Qiyməti</span><br><b style="font-size:30px">₺ '+fiyat(o,s)+'</b><br><span class="pink" style="font-weight:bold">₺ '+mcap(o)+'M</span> <span style="color:#aaa;font-size:12px">Market Cap</span><br><br>'+mumQrafik(o,330,150)+'</div>'
+  +'<div style="text-align:center;margin-top:12px"><span style="color:#bbb;font-size:12px">Bahşiş Qiyməti</span><br><b style="font-size:30px">₺ '+fiyat(o,s)+'</b><br><span class="pink" style="font-weight:bold">₺ '+mcap(o)+'M</span> <span style="color:#aaa;font-size:12px">Market Cap</span><br><br>'+mumQrafik(o,340,150)+'</div>'
   +'<div class="glass" style="border-radius:14px;padding:13px;margin-top:13px"><b>📊 Spot</b> <span style="color:#aaa;font-size:12px">Demo</span>'
   +'<div style="display:flex;justify-content:space-between;margin-top:9px;font-size:13px"><span>Balansın</span><b>'+para(balans)+'</b></div>'
   +'<div style="display:flex;justify-content:space-between;margin-top:5px;font-size:13px"><span>Hesabında var</span><b style="color:#4ade80">'+para(deger)+'</b></div>'
-  +'<input id="miktar" type="number" value="'+eskiMiktar+'" placeholder="Məbləğ ₺" style="width:100%;padding:13px;border-radius:12px;border:1px solid rgba(168,85,247,.5);background:#16042e;color:#fff;box-sizing:border-box;margin-top:11px;font-size:16px">'
+  +'<input id="miktar" type="number" value="'+eskiMiktar+'" placeholder="Məbləğ ₺">'
   +'<div style="display:flex;gap:7px;margin-top:8px">'
   +[500,1000,2500,5000].map(x=>'<button onclick="document.getElementById(\'miktar\').value='+x+'" class="glass" style="flex:1;color:#fff;padding:8px;border-radius:10px">₺'+x+'</button>').join('')
   +'</div><div style="display:flex;gap:10px;margin-top:11px"><button class="al" onclick="al()">AL</button><button class="sat" onclick="sat()">SAT</button></div></div>'
   +'<hr style="border-color:#4c1d95;margin:15px 0">'
   +satir('🏠 Lojman',puan(o,0.4+rnd(i+11)*0.8))+satir('💰 Bahşiş',puan(o,0.8))+satir('👥 Misafir Kalitesi',puan(o,0.6+rnd(i+22)*0.7))+satir('🍽️ Kantin',puan(o,0.1+rnd(i+33)*0.9))+satir('🛎️ Servis',puan(o,0.5+rnd(i+44)*0.7))
   +'<p style="color:#888;font-size:11px;text-align:center">* Demo puldur, real deyil • Puanlar tahminidir</p></div></div>';
+
+  // BOYUK QRAFIK EKRANI
+  let mum=mumlarTF(o,aktifTF),son=mum[mum.length-1];
+  let deyisim=(son.b-mum[0].a)/mum[0].a*100;
+  document.getElementById('qrafikEkran').innerHTML='<div class="glass hotkart" style="border-radius:18px;padding:15px">'
+  +'<div style="display:flex;align-items:center;gap:10px"><img src="'+o.img+'" style="width:46px;height:46px;border-radius:50%;object-fit:cover">'
+  +'<div style="flex:1"><b style="font-size:17px">'+o.kod+'/TRY</b><br><span style="color:#aaa;font-size:12px">'+o.name+'</span></div>'
+  +'<div style="text-align:right"><b style="font-size:20px">₺'+fiyat(o,s)+'</b><br><span style="color:'+(deyisim>=0?'#4ade80':'#fb7185')+';font-size:12px">'+(deyisim>=0?'+':'')+deyisim.toFixed(2)+'% ('+tfYazi(aktifTF)+')</span></div></div>'
+  +'<div style="display:flex;gap:5px;margin:13px 0">'
+  +TFler.map(t=>'<button class="tf '+(t[0]==aktifTF?'aktif':'')+'" onclick="tfSec('+t[0]+')">'+t[1]+'</button>').join('')
+  +'</div>'
+  +mumSVG(mum,360,380)
+  +'<div style="display:flex;justify-content:space-between;font-size:10px;color:#999;margin-top:5px"><span>'+tarixYazi(mum[0].t,aktifTF)+'</span><span>🕯️ '+tfYazi(aktifTF)+' mumları</span><span>'+tarixYazi(son.t,aktifTF)+'</span></div>'
+  +'<div style="display:flex;justify-content:space-between;margin-top:13px;font-size:12px;color:#bbb;text-align:center">'
+  +'<span>Açılış<br><b style="color:#fff">₺'+son.a.toFixed(2)+'</b></span>'
+  +'<span>Ən yüksək<br><b style="color:#4ade80">₺'+son.y.toFixed(2)+'</b></span>'
+  +'<span>Ən aşağı<br><b style="color:#fb7185">₺'+son.s.toFixed(2)+'</b></span>'
+  +'<span>Bağlanış<br><b style="color:#fff">₺'+son.b.toFixed(2)+'</b></span></div>'
+  +'<div style="display:flex;gap:10px;margin-top:14px"><button class="al" onclick="sayfa(\'detay\')">AL</button><button class="sat" onclick="sayfa(\'detay\')">SAT</button></div>'
+  +'</div>';
  }
  let sirali=[...oteller].sort((a,b)=>b.deg-a.deg);
  document.getElementById('artan').innerHTML=sirali.slice(0,3).map(o=>topSatir(o,'#22ff88')).join('');
