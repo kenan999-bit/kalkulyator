@@ -1,77 +1,100 @@
 <!DOCTYPE html>
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Şifrəli Dəftər 🔐</title>
+<title>Gizli Not 🔐</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#020617;color:#fff;min-height:100vh}
 header{background:#0f172a;padding:16px;text-align:center;border-bottom:1px solid #1e293b}
 header h2{margin:0}header p{margin:4px 0 0;color:#94a3b8;font-size:13px}
 .screen{padding:18px;display:flex;flex-direction:column;gap:11px;max-width:600px;margin:auto}
 input,textarea{padding:15px;border-radius:14px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:16px;width:100%;font-family:Arial}
-textarea{min-height:120px}
+textarea{min-height:130px}
 button{padding:15px;border:0;border-radius:14px;background:#22c55e;color:#000;font-weight:900;font-size:16px;cursor:pointer}
 .ghost{background:#1e293b!important;color:#fff!important}
-.lock{background:#ef4444!important;color:#fff!important}
-.note{background:#0f172a;border:1px solid #1e293b;padding:14px;border-radius:14px}
-.note h3{margin:0 0 6px}.note p{margin:0;color:#cbd5e1;white-space:pre-wrap}
-.note small{color:#64748b}.note button{margin-top:10px;padding:9px 14px;font-size:14px;background:#ef4444;color:#fff}
+.wa{background:#25D366!important;color:#000!important}
+.tabs{display:flex;gap:8px}.tabs button{flex:1}
+.note{background:#052e16;border:1px solid #166534;padding:16px;border-radius:14px;white-space:pre-wrap;line-height:1.6}
 #err{color:#f87171;text-align:center}
 </style></head><body>
-<header><h2>🔐 Şifrəli Dəftər</h2><p>Notların ancaq sənə görünür</p></header>
+<header><h2>🔐 Gizli Not</h2><p>Şifrəli not göndər, qarşı tərəf qəbul etsin</p></header>
 
-<div id="auth" class="screen">
-<input id="passInput" type="password" placeholder="Kodunu yaz">
-<button onclick="enter()">AÇ 🔓</button>
-<button class="ghost" onclick="resetAll()">Kodu sıfırla</button>
-<p id="err"></p>
-<p style="color:#94a3b8;text-align:center;font-size:14px">İlk dəfədirsə, istədiyin kodu yaz, dəftər o kodla yaranacaq.</p>
+<div class="screen">
+<div class="tabs">
+<button onclick="showTab('send')">✉️ Göndər</button>
+<button class="ghost" onclick="showTab('get')">📥 Qəbul et</button>
 </div>
 
-<div id="app" class="screen" style="display:none">
-<input id="titleInput" placeholder="Notun başlığı">
-<textarea id="bodyInput" placeholder="Notunu yaz..."></textarea>
-<button onclick="addNote()">➕ NOTU ƏLAVƏ ET</button>
-<input id="searchInput" placeholder="🔍 Not axtar..." oninput="showNotes()">
-<div id="notes" style="display:flex;flex-direction:column;gap:11px"></div>
-<button class="lock" onclick="location.reload()">🔒 KİLİDLƏ</button>
+<div id="sendTab" style="display:flex;flex-direction:column;gap:11px">
+<textarea id="noteInput" placeholder="Gizli notunu yaz..."></textarea>
+<input id="passInput" placeholder="Bu not üçün şifrə qoy. Məs: 3333">
+<button onclick="createLink()">🔐 ŞİFRƏLƏ VƏ LİNK YARAT</button>
+<textarea id="linkOutput" placeholder="Link burada çıxacaq" readonly style="min-height:80px"></textarea>
+<button class="ghost" onclick="copyLink()">📋 Linki kopyala</button>
+<button class="wa" onclick="shareWa()">💬 WhatsApp-la göndər</button>
+</div>
+
+<div id="getTab" style="display:none;flex-direction:column;gap:11px">
+<textarea id="codeInput" placeholder="Sənə gələn linki və ya kodu bura yapışdır" style="min-height:80px"></textarea>
+<input id="openPass" type="password" placeholder="Notun şifrəsini yaz">
+<button onclick="openNote()">✅ QƏBUL ET VƏ AÇ</button>
+<div id="opened"></div>
+</div>
+<p id="err"></p>
 </div>
 
 <script>
-var myPass="";
 function $(id){return document.getElementById(id)}
-function enc(t,p){var r="";for(var i=0;i<t.length;i++)r+=String.fromCharCode(t.charCodeAt(i)^p.charCodeAt(i%p.length));return btoa(unescape(encodeURIComponent(r)))}
-function dec(t,p){try{var s=decodeURIComponent(escape(atob(t))),r="";for(var i=0;i<s.length;i++)r+=String.fromCharCode(s.charCodeAt(i)^p.charCodeAt(i%p.length));return r}catch(e){return ""}}
-function enter(){
-  var p=$("passInput").value.trim();
-  if(!p){$("err").innerText="Kod yaz";return}
-  var saved=localStorage.getItem("defter_pass");
-  if(!saved){localStorage.setItem("defter_pass",enc("ok",p))}
-  else if(dec(saved,p)!=="ok"){$("err").innerText="❌ Kod səhvdir, əvvəl qoyduğun kodu yaz";return}
-  myPass=p; $("auth").style.display="none"; $("app").style.display="flex"; showNotes();
+function enc(t,p){
+  var bytes=new TextEncoder().encode(t), out=[];
+  for(var i=0;i<bytes.length;i++)out.push(bytes[i]^p.charCodeAt(i%p.length));
+  return btoa(String.fromCharCode.apply(null,out));
 }
-function resetAll(){
-  if(!confirm("Kod və bütün notlar silinsin?"))return;
-  localStorage.removeItem("defter_pass");
-  localStorage.removeItem("defter_notes");
-  $("err").innerText="✅ Sıfırlandı, indi yeni kod yazıb AÇ bas";
-  $("passInput").value="";
+function dec(code,p){
+  var bin=atob(code), bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i)^p.charCodeAt(i%p.length);
+  return new TextDecoder().decode(bytes);
 }
-function getNotes(){var raw=localStorage.getItem("defter_notes");if(!raw)return[];try{return JSON.parse(dec(raw,myPass))}catch(e){return[]}}
-function saveNotes(n){localStorage.setItem("defter_notes",enc(JSON.stringify(n),myPass))}
-function addNote(){
-  var b=$("bodyInput").value.trim();
-  if(!b){alert("Not yaz");return}
-  var n=getNotes();
-  n.unshift({t:$("titleInput").value.trim()||"Başlıqsız",b:b,d:new Date().toLocaleString()});
-  saveNotes(n); $("titleInput").value=""; $("bodyInput").value=""; showNotes();
+function showTab(t){
+  $("sendTab").style.display=t=="send"?"flex":"none";
+  $("getTab").style.display=t=="get"?"flex":"none";
+  $("err").innerText="";
 }
-function delNote(i){if(!confirm("Bu not silinsin?"))return;var n=getNotes();n.splice(i,1);saveNotes(n);showNotes()}
-function showNotes(){
-  var q=$("searchInput").value.toLowerCase(), n=getNotes(), h="";
-  n.forEach(function(x,i){
-    if(q && !(x.t+" "+x.b).toLowerCase().includes(q))return;
-    h+='<div class="note"><h3>'+x.t+'</h3><p>'+x.b+'</p><small>'+x.d+'</small><br><button onclick="delNote('+i+')">🗑️ Sil</button></div>';
-  });
-  $("notes").innerHTML=h||"<p style='color:#94a3b8;text-align:center'>Hələ not yoxdur</p>";
+function createLink(){
+  var note=$("noteInput").value.trim(), p=$("passInput").value.trim();
+  if(!note||!p){$("err").innerText="Not və şifrə yaz";return}
+  var code=enc("OK:"+note,p);
+  var link=location.origin+location.pathname+"#"+code;
+  $("linkOutput").value=link;
+  $("err").innerText="✅ Link hazırdır, şifrəni ayrıca de";
+}
+function copyLink(){
+  if(!$("linkOutput").value)return;
+  navigator.clipboard.writeText($("linkOutput").value);
+  $("err").innerText="✅ Kopyalandı";
+}
+function shareWa(){
+  if(!$("linkOutput").value){$("err").innerText="Əvvəl link yarat";return}
+  window.open("https://wa.me/?text="+encodeURIComponent("🔐 Sənə gizli not göndərdim: "+$("linkOutput").value));
+}
+function openNote(){
+  var raw=$("codeInput").value.trim(), p=$("openPass").value.trim();
+  var code=raw.includes("#")?raw.split("#")[1]:raw;
+  if(!code||!p){$("err").innerText="Link və şifrə yaz";return}
+  try{
+    var text=dec(code,p);
+    if(!text.startsWith("OK:"))throw 0;
+    $("opened").innerHTML='<div class="note">'+text.slice(3).replace(/</g,"&lt;")+'</div>';
+    $("err").innerText="✅ Not açıldı";
+  }catch(e){
+    $("opened").innerHTML="";
+    $("err").innerText="❌ Şifrə səhvdir";
+  }
+}
+window.onload=function(){
+  if(location.hash.length>10){
+    showTab("get");
+    $("codeInput").value=location.href;
+    $("err").innerText="🔐 Sənə gizli not gəlib, şifrəni yaz";
+  }
 }
 </script></body></html>
