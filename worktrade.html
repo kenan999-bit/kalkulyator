@@ -32,15 +32,14 @@ button{font-size:13px;cursor:pointer}
 <span style="background:linear-gradient(135deg,#7c3aed,#ec4899);width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px">📈</span>
 <div style="flex:1"><b style="font-size:22px">HOTELS <span class="pink">BİRJA</span></b><br><span style="color:#c4b5fd;font-size:11px;letter-spacing:2px">CANLI BAHŞİŞ BORSASI</span></div>
 <span style="font-size:19px">🔔</span>
-<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #ec4899">
+<img onclick="sayfa('hesab')" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #ec4899;cursor:pointer">
 </div>
 
-<div class="glass" style="margin-top:12px;border-radius:16px;padding:14px">
+<div class="glass" onclick="sayfa('hesab')" style="margin-top:12px;border-radius:16px;padding:14px;cursor:pointer">
 <div style="display:flex;justify-content:space-between;align-items:center">
-<div><span style="color:#bbb;font-size:12px">💰 Demo Balans</span><br><b id="balans" style="font-size:26px">₺10.000</b><br><span id="portfelDeger" style="color:#4ade80;font-size:12px">Portfel: ₺0</span></div>
-<button onclick="demoYatir()" style="background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:900">+ Demo Yatır<br><span style="font-size:11px">₺10.000</span></button>
+<div><span style="color:#bbb;font-size:12px">👤 Hesabım • Demo Balans</span><br><b id="balans" style="font-size:26px">₺10.000</b><br><span id="portfelDeger" style="color:#4ade80;font-size:12px">Portfel: ₺0</span></div>
+<button onclick="event.stopPropagation();demoYatir()" style="background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:900">+ Demo Yatır<br><span style="font-size:11px">₺10.000</span></button>
 </div>
-<div id="portfel"></div>
 </div>
 
 <div class="ticker"><div id="ticker"></div></div>
@@ -76,8 +75,25 @@ button{font-size:13px;cursor:pointer}
 <button onclick="filtre('Side',this)" class="glass" style="color:#fff;padding:7px 14px;border-radius:20px">Side</button>
 <button onclick="filtre('Antalya',this)" class="glass" style="color:#fff;padding:7px 14px;border-radius:20px">Antalya</button>
 </div>
-<div style="display:flex;justify-content:space-between;color:#999;font-size:11px;margin:4px 4px 7px"><span>Ad / Həcm</span><span>Qiymət</span><span>24s %</span></div>
+<div style="display:flex;justify-content:space-between;color:#999;font-size:11px;margin:4px 4px 7px"><span>Ad</span><span>Market Cap</span><span>Bahşiş</span><span>24s %</span></div>
 <div id="liste"></div>
+</div>
+
+<div id="hesabPage" style="display:none;margin-top:12px">
+<div class="glass hotkart" style="border-radius:18px;padding:18px;text-align:center">
+<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=300" style="width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid #ec4899">
+<h2 style="margin:9px 0 2px">Hesabım</h2>
+<span style="color:#bbb;font-size:12px">Demo hesab • Spot</span>
+<div style="display:flex;gap:10px;margin-top:15px;text-align:left">
+<div class="glass" style="flex:1;border-radius:13px;padding:12px"><span style="color:#bbb;font-size:11px">Demo Balans</span><br><b id="hBalans" style="font-size:19px">₺0</b></div>
+<div class="glass" style="flex:1;border-radius:13px;padding:12px"><span style="color:#bbb;font-size:11px">Spot Portfel</span><br><b id="hPortfel" style="font-size:19px;color:#4ade80">₺0</b></div>
+<div class="glass" style="flex:1;border-radius:13px;padding:12px"><span style="color:#bbb;font-size:11px">Ümumi</span><br><b id="hToplam" style="font-size:19px" class="pink">₺0</b></div>
+</div>
+<button onclick="demoYatir()" style="width:100%;margin-top:13px;padding:13px;border:0;border-radius:13px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900">+ Demo Yatır ₺10.000</button>
+</div>
+<h3 style="margin:17px 2px 9px">📦 Aldığım Spot Mallar</h3>
+<div id="hesabPortfel"></div>
+<button onclick="sayfa('hotels')" style="width:100%;padding:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900;margin-top:10px">⬅️ Birjaya Dön</button>
 </div>
 
 <div id="detayPage" style="display:none;margin-top:12px"><div id="detay"></div>
@@ -100,11 +116,11 @@ button{font-size:13px;cursor:pointer}
 </div>
 
 <div class="bottom">
-<span><b>🏠<br>Əsas</b></span>
+<span onclick="sayfa('hotels')"><b>🏠<br>Əsas</b></span>
 <span onclick="sayfa('gl')">📊<br>Borsa</span>
 <span class="centerbtn" onclick="sayfa('hotels')">📈</span>
 <span onclick="sayfa('hotels')">🏨<br>Otellər</span>
-<span>👤<br>Profil</span>
+<span onclick="sayfa('hesab')">👤<br>Hesab</span>
 </div>
 
 <script>
@@ -120,23 +136,25 @@ let data=[
 ["Kempinski The Dome","KEMP","Belek",1265],["Barut Lara","BARL","Lara",1255],["Royal Wings","ROYW","Lara",1215],["Royal Holiday Palace","ROYH","Lara",1205],["Adalya Elite Lara","ADA","Lara",1080],
 ["Nirvana Cosmopolitan","NIR","Lara",1235],["Swandor Topkapi Palace","SWAN","Lara",990],["Kremlin Palace","KREM","Lara",970],["Miracle Resort","MIR","Lara",1000],["Baia Lara","BAIA","Lara",1010],
 ["Fame Residence Lara","FAME","Lara",940],["Grand Park Lara","GRAND","Lara",920],["Akra Hotel","AKRA","Antalya",1150],["Royal Dragon","ROYD","Side",1180],["Royal Taj Mahal","ROYT","Side",1170]];
-let oteller=data.map((d,i)=>({name:d[0],kod:d[1],bolge:d[2],base:d[3],deg:0,img:sekiller[i%10],hist:Array.from({length:20},()=>d[3]*(0.92+Math.random()*0.16))}));
+let oteller=data.map((d,i)=>({name:d[0],kod:d[1],bolge:d[2],base:d[3],deg:0,img:sekiller[i%10]}));
 let aktifFiltre='All',saatAcik=false,detayOtel=null;
 let balans=parseFloat(localStorage.getItem('demoBalans')||10000);
-let portfel=JSON.parse(localStorage.getItem('demoPortfel')||'{}');
+let portfel=JSON.parse(localStorage.getItem('demoPortfel2')||'{}');
+// köhnə formatı çevir
+let kohne=JSON.parse(localStorage.getItem('demoPortfel')||'{}');
+Object.keys(kohne).forEach(k=>{if(!portfel[k]&&typeof kohne[k]=='number')portfel[k]={adet:kohne[k],xerc:0}});
 let hefte=Math.floor(Date.now()/604800000);
 function rnd(s){let x=Math.sin(s)*10000;return x-Math.floor(x)}
 let secilen=oteller[Math.floor(rnd(hefte)*oteller.length)];
 let yer5=1+Math.floor(rnd(hefte+1)*4);
 let gun=Math.floor((Date.now()-hefte*604800000)/86400000);
 secilen.deg=8+(gun+(Date.now()%86400000)/86400000)*9+rnd(hefte+2)*8;
-secilen.hist=secilen.hist.map((v,i)=>v*(1+i*0.02));
-function kaydet(){localStorage.setItem('demoBalans',balans);localStorage.setItem('demoPortfel',JSON.stringify(portfel))}
+function kaydet(){localStorage.setItem('demoBalans',balans);localStorage.setItem('demoPortfel2',JSON.stringify(portfel))}
 function demoYatir(){balans+=10000;kaydet();ciz();alert('✅ Demo ₺10.000 yatırıldı')}
 function para(x){return '₺'+x.toLocaleString('tr-TR',{maximumFractionDigits:2})}
 function saatToggle(){saatAcik=!saatAcik;ciz()}
 function sayfa(p){
- ['hotels','detay','compare','gl'].forEach(x=>document.getElementById(x=='hotels'?'mainPage':x+'Page').style.display=p==x?'block':'none');
+ ['hotels','detay','compare','gl','hesab'].forEach(x=>document.getElementById(x=='hotels'?'mainPage':x+'Page').style.display=p==x?'block':'none');
  document.getElementById('tabHotels').className='tab '+(p=='hotels'||p=='detay'?'aktif':'');
  document.getElementById('tabCompare').className='tab '+(p=='compare'?'aktif':'');
  document.getElementById('tabGL').className='tab '+(p=='gl'?'aktif':'');
@@ -158,56 +176,99 @@ function fiyat(o,s){return fiyatNum(o,s).toFixed(2)}
 function mcap(o){return (o.base*0.011*(1+o.deg/100)).toFixed(1)}
 function puan(o,ek){return Math.max(4.5,Math.min(9.8,(o.base-850)/75+ek)).toFixed(1)}
 function satir(ad,p){return '<div style="display:flex;justify-content:space-between"><span>'+ad+'</span><b class="pink">'+p+' / 10</b></div><div class="bar"><div style="width:'+(p*10)+'%"></div></div>'}
-function grafik(o,w,h,renk){
- let mn=Math.min(...o.hist),mx=Math.max(...o.hist),rg=(mx-mn)||1;
- let pts=o.hist.map((v,i)=>(i/(o.hist.length-1)*w)+','+(h-3-((v-mn)/rg)*(h-6))).join(' ');
- return '<svg width="'+w+'" height="'+h+'"><polyline points="'+pts+'" fill="none" stroke="'+(renk||(o.deg>=0?'#22ff88':'#ff3355'))+'" stroke-width="2"/></svg>';
+// MUM QRAFIKI: 01.01.2026-dan bu gune
+function mumlar(o){
+ let baslangic=new Date('2026-01-01T00:00:00');
+ let gunSayi=Math.max(1,Math.floor((Date.now()-baslangic)/86400000));
+ let idx=oteller.indexOf(o),qiymet=o.base/6.2*0.55,mum=[];
+ for(let d=0;d<=gunSayi;d++){
+  let r1=rnd(idx*10000+d*7+1),r2=rnd(idx*10000+d*7+2),r3=rnd(idx*10000+d*7+3);
+  let acilis=qiymet;
+  let deyisim=(r1-0.46)*0.06+(o==secilen?0.0015:0);
+  let baglanis=acilis*(1+deyisim);
+  let yuksek=Math.max(acilis,baglanis)*(1+r2*0.025);
+  let asagi=Math.min(acilis,baglanis)*(1-r3*0.025);
+  mum.push({t:new Date(baslangic.getTime()+d*86400000),a:acilis,b:baglanis,y:yuksek,s:asagi});
+  qiymet=baglanis;
+ }
+ // son mumu canli qiymete bagla
+ let s=seansBul(),canli=fiyatNum(o,s),son=mum[mum.length-1];
+ son.b=canli;son.y=Math.max(son.y,canli);son.s=Math.min(son.s,canli);
+ return mum;
+}
+function mumQrafik(o,w,h){
+ let mum=mumlar(o).slice(-60);
+ let mx=Math.max(...mum.map(m=>m.y)),mn=Math.min(...mum.map(m=>m.s)),rg=(mx-mn)||1;
+ let cw=w/mum.length,bw=Math.max(3,cw*0.62),svg='';
+ mum.forEach((m,i)=>{
+  let x=i*cw+cw/2,renk=m.b>=m.a?'#22ff88':'#ff3355';
+  let yY=8+(mx-m.y)/rg*(h-16),yS=8+(mx-m.s)/rg*(h-16);
+  let yA=8+(mx-m.a)/rg*(h-16),yB=8+(mx-m.b)/rg*(h-16);
+  let ust=Math.min(yA,yB),alt=Math.max(yA,yB);
+  svg+='<line x1="'+x+'" y1="'+yY+'" x2="'+x+'" y2="'+yS+'" stroke="'+renk+'" stroke-width="1.4"/>'
+      +'<rect x="'+(x-bw/2)+'" y="'+ust+'" width="'+bw+'" height="'+Math.max(2,alt-ust)+'" fill="'+renk+'" rx="1"/>';
+ });
+ let ilk=mum[0].t,son=mum[mum.length-1].t;
+ let fmt=d=>d.toLocaleDateString('az-AZ',{day:'2-digit',month:'2-digit',year:'2-digit'});
+ return '<svg width="'+w+'" height="'+h+'" style="background:rgba(0,0,0,.3);border-radius:12px">'+svg+'</svg>'
+ +'<div style="display:flex;justify-content:space-between;font-size:10px;color:#999;margin-top:4px"><span>'+fmt(ilk)+'</span><span>🕯️ Günlük mum • 01.01.2026-dan</span><span>'+fmt(son)+'</span></div>';
 }
 function al(){
  let o=detayOtel,s=seansBul(),m=parseFloat(document.getElementById('miktar').value);
  if(!m||m<=0)return alert('Məbləğ yaz qaqam');
  if(m>balans)return alert('❌ Balans çatmır, Demo Yatır vur');
- balans-=m;portfel[o.kod]=(portfel[o.kod]||0)+m/fiyatNum(o,s);kaydet();ciz();
- alert('✅ ALINDI: '+o.name+'\n'+para(m));
+ balans-=m;
+ if(!portfel[o.kod])portfel[o.kod]={adet:0,xerc:0};
+ portfel[o.kod].adet+=m/fiyatNum(o,s);portfel[o.kod].xerc+=m;
+ kaydet();ciz();alert('✅ ALINDI: '+o.name+'\n'+para(m)+'\nHesabında görünür');
 }
 function sat(){
  let o=detayOtel,s=seansBul(),m=parseFloat(document.getElementById('miktar').value);
- let adet=portfel[o.kod]||0,deger=adet*fiyatNum(o,s);
+ let p=portfel[o.kod]||{adet:0,xerc:0},deger=p.adet*fiyatNum(o,s);
  if(!m||m<=0)return alert('Məbləğ yaz qaqam');
  if(m>deger)return alert('❌ Səndə bu qədər yoxdur\nVarın: '+para(deger));
- balans+=m;portfel[o.kod]=adet-m/fiyatNum(o,s);
- if(portfel[o.kod]<0.0001)delete portfel[o.kod];
+ let oran=m/deger;
+ balans+=m;p.adet-=m/fiyatNum(o,s);p.xerc-=p.xerc*oran;
+ if(p.adet<0.0001)delete portfel[o.kod];else portfel[o.kod]=p;
  kaydet();ciz();alert('✅ SATILDI: '+o.name+'\n'+para(m));
 }
 function kart(o,i,s){
  let renk=o.deg>=0?'#4ade80':'#fb7185';
- let sahip=portfel[o.kod]?' <span style="color:#4ade80;font-size:11px">● Portfeldə</span>':'';
+ let sahip=portfel[o.kod]?' <span style="color:#4ade80;font-size:11px">● Hesabda</span>':'';
  return '<div onclick="otelAc('+oteller.indexOf(o)+')" class="glass '+(o==secilen?'hotkart':'')+'" style="display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:14px;margin-bottom:7px;cursor:pointer">'
  +'<span style="color:#999;font-size:12px;min-width:18px">'+i+'</span>'
  +'<img src="'+o.img+'" style="width:42px;height:42px;border-radius:50%;object-fit:cover">'
- +'<div style="flex:1;min-width:0"><b style="font-size:14px">'+o.kod+'</b><span style="color:#999;font-size:11px"> /TRY</span>'+sahip+'<br><span style="color:#aaa;font-size:11px">'+o.name+' • Həcm ₺'+mcap(o)+'M</span></div>'
- +grafik(o,52,24)
- +'<div style="text-align:right;min-width:82px"><b>'+fiyat(o,s)+'</b><br><span style="color:#999;font-size:11px">₺ '+fiyat(o,s)+'</span></div>'
+ +'<div style="flex:1;min-width:0"><b style="font-size:14px">'+o.name+'</b>'+sahip+'<br><span style="color:#aaa;font-size:11px">'+o.kod+' • '+o.bolge+'</span></div>'
+ +'<div style="text-align:right;min-width:76px"><span style="color:#999;font-size:10px">Market Cap</span><br><b style="font-size:13px">₺'+mcap(o)+'M</b></div>'
+ +'<div style="text-align:right;min-width:76px"><span style="color:#999;font-size:10px">Bahşiş</span><br><b>₺'+fiyat(o,s)+'</b></div>'
  +'<span style="background:'+(o.deg>=0?'#16a34a':'#dc2626')+';padding:7px 0;width:72px;text-align:center;border-radius:8px;font-weight:bold;font-size:12px">'+(o.deg>=0?'+':'')+o.deg.toFixed(2)+'%</span>'
  +'</div>';
 }
 function compareKart(o,s,galip){
- return '<div class="glass" style="flex:1;border-radius:16px;overflow:hidden;text-align:center;'+(galip?'border:2px solid #ec4899':'')+'"><img src="'+o.img+'" style="width:100%;height:90px;object-fit:cover"><div style="padding:11px"><div style="font-size:24px">'+(galip?'🏆':'🏨')+'</div><b>'+o.name+'</b><br><span style="color:#aaa;font-size:12px">'+o.kod+' • '+o.bolge+'</span><hr style="border-color:#4c1d95">💰 Bahşiş<br><b style="font-size:20px">₺ '+fiyat(o,s)+'</b><br><span style="color:'+(o.deg>=0?'#4ade80':'#fb7185')+'">'+(o.deg>=0?'▲':'▼')+' '+Math.abs(o.deg).toFixed(2)+'%</span><br>'+grafik(o,110,36)+'<br><b class="pink" style="font-size:17px">₺ '+mcap(o)+'M</b><br><span style="color:#aaa;font-size:12px">Market Cap</span></div></div>';
+ return '<div class="glass" style="flex:1;border-radius:16px;overflow:hidden;text-align:center;'+(galip?'border:2px solid #ec4899':'')+'"><img src="'+o.img+'" style="width:100%;height:90px;object-fit:cover"><div style="padding:11px"><div style="font-size:24px">'+(galip?'🏆':'🏨')+'</div><b>'+o.name+'</b><br><span style="color:#aaa;font-size:12px">'+o.kod+' • '+o.bolge+'</span><hr style="border-color:#4c1d95">💰 Bahşiş<br><b style="font-size:20px">₺ '+fiyat(o,s)+'</b><br><span style="color:'+(o.deg>=0?'#4ade80':'#fb7185')+'">'+(o.deg>=0?'▲':'▼')+' '+Math.abs(o.deg).toFixed(2)+'%</span><br><b class="pink" style="font-size:17px">₺ '+mcap(o)+'M</b><br><span style="color:#aaa;font-size:12px">Market Cap</span></div></div>';
 }
 function topSatir(o,renk){
- return '<div onclick="otelAc('+oteller.indexOf(o)+')" style="display:flex;align-items:center;gap:8px;margin-top:11px;cursor:pointer"><img src="'+o.img+'" style="width:42px;height:42px;border-radius:50%;object-fit:cover"><div style="flex:1;min-width:0"><b style="font-size:12px">'+o.name.toUpperCase()+'</b><br><span style="color:#bbb;font-size:11px">'+o.bolge+'</span></div>'+grafik(o,46,20,renk)+'<b style="color:'+renk+';font-size:13px">'+(o.deg>=0?'+':'')+o.deg.toFixed(2)+'%</b></div>';
+ return '<div onclick="otelAc('+oteller.indexOf(o)+')" style="display:flex;align-items:center;gap:8px;margin-top:11px;cursor:pointer"><img src="'+o.img+'" style="width:42px;height:42px;border-radius:50%;object-fit:cover"><div style="flex:1;min-width:0"><b style="font-size:12px">'+o.name.toUpperCase()+'</b><br><span style="color:#bbb;font-size:11px">'+o.bolge+'</span></div><b style="color:'+renk+';font-size:13px">'+(o.deg>=0?'+':'')+o.deg.toFixed(2)+'%</b></div>';
 }
 function ciz(){
  let q=document.getElementById('search').value.toLowerCase(),s=seansBul();
  let pDeger=0,pHtml='';
  Object.keys(portfel).forEach(k=>{
   let o=oteller.find(x=>x.kod==k);if(!o)return;
-  let d=portfel[k]*fiyatNum(o,s);pDeger+=d;
-  pHtml+='<div onclick="otelAc('+oteller.indexOf(o)+')" style="display:flex;justify-content:space-between;margin-top:9px;font-size:13px;cursor:pointer"><span>● '+o.kod+'</span><b>'+para(d)+'</b></div>';
+  let p=portfel[k],d=p.adet*fiyatNum(o,s),qazanc=d-p.xerc;pDeger+=d;
+  let renk=qazanc>=0?'#4ade80':'#fb7185';
+  pHtml+='<div onclick="otelAc('+oteller.indexOf(o)+')" class="glass" style="display:flex;align-items:center;gap:10px;padding:11px;border-radius:14px;margin-bottom:8px;cursor:pointer">'
+  +'<img src="'+o.img+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover">'
+  +'<div style="flex:1;min-width:0"><b>'+o.name+'</b><br><span style="color:#aaa;font-size:11px">'+o.kod+' • Aldığın: '+para(p.xerc)+'</span></div>'
+  +'<div style="text-align:right"><b>'+para(d)+'</b><br><span style="color:'+renk+';font-size:12px">'+(qazanc>=0?'+':'')+para(qazanc)+'</span></div></div>';
  });
+ if(!pHtml)pHtml='<div class="glass" style="padding:16px;border-radius:14px;text-align:center;color:#bbb">Hələ spot mal almamısan<br><span style="font-size:12px">Otelə vur, AL bas, burda görünəcək</span></div>';
  document.getElementById('balans').innerText=para(balans);
  document.getElementById('portfelDeger').innerText='Portfel: '+para(pDeger)+' • Ümumi: '+para(balans+pDeger);
- document.getElementById('portfel').innerHTML=pHtml;
+ document.getElementById('hBalans').innerText=para(balans);
+ document.getElementById('hPortfel').innerText=para(pDeger);
+ document.getElementById('hToplam').innerText=para(balans+pDeger);
+ document.getElementById('hesabPortfel').innerHTML=pHtml;
  document.getElementById('bazar').innerHTML=s.acik?'● Birja: Açıq':'● Birja: Bağlı';
  document.getElementById('bazar').style.color=s.acik?'#4ade80':'#fb7185';
  let tick='<span style="background:rgba(236,72,153,.18);color:#f9a8d4;padding:4px 10px;border-radius:8px;font-weight:bold">● CANLI</span> &nbsp; '+oteller.slice(0,14).map(o=>'<b>'+o.kod+'</b> <span style="color:'+(o.deg>=0?'#4ade80':'#fb7185')+'">'+(o.deg>=0?'+':'')+o.deg.toFixed(2)+'%</span> &nbsp;&nbsp; ').join('');
@@ -215,15 +276,15 @@ function ciz(){
  document.getElementById('seans').innerHTML='<b style="color:'+(s.acik?'#4ade80':'#e879f9')+'">● '+s.ad+'</b><br><span style="font-size:11px;color:#aaa">Bahşişler CANLI oynuyor • Her 3 saniyede güncelleniyor</span><br><button onclick="saatToggle()" style="background:transparent;border:1.5px solid #ec4899;color:#ec4899;padding:6px 14px;border-radius:30px;font-weight:bold;cursor:pointer;margin-top:7px">Servis Saatları ›</button>'+(saatAcik?'<div style="text-align:left;margin-top:10px;line-height:1.8;font-size:13px">🍳 Kahvaltı <b style="float:right">06:00-11:00</b><br>🍽️ Öğle <b style="float:right">12:30-15:00</b><br>🌙 Akşam <b style="float:right">18:30-21:00</b><br>🌃 Gece <b style="float:right">23:00-01:00</b></div>':'');
  if(detayOtel){
   let o=detayOtel,i=oteller.indexOf(o);
-  let adet=portfel[o.kod]||0,deger=adet*fiyatNum(o,s);
+  let p=portfel[o.kod]||{adet:0,xerc:0},deger=p.adet*fiyatNum(o,s);
   let eskiMiktar=document.getElementById('miktar')?document.getElementById('miktar').value:'1000';
   document.getElementById('detay').innerHTML='<div class="glass hotkart" style="border-radius:18px;overflow:hidden"><img src="'+o.img+'" style="width:100%;height:210px;object-fit:cover"><div style="padding:16px">'
   +'<div style="display:flex;justify-content:space-between;align-items:center"><div><h2 style="margin:0" class="pink">'+o.name+'</h2><span style="color:#aaa">📍 '+o.bolge+', Antalya • '+o.kod+'/TRY</span><br><span style="color:#FFD700">★★★★★</span></div>'
   +'<span style="background:rgba(20,83,45,.75);color:'+(o.deg>=0?'#4ade80':'#fb7185')+';padding:7px 13px;border-radius:12px;font-weight:bold">'+(o.deg>=0?'+':'')+o.deg.toFixed(2)+'% ↗</span></div>'
-  +'<div style="text-align:center;margin-top:12px"><span style="color:#bbb;font-size:12px">Bahşiş Qiyməti</span><br><b style="font-size:30px">₺ '+fiyat(o,s)+'</b><br><span class="pink" style="font-weight:bold">₺ '+mcap(o)+'M</span> <span style="color:#aaa;font-size:12px">Market Cap</span><br><br>'+grafik(o,320,100)+'</div>'
+  +'<div style="text-align:center;margin-top:12px"><span style="color:#bbb;font-size:12px">Bahşiş Qiyməti</span><br><b style="font-size:30px">₺ '+fiyat(o,s)+'</b><br><span class="pink" style="font-weight:bold">₺ '+mcap(o)+'M</span> <span style="color:#aaa;font-size:12px">Market Cap</span><br><br>'+mumQrafik(o,330,150)+'</div>'
   +'<div class="glass" style="border-radius:14px;padding:13px;margin-top:13px"><b>📊 Spot</b> <span style="color:#aaa;font-size:12px">Demo</span>'
   +'<div style="display:flex;justify-content:space-between;margin-top:9px;font-size:13px"><span>Balansın</span><b>'+para(balans)+'</b></div>'
-  +'<div style="display:flex;justify-content:space-between;margin-top:5px;font-size:13px"><span>Səndə var</span><b style="color:#4ade80">'+para(deger)+'</b></div>'
+  +'<div style="display:flex;justify-content:space-between;margin-top:5px;font-size:13px"><span>Hesabında var</span><b style="color:#4ade80">'+para(deger)+'</b></div>'
   +'<input id="miktar" type="number" value="'+eskiMiktar+'" placeholder="Məbləğ ₺" style="width:100%;padding:13px;border-radius:12px;border:1px solid rgba(168,85,247,.5);background:#16042e;color:#fff;box-sizing:border-box;margin-top:11px;font-size:16px">'
   +'<div style="display:flex;gap:7px;margin-top:8px">'
   +[500,1000,2500,5000].map(x=>'<button onclick="document.getElementById(\'miktar\').value='+x+'" class="glass" style="flex:1;color:#fff;padding:8px;border-radius:10px">₺'+x+'</button>').join('')
@@ -255,7 +316,6 @@ document.getElementById('otel2').value=1;
 setInterval(()=>{let s=seansBul();oteller.forEach(o=>{
  if(o==secilen)o.deg=Math.min(85,o.deg+Math.random()*0.25*s.hiz);
  else o.deg=Math.max(-12,Math.min(18,o.deg+(Math.random()*1.6-0.8)*s.hiz));
- o.hist.push(o.base*(1+o.deg/100));o.hist.shift();
 });ciz()},3000);
 ciz();
 </script>
