@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Şifrəli Dəftər 🔐</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#020617;color:#fff;min-height:100vh}
+header{background:#0f172a;padding:16px;text-align:center;border-bottom:1px solid #1e293b}
+header h2{margin:0}header p{margin:4px 0 0;color:#94a3b8;font-size:13px}
+.screen{padding:18px;display:flex;flex-direction:column;gap:11px;max-width:600px;margin:auto}
+input,textarea{padding:15px;border-radius:14px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:16px;width:100%;font-family:Arial}
+textarea{min-height:120px;resize:vertical}
+button{padding:15px;border:0;border-radius:14px;background:#22c55e;color:#000;font-weight:900;font-size:16px;cursor:pointer}
+.ghost{background:#1e293b!important;color:#fff!important}
+.lock{background:#ef4444!important;color:#fff!important}
+.note{background:#0f172a;border:1px solid #1e293b;padding:14px;border-radius:14px}
+.note h3{margin:0 0 6px}.note p{margin:0;color:#cbd5e1;white-space:pre-wrap;line-height:1.5}
+.note small{color:#64748b}.note button{margin-top:10px;padding:9px 14px;font-size:14px;background:#ef4444;color:#fff}
+#err{color:#f87171;text-align:center}
+</style></head><body>
+<header><h2>🔐 Şifrəli Dəftər</h2><p id="sub">Notların ancaq sənə görünür</p></header>
+
+<div id="auth" class="screen">
+<input id="pass" type="password" placeholder="Kodunu yaz">
+<button onclick="enter()">AÇ 🔓</button>
+<p id="err"></p>
+<p style="color:#94a3b8;text-align:center;font-size:14px">İlk dəfədirsə, istədiyin kodu yaz, dəftər o kodla yaranacaq.</p>
+</div>
+
+<div id="app" class="screen" style="display:none">
+<input id="title" placeholder="Notun başlığı">
+<textarea id="body" placeholder="Notunu yaz..."></textarea>
+<button onclick="
