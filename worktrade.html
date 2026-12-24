@@ -32,15 +32,7 @@ button{font-size:13px}
 <div class="glass" style="flex:1;padding:11px;border-radius:14px"><b>🚀 En Çok Artanlar</b><br><br><div id="artan"></div></div>
 <div class="glass" style="flex:1;padding:11px;border-radius:14px"><b>📉 En Çok Düşenler</b><br><br><div id="dusen"></div></div>
 </div>
-<select id="dept" onchange="ciz()" style="margin-top:12px">
-<option value="FB">💼 Departman: Garson (F&B - Genel)</option>
-<option value="Garson">💼 Departman: Garson / Servis</option>
-<option value="Barmen">🍹 Departman: Barmen</option>
-<option value="Housekeeping">🧹 Departman: Housekeeping</option>
-<option value="Resepsiyon">🛎️ Departman: Resepsiyon</option>
-<option value="Mutfak">👨‍🍳 Departman: Mutfak</option>
-</select>
-<input id="search" oninput="ciz()" placeholder="🔍 Otel ara..." class="glass" style="width:100%;padding:11px;border-radius:12px;color:#fff;margin-top:10px;box-sizing:border-box;font-size:14px">
+<input id="search" oninput="ciz()" placeholder="🔍 Otel ara..." class="glass" style="width:100%;padding:11px;border-radius:12px;color:#fff;margin-top:12px;box-sizing:border-box;font-size:14px">
 <div style="display:flex;gap:7px;margin-top:10px;flex-wrap:wrap">
 <button onclick="filtre('All',this)" style="background:#2b5cff;color:#fff;border:0;padding:7px 13px;border-radius:20px">All</button>
 <button onclick="filtre('Fav',this)" class="glass" style="color:#fff;padding:7px 13px;border-radius:20px">❤️ Favoriler</button>
@@ -50,7 +42,7 @@ button{font-size:13px}
 <button onclick="filtre('Side',this)" class="glass" style="color:#fff;padding:7px 13px;border-radius:20px">Side</button>
 <button onclick="filtre('Antalya',this)" class="glass" style="color:#fff;padding:7px 13px;border-radius:20px">Antalya</button>
 </div>
-<div style="display:flex;justify-content:space-between;color:#aaa;margin:15px 5px 5px;font-size:13px"><span>❤️ &nbsp; # &nbsp; Otel</span><span id="baslik">Bahşiş</span></div>
+<div style="display:flex;justify-content:space-between;color:#aaa;margin:15px 5px 5px;font-size:13px"><span>❤️ &nbsp; # &nbsp; Otel</span><span>Bahşiş</span></div>
 <div id="liste"></div>
 </div>
 
@@ -131,7 +123,6 @@ let oteller=[
 {name:"Royal Taj Mahal",kod:"ROYT",bolge:"Side",tip:"Yüksek",base:1170,deg:0},
 ];
 let aktifFiltre='All',saatAcik=false,detayOtel=null;
-let deptName={FB:"Garson (F&B)",Garson:"Garson",Barmen:"Barmen",Housekeeping:"Housekeeping",Resepsiyon:"Resepsiyon",Mutfak:"Mutfak"};
 let hefte=Math.floor(Date.now()/604800000);
 function rnd(s){let x=Math.sin(s)*10000;return x-Math.floor(x)}
 let secilen=oteller[Math.floor(rnd(hefte)*oteller.length)];
@@ -174,9 +165,8 @@ function compareKart(o,s,galip){
 }
 function ciz(){
  let q=document.getElementById('search').value.toLowerCase();
- let d=document.getElementById('dept').value,s=seansBul();
+ let s=seansBul();
  document.getElementById('seans').innerHTML='<b style="color:'+(s.acik?'#25D366':'#FFD700')+'">● '+s.ad+'</b><br><span style="font-size:11px;color:#aaa">Bahşişler şu an CANLI oynuyor • Her 3 saniyede güncelleniyor</span><br><span style="font-size:12px">🕐 Açılış <b>06:00</b> • Kapanış <b>01:00</b></span><br><button onclick="saatToggle()" style="background:transparent;border:1.5px solid #25D366;color:#25D366;padding:6px 14px;border-radius:30px;font-weight:bold;cursor:pointer;margin-top:7px">Servis Saatları ›</button>'+(saatAcik?'<div style="text-align:left;margin-top:10px;line-height:1.8;font-size:13px">🍳 Kahvaltı <b style="float:right">06:00-11:00</b><br>🍽️ Öğle <b style="float:right">12:30-15:00</b><br>🌙 Akşam <b style="float:right">18:30-21:00</b><br>🌃 Gece <b style="float:right">23:00-01:00</b></div>':'');
- document.getElementById('baslik').innerText='Bahşiş '+deptName[d];
  if(detayOtel){
   let o=detayOtel,i=oteller.indexOf(o);
   document.getElementById('detay').innerHTML='<div class="glass" style="padding:16px;border-radius:16px"><div style="text-align:center"><span style="background:linear-gradient(135deg,#2b5cff,#7c3aed);width:56px;height:56px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:24px">'+o.name[0]+'</span><h2 style="margin:8px 0 2px">'+o.name+'</h2><span style="color:#aaa">'+o.kod+' • '+o.bolge+' • '+o.tip+'</span><br><br><b style="font-size:22px">Bahşiş ₺'+fiyat(o,s)+'</b> <span style="color:'+(o.deg>=0?'#25D366':'#ff4d4d')+'">'+(o.deg>=0?'▲':'▼')+' '+Math.abs(o.deg).toFixed(2)+'%</span><br><span style="color:#FFD700;font-weight:bold">₺'+mcap(o)+' Mr</span> <span style="color:#aaa;font-size:12px">Market Cap</span></div><hr style="border-color:#333;margin:15px 0">'
