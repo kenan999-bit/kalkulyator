@@ -44,7 +44,6 @@ button{cursor:pointer;font-size:13px}
 <div id="tabHotels" class="tab aktif" onclick="sayfa('hotels')">🏨 BAZAR</div>
 <div id="tabCompare" class="tab" onclick="sayfa('compare')">📊 COMPARE</div>
 <div id="tabGL" class="tab" onclick="sayfa('gl')">🏆 GAINERS</div></div>
-
 <div id="mainPage">
 <div style="display:flex;justify-content:space-between;margin:14px 2px 9px"><span>Spot Bazar</span>
 <span id="bazar" style="background:rgba(20,83,45,.7);color:#4ade80;padding:5px 11px;border-radius:20px;font-size:12px"></span></div>
@@ -57,7 +56,6 @@ button{cursor:pointer;font-size:13px}
 <select id="siralama" onchange="ciz()" style="width:130px;flex-shrink:0"><option value="v">Bahşiş ↓</option><option value="q">Qiymət ↓</option><option value="f">24s % ↓</option><option value="m">Market Cap ↓</option><option value="h">Həcm ↓</option></select></div>
 <div id="filtreler" style="display:flex;gap:7px;margin:10px 0;flex-wrap:wrap"></div>
 <div id="liste"></div></div>
-
 <div id="hesabPage" style="display:none;margin-top:12px">
 <div id="hesabYarat" class="glass hot" style="border-radius:18px;padding:18px;text-align:center">
 <div style="font-size:44px">👤</div><h2>Hesab Yarat</h2>
@@ -84,7 +82,6 @@ button{cursor:pointer;font-size:13px}
 <h3>⏳ Açıq Əmrlər</h3><div id="acikEmirler"></div>
 <h3>🧾 Əməliyyat Tarixçəsi</h3><div id="islemler"></div></div>
 <button onclick="sayfa('hotels')" style="width:100%;padding:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900;margin-top:10px">⬅️ Birjaya Dön</button></div>
-
 <div id="detayPage" style="display:none;margin-top:12px"><div id="detay"></div>
 <button onclick="sayfa('hotels')" style="width:100%;padding:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900;margin-top:10px">⬅️ Bazara Dön</button></div>
 <div id="qrafikPage" style="display:none;margin-top:12px"><div id="qrafikEkran"></div>
@@ -95,11 +92,9 @@ button{cursor:pointer;font-size:13px}
 <div id="glPage" style="display:none;margin-top:12px"><h2 style="color:#4ade80">Gainers</h2><div id="gainers"></div>
 <h2 style="color:#ff4d4d">Losers</h2><div id="losers"></div></div>
 <p style="text-align:center;color:#888;font-size:11px">© 2026 HOTELS BİRJA • Sahib: Kenan • Komissiya 0.1%</p></div>
-
 <div class="bottom"><span onclick="sayfa('hotels')"><b style="color:#ec4899">🏠<br>Əsas</b></span>
 <span onclick="sayfa('gl')">📊<br>Bazar</span><span class="center" onclick="sayfa('hotels')">📈</span>
 <span onclick="sayfa('hesab')">👛<br>Portfel</span><span onclick="sayfa('hesab')">👤<br>Hesab</span></div>
-
 <script>
 let img=['1566073771259-6a8506099945','1582719508461-905c673771fd','1571896349842-33c89424de2d','1520250497591-112f2f40a3f4','1540541338287-41700207dee6','1551882547-ff40c63fe5fa','1445019980597-93fa8acb246c','1571003123894-1f0594d2b5d9','1568084680786-a84f91d1153c','1519449556851-5720b33024e7'].map(x=>'https://images.unsplash.com/photo-'+x+'?w=900');
 let data=[["Maxx Royal Kemer","MAXX","Kemer",1550],["Rixos Premium Belek","RIXOS","Belek",1465],["Regnum Carya","REGNUM","Belek",1409],["Maxx Royal Belek","MAXXB","Belek",1428],["Cornelia Diamond","CORN","Belek",1431],["Akka Antedon","ANT","Beldibi",1350],["Selectum Luxury","SEL","Belek",1380],["Barut Hemera","BAR","Side",1250],["Kaya Palazzo","KAY","Belek",1190],["Cullinan Belek","CUL","Belek",1475],["Royal Seginus","ROY","Lara",1320],["Titanic Mardan Palace","TIT","Lara",1410],["Delphin Imperial","DEL","Lara",1290],["Concorde De Luxe","CON","Lara",1260],["Liberty Lara","LIB","Lara",1240],["Sherwood Exclusive Lara","SHER","Lara",980],["Voyage Belek","VOYAGE","Belek",1310],["Papillon Ayscha","PAP","Belek",1280],["Sueno Deluxe Belek","SUE","Belek",1275],["Trendy Lara","TRE","Lara",950],["Akka Alinda","AKA","Kemer",1210],["Amara Dolce Vita","AMA","Kemer",1220],["Rixos Sungate","SUN","Kemer",1305],["Von Resort","VON","Side",1030],["Dobedan Exclusive Belek","DOBE","Belek",1230],["Dobedan World Palace","DOBW","Kemer",1200],["Dobedan Beach Resort","DOBB","Side",1020],["Sailors Beach Club","SAIL","Kemer",960],["NG Phaselis Bay","NG","Kemer",1390],["Gloria Serenity","GLOR","Belek",1360],["Calista Luxury","CAL","Belek",1300],["Susesi Luxury","SUS","Belek",1270],["Ela Excellence","ELA","Belek",1285],["Sirene Belek","SIR","Belek",1050],["Papillon Zeugma","PAPZ","Belek",1245],["Kempinski The Dome","KEMP","Belek",1265],["Barut Lara","BARL","Lara",1255],["Royal Wings","ROYW","Lara",1215],["Royal Holiday Palace","ROYH","Lara",1205],["Adalya Elite Lara","ADA","Lara",1080],["Nirvana Cosmopolitan","NIR","Lara",1235],["Swandor Topkapi Palace","SWAN","Lara",990],["Kremlin Palace","KREM","Lara",970],["Miracle Resort","MIR","Lara",1000],["Baia Lara","BAIA","Lara",1010],["Fame Residence Lara","FAME","Lara",940],["Grand Park Lara","GRAND","Lara",920],["Akra Hotel","AKRA","Antalya",1150],["Royal Dragon","ROYD","Side",1180],["Royal Taj Mahal","ROYT","Side",1170]];
@@ -112,182 +107,71 @@ let demoVerildi=localStorage.getItem('demoVerildi')=='1';
 let balans=+localStorage.getItem('demoBalans')||0;
 let portfel=JSON.parse(localStorage.getItem('demoPortfel2')||'{}');
 let etki=JSON.parse(localStorage.getItem('yatirimEtki')||'{}');
-if(!localStorage.getItem('etkiDuzelt2')){
- Object.keys(etki).forEach(k=>etki[k]=etki[k]/8);
- localStorage.setItem('etkiDuzelt2','1');
- localStorage.setItem('yatirimEtki',JSON.stringify(etki));
-}
+if(!localStorage.getItem('etkiDuzelt2')){Object.keys(etki).forEach(k=>etki[k]=etki[k]/8);localStorage.setItem('etkiDuzelt2','1');localStorage.setItem('yatirimEtki',JSON.stringify(etki));}
 let emirler=JSON.parse(localStorage.getItem('acikEmirler')||'[]');
 let islemler=JSON.parse(localStorage.getItem('islemler')||'[]');
 let fav=JSON.parse(localStorage.getItem('favoriler')||'[]');
 let komisyon=+localStorage.getItem('komisyonGelir')||0;
 let komisyonToplam=+localStorage.getItem('komisyonToplam')||0;
 function rnd(s){let x=Math.sin(s)*10000;return x-Math.floor(x)}
-let indi=new Date();
-let gunBaslangic=new Date(indi.getFullYear(),indi.getMonth(),indi.getDate()).getTime();
-let gun=Math.floor(gunBaslangic/86400000);
-let gunIlerleme=(Date.now()-gunBaslangic)/86400000;
-let secilenler=[];
-let ralliHedef={};
-let ralliSayi=2+Math.floor(rnd(gun+7)*2);
-for(let i=0;i<ralliSayi;i++){
- let idx=Math.floor(rnd(gun*10+i*37+3)*O.length);
- while(secilenler.includes(O[idx]))idx=(idx+1)%O.length;
- let o=O[idx];secilenler.push(o);
- let ikiX=(i==ralliSayi-1&&rnd(gun+99)<0.35);
- ralliHedef[o.kod]=ikiX?80+rnd(gun+i)*30:20+rnd(gun+i*3)*12;
- o.deg=ralliHedef[o.kod]*gunIlerleme;
-}
-let secilen=secilenler[0];
-function ralliMi(o){return secilenler.includes(o)}
+let indi=new Date();let gunBaslangic=new Date(indi.getFullYear(),indi.getMonth(),indi.getDate()).getTime();
+let gun=Math.floor(gunBaslangic/86400000);let gunIlerleme=(Date.now()-gunBaslangic)/86400000;
+let secilenler=[];let ralliHedef={};let ralliSayi=2+Math.floor(rnd(gun+7)*2);
+for(let i=0;i<ralliSayi;i++){let idx=Math.floor(rnd(gun*10+i*37+3)*O.length);while(secilenler.includes(O[idx]))idx=(idx+1)%O.length;let o=O[idx];secilenler.push(o);let ikiX=(i==ralliSayi-1&&rnd(gun+99)<0.35);ralliHedef[o.kod]=ikiX?80+rnd(gun+i)*30:20+rnd(gun+i*3)*12;o.deg=ralliHedef[o.kod]*gunIlerleme;}
+let secilen=secilenler[0];function ralliMi(o){return secilenler.includes(o)}
 let $=id=>document.getElementById(id);
-function botIslem(){
- let cosanlar=[...secilenler,...O.filter(o=>o.splash>0)];
- let adaylar=Math.random()<0.85?cosanlar:O;
- let o=adaylar[Math.floor(Math.random()*adaylar.length)]||secilen;
- let balina=Math.random()<0.05;
- let m=balina?Math.round(10000+Math.random()*20000):Math.round(300+Math.random()*2700);
- let yon=(o.qoruma&&Date.now()<o.qoruma)?1:(Math.random()<(ralliMi(o)?0.85:0.55)?1:-1);
- yatirim(o,m,yon);
- komisyonAl(m);
-}
+function botIslem(){let cosanlar=[...secilenler,...O.filter(o=>o.splash>0)];let adaylar=Math.random()<0.85?cosanlar:O;let o=adaylar[Math.floor(Math.random()*adaylar.length)]||secilen;let balina=Math.random()<0.05;let m=balina?Math.round(10000+Math.random()*20000):Math.round(300+Math.random()*2700);let yon=(o.qoruma&&Date.now()<o.qoruma)?1:(Math.random()<(ralliMi(o)?0.85:0.55)?1:-1);yatirim(o,m,yon);komisyonAl(m);}
 function kaydet(){localStorage.setItem('demoBalans',balans);localStorage.setItem('demoPortfel2',JSON.stringify(portfel));localStorage.setItem('yatirimEtki',JSON.stringify(etki));localStorage.setItem('acikEmirler',JSON.stringify(emirler));localStorage.setItem('islemler',JSON.stringify(islemler.slice(0,30)));localStorage.setItem('favoriler',JSON.stringify(fav));localStorage.setItem('demoVerildi',demoVerildi?1:0);localStorage.setItem('komisyonGelir',komisyon);localStorage.setItem('komisyonToplam',komisyonToplam);if(hesab)localStorage.setItem('birjaHesab',JSON.stringify(hesab))}
 function komisyonAl(m){let k=m*.001;komisyon+=k;komisyonToplam+=k;kaydet();return k}
 function komisyonCek(){if(komisyon<=0)return alert('Komissiya yığılmayıb');let m=komisyon;balans+=m;komisyon=0;kaydet();ciz();alert('👑 '+para(m)+' balansına köçürüldü')}
 function para(x){return '₺'+x.toLocaleString('tr-TR',{maximumFractionDigits:2})}
-function seans(){let h=new Date().getHours()+new Date().getMinutes()/60;
- if(h>=6&&h<11)return{ad:'🍳 KAHVALTI 06:00-11:00',c:1.15,acik:1,hiz:1};
- if(h>=12.5&&h<15)return{ad:'🍽️ ÖĞLE 12:30-15:00',c:1.35,acik:1,hiz:2.2};
- if(h>=18.5&&h<21)return{ad:'🌙 AKŞAM 18:30-21:00',c:1.55,acik:1,hiz:3};
- if(h>=23||h<1)return{ad:'🌃 GECE 23:00-01:00',c:.9,acik:1,hiz:.8};
- return{ad:'⏸️ SERVİS KAPALI',c:1,acik:0,hiz:.2}}
+function seans(){let h=new Date().getHours()+new Date().getMinutes()/60;if(h>=6&&h<11)return{ad:'🍳 KAHVALTI 06:00-11:00',c:1.15,acik:1,hiz:1};if(h>=12.5&&h<15)return{ad:'🍽️ ÖĞLE 12:30-15:00',c:1.35,acik:1,hiz:2.2};if(h>=18.5&&h<21)return{ad:'🌙 AKŞAM 18:30-21:00',c:1.55,acik:1,hiz:3};if(h>=23||h<1)return{ad:'🌃 GECE 23:00-01:00',c:.9,acik:1,hiz:.8};return{ad:'⏸️ SERVİS KAPALI',c:1,acik:0,hiz:.2}}
 function fiyat(o,s){return o.base*(1+o.deg/100)*(1+(etki[o.kod]||0)/100)*s.c/6.2}
 function toplamFaiz(o){return o.deg+(etki[o.kod]||0)}
-function mcap(o){return o.base*.011*(1+o.deg/100)*(1+(etki[o.kod]||0)/100)}
+function bahsis(o){return o.base*(1+toplamFaiz(o)/100)}
+function mcap(o){return bahsis(o)*.011}
 function hecim(o){return mcap(o)*(.4+rnd(O.indexOf(o)*31+Math.floor(Date.now()/36e5))*1.4)}
-function yatirim(o,m,yon){
- let a=yon*Math.min(3,m/1000*0.15);
- etki[o.kod]=Math.max(-10,Math.min(18,(etki[o.kod]||0)+a));
- o.spread=Math.min(8,(o.spread||0.8)+m/1000*0.05);
- kaydet();return a}
-function sayfa(p){['hotels','detay','compare','gl','hesab','qrafik'].forEach(x=>$(x=='hotels'?'mainPage':x+'Page').style.display=p==x?'block':'none');
- $('tabHotels').className='tab '+(['hotels','detay','qrafik'].includes(p)?'aktif':'');
- $('tabCompare').className='tab '+(p=='compare'?'aktif':'');$('tabGL').className='tab '+(p=='gl'?'aktif':'');ciz();scrollTo(0,0)}
+function yatirim(o,m,yon){let a=yon*Math.min(3,m/1000*0.15);etki[o.kod]=Math.max(-10,Math.min(18,(etki[o.kod]||0)+a));o.spread=Math.min(8,(o.spread||0.8)+m/1000*0.05);kaydet();return a}
+function sayfa(p){['hotels','detay','compare','gl','hesab','qrafik'].forEach(x=>$(x=='hotels'?'mainPage':x+'Page').style.display=p==x?'block':'none');$('tabHotels').className='tab '+(['hotels','detay','qrafik'].includes(p)?'aktif':'');$('tabCompare').className='tab '+(p=='compare'?'aktif':'');$('tabGL').className='tab '+(p=='gl'?'aktif':'');ciz();scrollTo(0,0)}
 function otelAc(i){detayOtel=O[i];sayfa('detay')}
 function maxAl(){$('miktar').value=Math.floor(balans)}
 function maxSat(){let o=detayOtel;$('miktar').value=Math.floor((portfel[o.kod]||{adet:0}).adet*fiyat(o,seans()))}
 function yuzdeAl(x){$('miktar').value=Math.floor(balans*x/100)}
 function yuzdeSat(x){let o=detayOtel;$('miktar').value=Math.floor((portfel[o.kod]||{adet:0}).adet*fiyat(o,seans())*x/100)}
-function hesabYarat(){let ad=$('ad').value.trim(),e=$('email').value.trim();
- if(ad.length<2||!e.includes('@')||$('sifre').value.length<4)return alert('Ad, e-poçt, şifrə (4+) yaz');
- hesab={ad,email:e};if(!demoVerildi){balans+=10000;demoVerildi=true;alert('✅ Hesab yarandı, demo ₺10.000 verildi (1 dəfə)')}else alert('✅ Hesab yarandı, demo əvvəl verilib');kaydet();ciz()}
+function hesabYarat(){let ad=$('ad').value.trim(),e=$('email').value.trim();if(ad.length<2||!e.includes('@')||$('sifre').value.length<4)return alert('Ad, e-poçt, şifrə (4+) yaz');hesab={ad,email:e};if(!demoVerildi){balans+=10000;demoVerildi=true;alert('✅ Hesab yarandı, demo ₺10.000 verildi (1 dəfə)')}else alert('✅ Hesab yarandı, demo əvvəl verilib');kaydet();ciz()}
 function cixis(){if(confirm('Çıxırsan? Demo bir də verilmir')){hesab=null;localStorage.removeItem('birjaHesab');ciz()}}
 function demoYatir(){if(!hesab){sayfa('hesab');return alert('Əvvəl hesab yarat')}if(demoVerildi)return alert('❌ Demo cəmi 1 dəfə');balans+=10000;demoVerildi=true;kaydet();ciz()}
 function filtre(f,btn){filtreAktif=f;[...btn.parentElement.children].forEach(b=>b.style.background='rgba(30,8,60,.72)');btn.style.background='linear-gradient(135deg,#7c3aed,#ec4899)';ciz()}
 function favToggle(k,e){e.stopPropagation();fav=fav.includes(k)?fav.filter(x=>x!=k):[...fav,k];kaydet();ciz()}
-function mumlar(o,tf){let idx=O.indexOf(o),sonB=Math.floor(Date.now()/(tf*6e4)),bas=sonB-59;
- let prog=Math.floor(new Date('2026-01-01').getTime()/(tf*6e4));if(tf>=1440&&bas<prog)bas=prog;
- let v=tf<=30?.003:tf<=240?.008:tf<=1440?.02:tf<=10080?.05:.1,q=100,m=[];
- for(let b=bas;b<sonB;b++){let a=q,bb=a*(1+(rnd(idx*1e5+tf*13+b*7+1)-.465)*v*2+(ralliMi(o)?v*.04:0));
-  m.push({t:new Date(b*tf*6e4),a,b:bb,y:Math.max(a,bb)*(1+rnd(idx*1e5+tf*13+b*7+2)*v*.7),s:Math.min(a,bb)*(1-rnd(idx*1e5+tf*13+b*7+3)*v*.7)});q=bb}
- let canli=fiyat(o,seans());
- if(!o.canliMum)o.canliMum={};
- let key='tf'+tf,cm=o.canliMum[key];
- if(!cm||cm.bucket!=sonB){
-  let oran=canli/q;
-  cm={bucket:sonB,oran:oran,a:q*oran,b:canli,y:Math.max(q*oran,canli),s:Math.min(q*oran,canli),sonYenileme:Date.now()};
-  o.canliMum[key]=cm;
- }
- m.forEach(x=>{x.a*=cm.oran;x.b*=cm.oran;x.y*=cm.oran;x.s*=cm.oran});
- if(!cm.sonYenileme||Date.now()-cm.sonYenileme>2500){
-  cm.a=cm.b;
-  cm.sonYenileme=Date.now();
- }
- cm.b=canli;
- cm.y=Math.max(cm.a,cm.b);
- cm.s=Math.min(cm.a,cm.b);
- m.push({t:new Date(sonB*tf*6e4),a:cm.a,b:cm.b,y:cm.y,s:cm.s});
- return m}
-function mumSVG(m,w,h){let mx=Math.max(...m.map(x=>x.y)),mn=Math.min(...m.map(x=>x.s)),rg=mx-mn||1;
- let sag=46,plotW=w-sag,cw=plotW/m.length,svg='';
- for(let g=0;g<=4;g++){let y=10+(h-20)*g/4,deyer=mx-rg*g/4;
-  svg+='<line x1="0" y1="'+y+'" x2="'+plotW+'" y2="'+y+'" stroke="rgba(168,85,247,.18)"/>'
-      +'<text x="'+(plotW+4)+'" y="'+(y+3)+'" fill="#aaa" font-size="9">₺'+deyer.toFixed(0)+'</text>'}
- m.forEach((x,i)=>{let cx=i*cw+cw/2,r=x.b>=x.a?'#22ff88':'#ff3355',Y=v=>10+(mx-v)/rg*(h-20);
-  svg+='<line x1="'+cx+'" y1="'+Y(x.y)+'" x2="'+cx+'" y2="'+Y(x.s)+'" stroke="'+r+'"/><rect x="'+(cx-cw*.31)+'" y="'+Math.min(Y(x.a),Y(x.b))+'" width="'+cw*.62+'" height="'+Math.max(2,Math.abs(Y(x.b)-Y(x.a)))+'" fill="'+r+'"/>'});
- let sonM=m[m.length-1],sonY=10+(mx-sonM.b)/rg*(h-20),sonR=sonM.b>=sonM.a?'#22ff88':'#ff3355';
- svg+='<line x1="0" y1="'+sonY+'" x2="'+plotW+'" y2="'+sonY+'" stroke="'+sonR+'" stroke-dasharray="3,3" opacity="0.6"/>'
-     +'<rect x="'+(plotW+2)+'" y="'+(sonY-8)+'" width="44" height="16" rx="4" fill="'+sonR+'"/>'
-     +'<text x="'+(plotW+5)+'" y="'+(sonY+3)+'" fill="#000" font-size="9" font-weight="bold">₺'+sonM.b.toFixed(0)+'</text>';
- return '<svg width="100%" viewBox="0 0 '+w+' '+h+'" style="background:rgba(0,0,0,.35);border-radius:12px;display:block">'+svg+'</svg>'}
+function mumlar(o,tf){let idx=O.indexOf(o),sonB=Math.floor(Date.now()/(tf*6e4)),bas=sonB-59;let prog=Math.floor(new Date('2026-01-01').getTime()/(tf*6e4));if(tf>=1440&&bas<prog)bas=prog;let v=tf<=30?.003:tf<=240?.008:tf<=1440?.02:tf<=10080?.05:.1,q=100,m=[];for(let b=bas;b<sonB;b++){let a=q,bb=a*(1+(rnd(idx*1e5+tf*13+b*7+1)-.465)*v*2+(ralliMi(o)?v*.04:0));m.push({t:new Date(b*tf*6e4),a,b:bb,y:Math.max(a,bb)*(1+rnd(idx*1e5+tf*13+b*7+2)*v*.7),s:Math.min(a,bb)*(1-rnd(idx*1e5+tf*13+b*7+3)*v*.7)});q=bb}let canli=fiyat(o,seans());if(!o.canliMum)o.canliMum={};let key='tf'+tf,cm=o.canliMum[key];if(!cm||cm.bucket!=sonB){let oran=canli/q;cm={bucket:sonB,oran:oran,a:q*oran,b:canli,y:Math.max(q*oran,canli),s:Math.min(q*oran,canli),sonYenileme:Date.now()};o.canliMum[key]=cm;}m.forEach(x=>{x.a*=cm.oran;x.b*=cm.oran;x.y*=cm.oran;x.s*=cm.oran});if(!cm.sonYenileme||Date.now()-cm.sonYenileme>2500){cm.a=cm.b;cm.sonYenileme=Date.now();}cm.b=canli;cm.y=Math.max(cm.a,cm.b);cm.s=Math.min(cm.a,cm.b);m.push({t:new Date(sonB*tf*6e4),a:cm.a,b:cm.b,y:cm.y,s:cm.s});return m}
+function mumSVG(m,w,h){let mx=Math.max(...m.map(x=>x.y)),mn=Math.min(...m.map(x=>x.s)),rg=mx-mn||1;let sag=46,plotW=w-sag,cw=plotW/m.length,svg='';for(let g=0;g<=4;g++){let y=10+(h-20)*g/4,deyer=mx-rg*g/4;svg+='<line x1="0" y1="'+y+'" x2="'+plotW+'" y2="'+y+'" stroke="rgba(168,85,247,.18)"/>'+'<text x="'+(plotW+4)+'" y="'+(y+3)+'" fill="#aaa" font-size="9">₺'+deyer.toFixed(0)+'</text>'}m.forEach((x,i)=>{let cx=i*cw+cw/2,r=x.b>=x.a?'#22ff88':'#ff3355',Y=v=>10+(mx-v)/rg*(h-20);svg+='<line x1="'+cx+'" y1="'+Y(x.y)+'" x2="'+cx+'" y2="'+Y(x.s)+'" stroke="'+r+'"/><rect x="'+(cx-cw*.31)+'" y="'+Math.min(Y(x.a),Y(x.b))+'" width="'+cw*.62+'" height="'+Math.max(2,Math.abs(Y(x.b)-Y(x.a)))+'" fill="'+r+'"/>'});let sonM=m[m.length-1],sonY=10+(mx-sonM.b)/rg*(h-20),sonR=sonM.b>=sonM.a?'#22ff88':'#ff3355';svg+='<line x1="0" y1="'+sonY+'" x2="'+plotW+'" y2="'+sonY+'" stroke="'+sonR+'" stroke-dasharray="3,3" opacity="0.6"/>'+'<rect x="'+(plotW+2)+'" y="'+(sonY-8)+'" width="44" height="16" rx="4" fill="'+sonR+'"/>'+'<text x="'+(plotW+5)+'" y="'+(sonY+3)+'" fill="#000" font-size="9" font-weight="bold">₺'+sonM.b.toFixed(0)+'</text>';return '<svg width="100%" viewBox="0 0 '+w+' '+h+'" style="background:rgba(0,0,0,.35);border-radius:12px;display:block">'+svg+'</svg>'}
 function tarix(d,tf){return tf<1440?d.toLocaleString('az-AZ',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('az-AZ')}
-function tahta(o,s){let b=Math.floor(Date.now()/2e4),idx=O.indexOf(o),f=fiyat(o,s),sp=(o.spread||0.8)/100;
- let bas='<b>📋 Tahta</b> <span style="float:right;color:#999;font-size:11px">'+o.kod+'/TRY</span>';
- if(rnd(idx*999+b)<.22)return '<div class="glass" style="border-radius:14px;padding:13px;margin-top:13px">'+bas+'<div style="text-align:center;color:#999;padding:18px">Tahta boşdur<br><span style="font-size:11px">Əmr yoxdur, yatırım olanda dolacaq</span></div></div>';
- let h='';let satir=(q,m,r)=>'<div style="position:relative;display:flex;justify-content:space-between;font-size:12px;margin-top:4px;padding:2px 4px"><span style="position:absolute;right:0;top:0;bottom:0;width:'+Math.min(100,m/50)+'%;background:'+r+'22"></span><span style="color:'+r+';position:relative">₺'+q.toFixed(2)+'</span><span style="position:relative;color:#bbb">'+para(m)+'</span></div>';
- for(let i=5;i>=1;i--)h+=satir(f*(1+sp/2+i*sp/5+rnd(idx+b+i)*.003),Math.round(200+rnd(idx*7+b+i*3)*4800),'#fb7185');
- h+='<div style="text-align:center;font-weight:900;margin:8px;color:'+(toplamFaiz(o)>=0?'#4ade80':'#fb7185')+'">₺'+f.toFixed(2)+' <span style="color:'+(sp>0.03?'#FFD700':'#999')+';font-size:11px">Spread %'+(sp*100).toFixed(2)+' • ₺'+(f*sp).toFixed(2)+'</span></div>';
- for(let i=1;i<=5;i++)h+=satir(f*(1-sp/2-i*sp/5-rnd(idx+b+i+20)*.003),Math.round(200+rnd(idx*7+b+i*5)*4800),'#4ade80');
- return '<div class="glass" style="border-radius:14px;padding:13px;margin-top:13px">'+bas+h+'</div>'}
-function icra(o,yon,m,q,tip){let kom=komisyonAl(m);
- if(yon=='AL'){if(!portfel[o.kod])portfel[o.kod]={adet:0,xerc:0};portfel[o.kod].adet+=(m-kom)/q;portfel[o.kod].xerc+=m;yatirim(o,m,1)}
- else{let p=portfel[o.kod];if(!p)return;p.xerc-=p.xerc*Math.min(1,m/(p.adet*q));p.adet-=m/q;if(p.adet<1e-4)delete portfel[o.kod];yatirim(o,m,-1)}
- islemler.unshift({yon,kod:o.kod,miktar:m,qiymet:q,tip,tarix:new Date().toLocaleString('az-AZ',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})});kaydet()}
-function alSat(yon){if(!hesab){sayfa('hesab');return alert('Əvvəl hesab yarat')}
- let o=detayOtel,s=seans(),m=+$('miktar').value,tip=$('emirTip').value,limit=+$('limitQiymet').value,f=fiyat(o,s);
- if(!m||m<=0)return alert('Məbləğ yaz');
- if(yon=='AL'&&m>balans)return alert('❌ Balans çatmır: '+para(balans));
- if(yon=='SAT'&&m>((portfel[o.kod]||{adet:0}).adet*f))return alert('❌ Səndə bu qədər yoxdur');
- if(tip=='limit'){if(!limit)return alert('Limit qiyməti yaz');if(yon=='AL')balans-=m;
-  emirler.unshift({id:Date.now(),yon,kod:o.kod,miktar:m,limit});kaydet();ciz();return alert('⏳ Limit əmr qoyuldu @ ₺'+limit)}
- if(yon=='AL')balans-=m;else balans+=m*.999;
- let kohneQiymet=f;
- icra(o,yon,m,f,'Market');
- if(yon=='AL')o.qoruma=Date.now()+30000;
- let yeniQiymet=fiyat(o,s);
- if(o.canliMum)Object.values(o.canliMum).forEach(cm=>{
-  cm.a=kohneQiymet;
-  cm.b=yeniQiymet;
-  cm.y=Math.max(kohneQiymet,yeniQiymet);
-  cm.s=Math.min(kohneQiymet,yeniQiymet);
-  cm.sonYenileme=Date.now();
- });
- son=(yon=='AL'?'📈 ':'📉 ')+o.name+' '+para(m)+' • Komissiya sənə 👑';
- kaydet();ciz();alert('✅ '+yon+' '+o.kod+'/TRY '+para(m)+' @ ₺'+f.toFixed(2)+'\nFaiz: '+(toplamFaiz(o)>=0?'+':'')+toplamFaiz(o).toFixed(2)+'%')}
+function tahta(o,s){let b=Math.floor(Date.now()/2e4),idx=O.indexOf(o),f=fiyat(o,s),sp=(o.spread||0.8)/100;let bas='<b>📋 Tahta</b> <span style="float:right;color:#999;font-size:11px">'+o.kod+'/TRY</span>';if(rnd(idx*999+b)<.22)return '<div class="glass" style="border-radius:14px;padding:13px;margin-top:13px">'+bas+'<div style="text-align:center;color:#999;padding:18px">Tahta boşdur<br><span style="font-size:11px">Əmr yoxdur, yatırım olanda dolacaq</span></div></div>';let h='';let satir=(q,m,r)=>'<div style="position:relative;display:flex;justify-content:space-between;font-size:12px;margin-top:4px;padding:2px 4px"><span style="position:absolute;right:0;top:0;bottom:0;width:'+Math.min(100,m/50)+'%;background:'+r+'22"></span><span style="color:'+r+';position:relative">₺'+q.toFixed(2)+'</span><span style="position:relative;color:#bbb">'+para(m)+'</span></div>';for(let i=5;i>=1;i--)h+=satir(f*(1+sp/2+i*sp/5+rnd(idx+b+i)*.003),Math.round(200+rnd(idx*7+b+i*3)*4800),'#fb7185');h+='<div style="text-align:center;font-weight:900;margin:8px;color:'+(toplamFaiz(o)>=0?'#4ade80':'#fb7185')+'">₺'+f.toFixed(2)+' <span style="color:'+(sp>0.03?'#FFD700':'#999')+';font-size:11px">Spread %'+(sp*100).toFixed(2)+' • ₺'+(f*sp).toFixed(2)+'</span></div>';for(let i=1;i<=5;i++)h+=satir(f*(1-sp/2-i*sp/5-rnd(idx+b+i+20)*.003),Math.round(200+rnd(idx*7+b+i*5)*4800),'#4ade80');return '<div class="glass" style="border-radius:14px;padding:13px;margin-top:13px">'+bas+h+'</div>'}
+function icra(o,yon,m,q,tip){let kom=komisyonAl(m);if(yon=='AL'){if(!portfel[o.kod])portfel[o.kod]={adet:0,xerc:0};portfel[o.kod].adet+=(m-kom)/q;portfel[o.kod].xerc+=m;yatirim(o,m,1)}else{let p=portfel[o.kod];if(!p)return;p.xerc-=p.xerc*Math.min(1,m/(p.adet*q));p.adet-=m/q;if(p.adet<1e-4)delete portfel[o.kod];yatirim(o,m,-1)}islemler.unshift({yon,kod:o.kod,miktar:m,qiymet:q,tip,tarix:new Date().toLocaleString('az-AZ',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})});kaydet()}
+function alSat(yon){if(!hesab){sayfa('hesab');return alert('Əvvəl hesab yarat')}let o=detayOtel,s=seans(),m=+$('miktar').value,tip=$('emirTip').value,limit=+$('limitQiymet').value,f=fiyat(o,s);if(!m||m<=0)return alert('Məbləğ yaz');if(yon=='AL'&&m>balans)return alert('❌ Balans çatmır: '+para(balans));if(yon=='SAT'&&m>((portfel[o.kod]||{adet:0}).adet*f))return alert('❌ Səndə bu qədər yoxdur');if(tip=='limit'){if(!limit)return alert('Limit qiyməti yaz');if(yon=='AL')balans-=m;emirler.unshift({id:Date.now(),yon,kod:o.kod,miktar:m,limit});kaydet();ciz();return alert('⏳ Limit əmr qoyuldu @ ₺'+limit)}if(yon=='AL')balans-=m;else balans+=m*.999;let kohneQiymet=f;icra(o,yon,m,f,'Market');if(yon=='AL')o.qoruma=Date.now()+30000;let yeniQiymet=fiyat(o,s);if(o.canliMum)Object.values(o.canliMum).forEach(cm=>{cm.a=kohneQiymet;cm.b=yeniQiymet;cm.y=Math.max(kohneQiymet,yeniQiymet);cm.s=Math.min(kohneQiymet,yeniQiymet);cm.sonYenileme=Date.now();});son=(yon=='AL'?'📈 ':'📉 ')+o.name+' '+para(m)+' • Komissiya sənə 👑';kaydet();ciz();alert('✅ '+yon+' '+o.kod+'/TRY '+para(m)+' @ ₺'+f.toFixed(2)+'\nBahşiş: ₺'+Math.round(bahsis(o))+'\nFaiz: '+(toplamFaiz(o)>=0?'+':'')+toplamFaiz(o).toFixed(2)+'%')}
 function emirLegv(id){let e=emirler.find(x=>x.id==id);if(e&&e.yon=='AL')balans+=e.miktar;emirler=emirler.filter(x=>x.id!=id);kaydet();ciz()}
-function emirYoxla(){let s=seans();emirler=emirler.filter(e=>{let o=O.find(x=>x.kod==e.kod),f=fiyat(o,s);
- if(e.yon=='AL'?f>e.limit:f<e.limit)return true;
- if(e.yon=='SAT'){if(e.miktar>(portfel[o.kod]||{adet:0}).adet*f)return true;balans+=e.miktar*.999}
- icra(o,e.yon,e.miktar,f,'Limit');son='✅ Limit icra olundu: '+e.yon+' '+e.kod+' '+para(e.miktar);return false});kaydet()}
-function kart(o,i,s){let e=etki[o.kod]||0,t=toplamFaiz(o);
+function emirYoxla(){let s=seans();emirler=emirler.filter(e=>{let o=O.find(x=>x.kod==e.kod),f=fiyat(o,s);if(e.yon=='AL'?f>e.limit:f<e.limit)return true;if(e.yon=='SAT'){if(e.miktar>(portfel[o.kod]||{adet:0}).adet*f)return true;balans+=e.miktar*.999}icra(o,e.yon,e.miktar,f,'Limit');son='✅ Limit icra olundu: '+e.yon+' '+e.kod+' '+para(e.miktar);return false});kaydet()}
+function kart(o,i,s){let t=toplamFaiz(o);
  return '<div onclick="otelAc('+O.indexOf(o)+')" class="glass '+(ralliMi(o)?'hot':'')+'" style="padding:11px;border-radius:14px;margin-bottom:7px">'
  +'<div style="display:flex;align-items:center;gap:9px">'
  +'<span style="flex-shrink:0;width:22px;text-align:center;font-weight:900;color:#c4b5fd;font-size:13px">'+i+'.</span>'
  +'<span onclick="favToggle(\''+o.kod+'\',event)" style="color:'+(fav.includes(o.kod)?'#FFD700':'#666')+';flex-shrink:0">★</span>'
  +'<img src="'+o.img+'" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0">'
  +'<div style="flex:1;min-width:0"><b style="white-space:nowrap">'+o.kod+'<span style="color:#999;font-size:11px">/TRY</span></b>'
- +(ralliMi(o)?' <span style="color:#FFD700;font-size:11px">🚀 Ralli</span>':o.splash>0?' <span style="color:#38bdf8;font-size:11px">💦 Splash</span>':'')
- +(portfel[o.kod]?' <span style="color:#4ade80;font-size:11px">● Hesabda</span>':'')
+ +(ralliMi(o)?' <span style="color:#FFD700;font-size:11px">🚀 Ralli</span>':o.splash>0?' <span style="color:#FFD700;font-size:11px">💰 Böyük Bahşiş</span>':'')
+ +(portfel[o.kod]?' <span style="color:#4ade80;font-size:11px">●</span>':'')
  +'<br><span style="color:#aaa;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block">'+o.name+'</span></div>'
- +'<div style="text-align:right;flex-shrink:0"><b>₺'+fiyat(o,s).toFixed(2)+'</b><br><span style="color:#999;font-size:10px">'+o.bolge+'</span></div>'
+ +'<div style="text-align:right;flex-shrink:0"><span style="color:#FFD700;font-size:10px">💰 Bahşiş</span><br><b style="color:#FFD700">₺'+Math.round(bahsis(o))+'</b><br><span style="color:#999;font-size:10px">'+o.bolge+'</span></div>'
  +'<span style="background:'+(t>=0?'#16a34a':'#dc2626')+';padding:7px 0;width:62px;flex-shrink:0;text-align:center;border-radius:8px;font-weight:bold;font-size:11px">'+(t>=0?'+':'')+t.toFixed(2)+'%</span></div>'
  +'<div style="display:flex;justify-content:space-between;gap:6px;color:#999;font-size:11px;margin-top:8px;padding-left:51px">'
- +'<span>Bahşiş <b style="color:#FFD700">₺'+o.base+'</b></span>'
+ +'<span>Market Cap <b style="color:#ec4899">₺'+mcap(o).toFixed(1)+'M</b></span>'
  +'<span>Spread <b style="color:'+(o.spread>3?'#FFD700':'#fff')+'">%'+o.spread.toFixed(2)+'</b></span>'
- +(e>.1?'<span style="color:#4ade80">Yatırım +'+e.toFixed(1)+'%</span>':'<span></span>')+'</div></div>'}
-function topSatir(o,r){let t=toplamFaiz(o);
- return '<div onclick="otelAc('+O.indexOf(o)+')" style="display:flex;align-items:center;gap:8px;margin-top:11px">'
- +'<img src="'+o.img+'" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0">'
- +'<div style="flex:1;min-width:0">'
- +'<b style="font-size:12px;white-space:nowrap">'+o.kod+'/TRY</b><br>'
- +'<b style="color:'+r+';font-size:13px;white-space:nowrap">'+(t>=0?'+':'')+t.toFixed(2)+'%</b>'
  +'</div></div>'}
+function topSatir(o,r){let t=toplamFaiz(o);return '<div onclick="otelAc('+O.indexOf(o)+')" style="display:flex;align-items:center;gap:8px;margin-top:11px"><img src="'+o.img+'" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0"><div style="flex:1;min-width:0"><b style="font-size:12px;white-space:nowrap">'+o.kod+'/TRY</b><br><b style="color:'+r+';font-size:13px;white-space:nowrap">'+(t>=0?'+':'')+t.toFixed(2)+'%</b></div></div>'}
 function puan(o,e){return Math.max(4.5,Math.min(9.8,(o.base-850)/75+e)).toFixed(1)}
 function satir(ad,p){return '<div style="display:flex;justify-content:space-between"><span>'+ad+'</span><b class="pink">'+p+' / 10</b></div><div class="bar"><div style="width:'+p*10+'%"></div></div>'}
-function ciz(){let s=seans(),q=$('search').value.toLowerCase();$('son').innerText=son;
- let pDeger=0,pHtml='';
- Object.keys(portfel).forEach(k=>{let o=O.find(x=>x.kod==k);if(!o)return;let p=portfel[k],d=p.adet*fiyat(o,s),qz=d-p.xerc;pDeger+=d;
-  pHtml+='<div onclick="otelAc('+O.indexOf(o)+')" class="glass" style="display:flex;gap:10px;align-items:center;padding:11px;border-radius:14px;margin-bottom:8px"><img src="'+o.img+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0"><div style="flex:1;min-width:0"><b>'+o.kod+'/TRY</b><br><span style="color:#aaa;font-size:11px">'+o.name+' • Aldığın '+para(p.xerc)+'</span></div><div style="text-align:right;flex-shrink:0"><b>'+para(d)+'</b><br><span style="color:'+(qz>=0?'#4ade80':'#fb7185')+'">'+(qz>=0?'+':'')+para(qz)+'</span></div></div>'});
+function ciz(){let s=seans(),q=$('search').value.toLowerCase();$('son').innerText=son;let pDeger=0,pHtml='';
+ Object.keys(portfel).forEach(k=>{let o=O.find(x=>x.kod==k);if(!o)return;let p=portfel[k],d=p.adet*fiyat(o,s),qz=d-p.xerc;pDeger+=d;pHtml+='<div onclick="otelAc('+O.indexOf(o)+')" class="glass" style="display:flex;gap:10px;align-items:center;padding:11px;border-radius:14px;margin-bottom:8px"><img src="'+o.img+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0"><div style="flex:1;min-width:0"><b>'+o.kod+'/TRY</b><br><span style="color:#aaa;font-size:11px">'+o.name+' • Aldığın '+para(p.xerc)+'</span></div><div style="text-align:right;flex-shrink:0"><b>'+para(d)+'</b><br><span style="color:'+(qz>=0?'#4ade80':'#fb7185')+'">'+(qz>=0?'+':'')+para(qz)+'</span></div></div>'});
  $('hesabPortfel').innerHTML=pHtml||'<div class="glass" style="padding:14px;border-radius:14px;text-align:center;color:#bbb">Spot aktivin yoxdur</div>';
  $('acikEmirler').innerHTML=emirler.map(e=>'<div class="glass" style="display:flex;gap:10px;align-items:center;padding:11px;border-radius:14px;margin-bottom:8px"><span style="background:'+(e.yon=='AL'?'#16a34a':'#dc2626')+';padding:5px 10px;border-radius:8px;font-weight:bold;flex-shrink:0">'+e.yon+'</span><div style="flex:1;min-width:0"><b>'+e.kod+'/TRY</b> Limit<br><span style="color:#aaa;font-size:11px">'+para(e.miktar)+' @ ₺'+e.limit+'</span></div><button onclick="emirLegv('+e.id+')" style="background:none;border:1px solid #fb7185;color:#fb7185;padding:7px 12px;border-radius:10px;flex-shrink:0">Ləğv et</button></div>').join('')||'<div class="glass" style="padding:14px;border-radius:14px;text-align:center;color:#bbb">Açıq əmr yoxdur</div>';
  $('islemler').innerHTML=islemler.slice(0,10).map(x=>'<div class="glass" style="display:flex;gap:10px;padding:10px;border-radius:14px;margin-bottom:7px"><b style="color:'+(x.yon=='AL'?'#4ade80':'#fb7185')+'">'+x.yon+'</b><div style="flex:1;min-width:0"><b>'+x.kod+'/TRY</b> <span style="color:#aaa;font-size:11px">'+x.tip+' • '+x.tarix+'</span></div><div style="text-align:right;flex-shrink:0"><b>'+para(x.miktar)+'</b><br><span style="color:#FFD700;font-size:11px">Komissiya '+para(x.miktar*.001)+' 👑</span></div></div>').join('')||'<div class="glass" style="padding:14px;border-radius:14px;text-align:center;color:#bbb">Əməliyyat yoxdur</div>';
@@ -301,41 +185,20 @@ function ciz(){let s=seans(),q=$('search').value.toLowerCase();$('son').innerTex
  $('komisyon').innerText=para(komisyon);$('komisyonToplam').innerText='İndiyə qədər: '+para(komisyonToplam);
  $('hBalans').innerText=para(balans);$('hPortfel').innerText=para(pDeger);$('hToplam').innerText=para(balans+pDeger+komisyon);
  $('bazar').innerText=s.acik?'● Birja: Açıq':'● Birja: Bağlı';$('bazar').style.color=s.acik?'#4ade80':'#fb7185';
- let tick='<b class="pink">● CANLI</b> &nbsp;'+O.slice(0,14).map(o=>{let t=toplamFaiz(o);return '<b>'+o.kod+'/TRY</b> ₺'+fiyat(o,s).toFixed(2)+' <span style="color:'+(t>=0?'#4ade80':'#fb7185')+'">'+(t>=0?'+':'')+t.toFixed(2)+'%</span> &nbsp;&nbsp;'}).join('');
+ let tick='<b class="pink">● CANLI</b> &nbsp;'+[...O].sort((a,b)=>bahsis(b)-bahsis(a)).slice(0,14).map(o=>{let t=toplamFaiz(o);return '<b>'+o.kod+'/TRY</b> 💰₺'+Math.round(bahsis(o))+' <span style="color:'+(t>=0?'#4ade80':'#fb7185')+'">'+(t>=0?'+':'')+t.toFixed(2)+'%</span> &nbsp;&nbsp;'}).join('');
  $('ticker').innerHTML=tick+tick;
  let saatlar=[['🍳 Səhər','06:00-11:00',6,11],['🍽️ Günorta','12:30-15:00',12.5,15],['🌙 Axşam','18:30-21:00',18.5,21],['🌃 Gecə','23:00-01:00',23,25]];
- let indiSaat=new Date().getHours()+new Date().getMinutes()/60;
- let yoxlaSaat=indiSaat<1?indiSaat+24:indiSaat;
- let aktivServis=saatlar.find(x=>yoxlaSaat>=x[2]&&yoxlaSaat<x[3]);
- let novbeti=saatlar.find(x=>x[2]>indiSaat)||saatlar[0];
- let qaldi=novbeti[2]-indiSaat;if(qaldi<0)qaldi+=24;
- let qaldiYazi=Math.floor(qaldi)+'s '+Math.round((qaldi%1)*60)+'d sonra';
- $('seans').onclick=servisToggle;
- $('seans').style.cursor='pointer';
- $('seans').innerHTML=
-  (aktivServis
-   ?'<b style="color:#4ade80">● İndi: '+aktivServis[0]+' '+aktivServis[1]+'</b><br><span style="font-size:12px;color:#FFD700">Növbəti: '+novbeti[0]+' '+novbeti[1].split('-')[0]+' • '+qaldiYazi+'</span>'
-   :'<b style="color:#e879f9">⏸️ Servis bağlıdır</b><br><span style="font-size:13px;color:#FFD700"><b>Növbəti servis: '+novbeti[0]+' '+novbeti[1].split('-')[0]+'</b> • '+qaldiYazi+'</span>')
-  +'<br><span style="font-size:11px;color:#aaa">Ümumi servis saatları üçün vur '+(servisAcik?'▲':'▼')+'</span>'
-  +(servisAcik
-   ?'<div style="display:flex;justify-content:space-between;gap:4px;margin-top:9px;font-size:10px">'
-    +saatlar.map(x=>{
-      let aktiv=aktivServis&&x[0]==aktivServis[0];
-      return '<span style="flex:1;padding:6px 2px;border-radius:9px;'+(aktiv?'background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:bold':'background:rgba(255,255,255,.06);color:#aaa')+'">'+x[0]+'<br>'+x[1]+'</span>';
-    }).join('')
-    +'</div>'
-   :'');
- if(detayOtel){let o=detayOtel,i=O.indexOf(o),mum24=mumlar(o,60).slice(-24),t=toplamFaiz(o);
-  let yuk=Math.max(...mum24.map(m=>m.y)),asa=Math.min(...mum24.map(m=>m.s));
-  let deger=(portfel[o.kod]||{adet:0}).adet*fiyat(o,s);
-  let eskiM=$('miktar')?$('miktar').value:1000,eskiT=$('emirTip')?$('emirTip').value:'market',eskiL=$('limitQiymet')?$('limitQiymet').value:fiyat(o,s).toFixed(2);
-  let mum=mumlar(o,1440);
+ let indiSaat=new Date().getHours()+new Date().getMinutes()/60;let yoxlaSaat=indiSaat<1?indiSaat+24:indiSaat;
+ let aktivServis=saatlar.find(x=>yoxlaSaat>=x[2]&&yoxlaSaat<x[3]);let novbeti=saatlar.find(x=>x[2]>indiSaat)||saatlar[0];
+ let qaldi=novbeti[2]-indiSaat;if(qaldi<0)qaldi+=24;let qaldiYazi=Math.floor(qaldi)+'s '+Math.round((qaldi%1)*60)+'d sonra';
+ $('seans').onclick=servisToggle;$('seans').style.cursor='pointer';
+ $('seans').innerHTML=(aktivServis?'<b style="color:#4ade80">● İndi: '+aktivServis[0]+' '+aktivServis[1]+'</b><br><span style="font-size:12px;color:#FFD700">Növbəti: '+novbeti[0]+' '+novbeti[1].split('-')[0]+' • '+qaldiYazi+'</span>':'<b style="color:#e879f9">⏸️ Servis bağlıdır</b><br><span style="font-size:13px;color:#FFD700"><b>Növbəti servis: '+novbeti[0]+' '+novbeti[1].split('-')[0]+'</b> • '+qaldiYazi+'</span>')+'<br><span style="font-size:11px;color:#aaa">Ümumi servis saatları üçün vur '+(servisAcik?'▲':'▼')+'</span>'+(servisAcik?'<div style="display:flex;justify-content:space-between;gap:4px;margin-top:9px;font-size:10px">'+saatlar.map(x=>{let aktiv=aktivServis&&x[0]==aktivServis[0];return '<span style="flex:1;padding:6px 2px;border-radius:9px;'+(aktiv?'background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:bold':'background:rgba(255,255,255,.06);color:#aaa')+'">'+x[0]+'<br>'+x[1]+'</span>';}).join('')+'</div>':'');
+ if(detayOtel){let o=detayOtel,i=O.indexOf(o),mum24=mumlar(o,60).slice(-24),t=toplamFaiz(o);let yuk=Math.max(...mum24.map(m=>m.y)),asa=Math.min(...mum24.map(m=>m.s));let deger=(portfel[o.kod]||{adet:0}).adet*fiyat(o,s);let eskiM=$('miktar')?$('miktar').value:1000,eskiT=$('emirTip')?$('emirTip').value:'market',eskiL=$('limitQiymet')?$('limitQiymet').value:fiyat(o,s).toFixed(2);let mum=mumlar(o,1440);
   $('detay').innerHTML='<div class="glass hot" style="border-radius:18px;overflow:hidden"><img src="'+o.img+'" style="width:100%;height:210px;object-fit:cover"><div style="padding:16px">'
-  +'<div style="display:flex;justify-content:space-between;gap:8px"><div style="min-width:0"><h2 style="margin:0" class="pink">'+o.kod+'/TRY</h2><span style="color:#aaa">'+o.name+' • 📍 '+o.bolge+'</span><br><span style="color:#FFD700">★★★★★</span>'
-  +(ralliMi(o)?' <span style="color:#FFD700">🚀 Ralli</span>':o.splash>0?' <span style="color:#38bdf8">💦 Splash</span>':'')+'</div>'
+  +'<div style="display:flex;justify-content:space-between;gap:8px"><div style="min-width:0"><h2 style="margin:0" class="pink">'+o.kod+'/TRY</h2><span style="color:#aaa">'+o.name+' • 📍 '+o.bolge+'</span><br><span style="color:#FFD700">★★★★★</span>'+(ralliMi(o)?' <span style="color:#FFD700">🚀 Ralli</span>':o.splash>0?' <span style="color:#FFD700">💰 Böyük Bahşiş</span>':'')+'</div>'
   +'<span style="background:rgba(20,83,45,.75);color:'+(t>=0?'#4ade80':'#fb7185')+';padding:7px 13px;border-radius:12px;font-weight:bold;height:fit-content;flex-shrink:0">'+(t>=0?'+':'')+t.toFixed(2)+'%</span></div>'
-  +'<div style="text-align:center;margin-top:12px"><span style="color:#bbb;font-size:12px">Son Qiymət</span><br><b style="font-size:30px">₺'+fiyat(o,s).toFixed(2)+'</b><br><span class="pink"><b>₺'+mcap(o).toFixed(1)+'M</b></span> <span style="color:#aaa;font-size:12px">Market Cap • Spread %'+o.spread.toFixed(2)+'</span>'
-  +((etki[o.kod]||0)>.1?'<br><span style="color:#4ade80;font-size:12px">📈 Yatırımla +'+etki[o.kod].toFixed(2)+'% artıb</span>':'')
+  +'<div style="text-align:center;margin-top:12px"><span style="color:#FFD700;font-size:12px">💰 Canlı Bahşiş</span><br><b style="font-size:30px;color:#FFD700">₺'+Math.round(bahsis(o))+'</b><br><span style="color:#bbb;font-size:12px">Qiymət ₺'+fiyat(o,s).toFixed(2)+' • </span><span class="pink"><b>₺'+mcap(o).toFixed(1)+'M</b></span> <span style="color:#aaa;font-size:12px">Market Cap • Spread %'+o.spread.toFixed(2)+'</span>'
+  +((etki[o.kod]||0)>.1?'<br><span style="color:#4ade80;font-size:12px">📈 Yatırımla bahşiş +'+etki[o.kod].toFixed(2)+'% artıb</span>':'')
   +'<div style="display:flex;justify-content:space-between;margin-top:12px;font-size:11px;color:#bbb"><span>24s Yüksək<br><b style="color:#4ade80">₺'+yuk.toFixed(2)+'</b></span><span>24s Aşağı<br><b style="color:#fb7185">₺'+asa.toFixed(2)+'</b></span><span>24s Həcm<br><b style="color:#fff">₺'+hecim(o).toFixed(1)+'M</b></span></div><br>'
   +'<div onclick="sayfa(\'qrafik\')" style="cursor:pointer">'+mumSVG(mum,340,150)+'<div style="display:flex;justify-content:space-between;font-size:10px;color:#999"><span>'+tarix(mum[0].t,1440)+'</span><span class="pink">🕯️ Böyütmək üçün vur ›</span><span>'+tarix(mum[mum.length-1].t,1440)+'</span></div></div></div>'
   +'<div class="glass" style="border-radius:14px;padding:13px;margin-top:13px"><b>📊 Spot</b> <span style="color:#aaa;font-size:12px">Komissiya 0.1% Kenana 👑</span>'
@@ -344,16 +207,11 @@ function ciz(){let s=seans(),q=$('search').value.toLowerCase();$('son').innerTex
   +'<div style="display:flex;gap:8px;margin-top:10px"><select id="emirTip" onchange="ciz()" style="flex:1;min-width:0"><option value="market" '+(eskiT=='market'?'selected':'')+'>Market</option><option value="limit" '+(eskiT=='limit'?'selected':'')+'>Limit</option></select>'
   +'<input id="limitQiymet" type="number" value="'+eskiL+'" style="flex:1;min-width:0;'+(eskiT=='limit'?'':'opacity:.4')+'"></div>'
   +'<input id="miktar" type="number" value="'+eskiM+'" style="width:100%;margin-top:9px">'
-  +'<div style="display:flex;gap:6px;margin-top:8px">'
-  +[25,50,75].map(x=>'<button onclick="yuzdeAl('+x+')" class="glass" style="flex:1;color:#4ade80;padding:8px 2px;border-radius:10px;font-size:11px">AL '+x+'%</button>').join('')
-  +'<button onclick="maxAl()" style="flex:1;background:#16a34a;color:#fff;border:0;padding:8px 2px;border-radius:10px;font-weight:900;font-size:11px">MAX AL</button></div>'
-  +'<div style="display:flex;gap:6px;margin-top:6px">'
-  +[25,50,75].map(x=>'<button onclick="yuzdeSat('+x+')" class="glass" style="flex:1;color:#fb7185;padding:8px 2px;border-radius:10px;font-size:11px">SAT '+x+'%</button>').join('')
-  +'<button onclick="maxSat()" style="flex:1;background:#dc2626;color:#fff;border:0;padding:8px 2px;border-radius:10px;font-weight:900;font-size:11px">MAX SAT</button></div>'
+  +'<div style="display:flex;gap:6px;margin-top:8px">'+[25,50,75].map(x=>'<button onclick="yuzdeAl('+x+')" class="glass" style="flex:1;color:#4ade80;padding:8px 2px;border-radius:10px;font-size:11px">AL '+x+'%</button>').join('')+'<button onclick="maxAl()" style="flex:1;background:#16a34a;color:#fff;border:0;padding:8px 2px;border-radius:10px;font-weight:900;font-size:11px">MAX AL</button></div>'
+  +'<div style="display:flex;gap:6px;margin-top:6px">'+[25,50,75].map(x=>'<button onclick="yuzdeSat('+x+')" class="glass" style="flex:1;color:#fb7185;padding:8px 2px;border-radius:10px;font-size:11px">SAT '+x+'%</button>').join('')+'<button onclick="maxSat()" style="flex:1;background:#dc2626;color:#fff;border:0;padding:8px 2px;border-radius:10px;font-weight:900;font-size:11px">MAX SAT</button></div>'
   +'<div style="display:flex;gap:10px;margin-top:11px"><button class="al" onclick="alSat(\'AL\')">AL</button><button class="sat" onclick="alSat(\'SAT\')">SAT</button></div></div>'
   +tahta(o,s)+'<hr style="border-color:#4c1d95;margin:15px 0">'
-  +satir('🏠 Lojman',puan(o,.4+rnd(i+11)*.8))+satir('💰 Bahşiş',puan(o,.8))+satir('👥 Misafir',puan(o,.6+rnd(i+22)*.7))+satir('🍽️ Kantin',puan(o,.1+rnd(i+33)*.9))+satir('🛎️ Servis',puan(o,.5+rnd(i+44)*.7))
-  +'</div></div>';
+  +satir('🏠 Lojman',puan(o,.4+rnd(i+11)*.8))+satir('💰 Bahşiş',puan(o,.8))+satir('👥 Misafir',puan(o,.6+rnd(i+22)*.7))+satir('🍽️ Kantin',puan(o,.1+rnd(i+33)*.9))+satir('🛎️ Servis',puan(o,.5+rnd(i+44)*.7))+'</div></div>';
   let m2=mumlar(o,aktifTF),sonM=m2[m2.length-1],dey=(sonM.b-m2[0].a)/m2[0].a*100;
   $('qrafikEkran').innerHTML='<div class="glass hot" style="border-radius:18px;padding:15px">'
   +'<div style="display:flex;gap:10px;align-items:center"><img src="'+o.img+'" style="width:46px;height:46px;border-radius:50%;object-fit:cover;flex-shrink:0"><div style="flex:1;min-width:0"><b>'+o.kod+'/TRY</b><br><span style="color:#aaa;font-size:12px">'+o.name+'</span></div>'
@@ -369,50 +227,21 @@ function ciz(){let s=seans(),q=$('search').value.toLowerCase();$('son').innerTex
  $('gainers').innerHTML=sirali.slice(0,5).map((o,i)=>kart(o,i+1,s)).join('');
  $('losers').innerHTML=sirali.slice(-5).reverse().map((o,i)=>kart(o,i+1,s)).join('');
  let o1=O[$('otel1').value||0],o2=O[$('otel2').value||1];
- let comp=o=>'<div class="glass" style="flex:1;min-width:0;border-radius:16px;overflow:hidden;text-align:center"><img src="'+o.img+'" style="width:100%;height:90px;object-fit:cover"><div style="padding:11px"><b>'+o.kod+'/TRY</b><br><span style="color:#aaa;font-size:12px">'+o.name+'</span><br><br><b style="font-size:20px">₺'+fiyat(o,s).toFixed(2)+'</b><br><span style="color:'+(toplamFaiz(o)>=0?'#4ade80':'#fb7185')+'">'+toplamFaiz(o).toFixed(2)+'%</span><br><b class="pink">₺'+mcap(o).toFixed(1)+'M</b></div></div>';
+ let comp=o=>'<div class="glass" style="flex:1;min-width:0;border-radius:16px;overflow:hidden;text-align:center"><img src="'+o.img+'" style="width:100%;height:90px;object-fit:cover"><div style="padding:11px"><b>'+o.kod+'/TRY</b><br><span style="color:#aaa;font-size:12px">'+o.name+'</span><br><br><span style="color:#FFD700;font-size:11px">💰 Canlı Bahşiş</span><br><b style="font-size:20px;color:#FFD700">₺'+Math.round(bahsis(o))+'</b><br><span style="color:'+(toplamFaiz(o)>=0?'#4ade80':'#fb7185')+'">'+toplamFaiz(o).toFixed(2)+'%</span><br><b class="pink">₺'+mcap(o).toFixed(1)+'M</b></div></div>';
  $('compareSonuc').innerHTML='<div style="display:flex;gap:10px">'+comp(o1)+comp(o2)+'</div>';
- let liste=[...O].sort((a,b)=>b.base-a.base);
- let sir=$('siralama').value;
+ let liste=[...O].sort((a,b)=>bahsis(b)-bahsis(a));let sir=$('siralama').value;
  if(sir=='q')liste.sort((a,b)=>fiyat(b,s)-fiyat(a,s));
  if(sir=='f')liste.sort((a,b)=>toplamFaiz(b)-toplamFaiz(a));
  if(sir=='m')liste.sort((a,b)=>mcap(b)-mcap(a));
  if(sir=='h')liste.sort((a,b)=>hecim(b)-hecim(a));
  let html='',i=0;
- liste.forEach(o=>{if(filtreAktif=='Fav'&&!fav.includes(o.kod))return;
-  if(filtreAktif!='All'&&filtreAktif!='Fav'&&o.bolge!=filtreAktif)return;
-  if(!(o.name+' '+o.kod).toLowerCase().includes(q))return;html+=kart(o,++i,s)});
+ liste.forEach(o=>{if(filtreAktif=='Fav'&&!fav.includes(o.kod))return;if(filtreAktif!='All'&&filtreAktif!='Fav'&&o.bolge!=filtreAktif)return;if(!(o.name+' '+o.kod).toLowerCase().includes(q))return;html+=kart(o,++i,s)});
  $('liste').innerHTML=html||'<div class="glass" style="padding:16px;border-radius:14px;text-align:center;color:#bbb">Heç nə tapılmadı</div>'}
 $('filtreler').innerHTML=['All','Fav','Belek','Lara','Kemer','Side','Antalya'].map((f,i)=>'<button onclick="filtre(\''+f+'\',this)" class="glass" style="color:#fff;padding:7px 14px;border-radius:20px;'+(i==0?'background:linear-gradient(135deg,#7c3aed,#ec4899);font-weight:bold':'')+'">'+(f=='All'?'Hamısı':f=='Fav'?'⭐ Favorit':f)+'</button>').join('');
 let sec=O.map((o,i)=>'<option value="'+i+'">'+o.name+'</option>').join('');
 $('otel1').innerHTML=sec;$('otel2').innerHTML=sec;$('otel2').value=1;
-setInterval(()=>{let s=seans();
- O.forEach(o=>{
-  if(ralliMi(o)){
-   let hedef=ralliHedef[o.kod];
-   o.deg+=(hedef-o.deg)*0.0015+(Math.random()*.14-.06)*s.hiz;
-  }else{
-   o.deg+=(0-o.deg)*0.01+(Math.random()*.08-.04)*s.hiz;
-   o.deg=Math.max(-4,Math.min(4,o.deg));
-  }
-  o.spread=0.8+((o.spread||0.8)-0.8)*0.97;
-  if(etki[o.kod])etki[o.kod]*=0.994;
-  if(!ralliMi(o)&&o.splash>0&&Date.now()>o.splashBitis){
-   let dusus=o.splash*0.01;
-   etki[o.kod]=Math.max(-10,(etki[o.kod]||0)-dusus);
-   o.splash-=dusus;if(o.splash<0.1)o.splash=0;
-  }
- });
- if(Math.random()<0.09&&O.filter(o=>o.splash>0).length<5){
-  let adaylar=O.filter(o=>!ralliMi(o)&&!o.splash);
-  let o=adaylar[Math.floor(Math.random()*adaylar.length)];
-  let artis=10+Math.random()*18,deqiqe=8+Math.floor(Math.random()*8);
-  etki[o.kod]=(etki[o.kod]||0)+artis;
-  o.splash=artis;o.splashBitis=Date.now()+deqiqe*60000;
-  o.spread=Math.min(8,(o.spread||0.8)+artis*0.15);
-  son='💦 SPLASH! '+o.name+' +'+artis.toFixed(1)+'%';
-  kaydet();
- }
- if(Math.random()<.25)botIslem();
- emirYoxla();ciz()},3000);
+setInterval(()=>{let s=seans();O.forEach(o=>{if(ralliMi(o)){let hedef=ralliHedef[o.kod];o.deg+=(hedef-o.deg)*0.0015+(Math.random()*.14-.06)*s.hiz;}else{o.deg+=(0-o.deg)*0.01+(Math.random()*.08-.04)*s.hiz;o.deg=Math.max(-4,Math.min(4,o.deg));}o.spread=0.8+((o.spread||0.8)-0.8)*0.97;if(etki[o.kod])etki[o.kod]*=0.994;if(!ralliMi(o)&&o.splash>0&&Date.now()>o.splashBitis){let dusus=o.splash*0.01;etki[o.kod]=Math.max(-10,(etki[o.kod]||0)-dusus);o.splash-=dusus;if(o.splash<0.1)o.splash=0;}});
+ if(Math.random()<0.09&&O.filter(o=>o.splash>0).length<5){let adaylar=O.filter(o=>!ralliMi(o)&&!o.splash);let o=adaylar[Math.floor(Math.random()*adaylar.length)];let artis=10+Math.random()*18,deqiqe=8+Math.floor(Math.random()*8);etki[o.kod]=(etki[o.kod]||0)+artis;o.splash=artis;o.splashBitis=Date.now()+deqiqe*60000;o.spread=Math.min(8,(o.spread||0.8)+artis*0.15);son='💰 Böyük Bahşiş! '+o.name+' +'+artis.toFixed(1)+'%';kaydet();}
+ if(Math.random()<.25)botIslem();emirYoxla();ciz()},3000);
 ciz();
 </script></body></html>
